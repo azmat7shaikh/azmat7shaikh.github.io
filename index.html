@@ -145,6 +145,7 @@ function adminView(){const er=S.err?`<p class="err">${S.err}</p>`:'',ok=S.ok?`<p
 const sel=(id,o)=>`<select id="${id}" class="inp">${o.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</select>`,ic={short:'📱',video:'🎬',pdf:'📄'};
 const list=REMOTE.map(x=>`<div class="card ch"><div class="num">${ic[x.kind]||'▶'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'English'}${x.ch?' · Ch '+x.ch:''}</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="S.dc='';fbDelContent('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`).join('');
 return`<div class="row" style="margin-bottom:10px"><button class="btn o sm" onclick="tab('more')">←</button><h2 style="margin:0">🛠 ${t('adm')}</h2></div><div class="card"><input id="c_t" class="inp" placeholder="${t('ttl')}">${sel('c_c',[5,6,7,8,9,10].map(c=>[c,t('cls')+' '+c]))}${sel('c_m',[['ur','اردو میڈیم'],['en','English Medium']])}${sel('c_k',[['short',t('short')],['video',t('rec')],['pdf',t('pdfs')]])}<input id="c_h" class="inp" inputmode="numeric" placeholder="${t('chn')}"><input id="c_u" class="inp" placeholder="${t('lnk')}" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="fbAddContent()">+ ${t('addv')}</button><p class="mu" style="font-size:12px">${t('ythelp')}</p></div><h2>${t('lst')} (${REMOTE.length})</h2>${list||`<p class="mu">${t('empty')}</p>`}`}
+const smed=()=>S.sm||S.med;
 function pf(x){S.ft=x;render()}
 let FEED=[],FOBS=null,ytReady=null;
 const ytid=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?(?:.*&)?v=))([\w-]{11})/);return m?m[1]:''};
@@ -168,7 +169,7 @@ function fcl(c){S.fc=c=='all'?'all':+c;openFeed()}
 function closeFeed(silent){document.querySelectorAll('#feed .sl').forEach(unmount);if(FOBS){FOBS.disconnect();FOBS=null}const d=document.getElementById('feed');if(d)d.remove();document.body.style.overflow='';if(!silent)render()}
 function openFeed(idx,custom){closeFeed(true);if(S.mute===undefined)S.mute=true;let list;
 if(custom)list=custom;else if(idx!==undefined&&SHORTS[idx]&&SHORTS[idx].k!='short')list=[SHORTS[idx]];
-else list=SHORTS.filter(x=>x.k=='short'&&x.m==S.med&&(!S.fc||S.fc=='all'||x.c==S.fc)&&playable(x));
+else list=SHORTS.filter(x=>x.k=='short'&&(smed()=='all'||x.m==smed())&&(!S.fc||S.fc=='all'||x.c==S.fc)&&playable(x));
 FEED=list;const st=idx!==undefined?Math.max(0,list.indexOf(SHORTS[idx])):0,d=document.createElement('div');d.id='feed';
 const ch=['all',5,6,7,8,9,10].map(c=>`<button class="fc ${(S.fc||'all')==c?'on':''}" onclick="fcl('${c}')">${c=='all'?t('all'):c}</button>`).join('');
 d.innerHTML=`<div class="fbar"><button class="fx" onclick="closeFeed()">✕</button><div class="fchips">${ch}</div><button class="fx" id="fm" onclick="fmute()">${S.mute?'🔇':'🔊'}</button></div><div class="hint" id="fh" onclick="fmute()" style="display:${S.mute?'':'none'}">🔇 ${t('tapsound')}</div>`+(list.length?`<div class="fscroll">`+list.map((x,i)=>`<section class="sl" data-i="${i}"><div class="pl"></div><div class="tp" onclick="ftap(${i})"></div><div class="cap"><b>${esc(x.t)}</b><span>${t('cls')} ${x.c}</span></div><div class="pg"><i></i></div></section>`).join('')+`</div>`:`<div class="fempty">${t('noshorts')}</div>`);
@@ -177,8 +178,8 @@ if(list.length){const sc=d.querySelector('.fscroll'),sls=[...sc.children];
 FOBS=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.7){sls.forEach(s=>{if(s!==e.target)unmount(s)});mount(e.target)}})},{root:sc,threshold:[.7]});
 sls.forEach(s=>FOBS.observe(s));if(st)sls[st].scrollIntoView()}}
 function shortsView(){const f=S.ft||'all',ic={short:'📱',video:'🎬',pdf:'📄'};
-let h=`<button class="btn" style="width:100%;margin-bottom:12px" onclick="openFeed()">▶ ${t('plays')}</button><div class="chips">`+[['all','all'],['short','short'],['video','rec'],['pdf','pdfs']].map(a=>`<button class="chip ${f==a[0]?'on':''}" onclick="pf('${a[0]}')">${t(a[1])}</button>`).join('')+`</div><div class="chips" style="margin:6px 0 12px"><button class="chip ${S.med=='ur'?'on':''}" onclick="pm('ur')">اردو میڈیم</button><button class="chip ${S.med=='en'?'on':''}" onclick="pm('en')">English Medium</button></div>`;
-const L=SHORTS.map((x,i)=>({x,i})).filter(o=>(f=='all'||o.x.k==f)&&o.x.m==S.med);
+let h=`<button class="btn" style="width:100%;margin-bottom:12px" onclick="openFeed()">▶ ${t('plays')}</button><div class="chips">`+[['all','all'],['short','short'],['video','rec'],['pdf','pdfs']].map(a=>`<button class="chip ${f==a[0]?'on':''}" onclick="pf('${a[0]}')">${t(a[1])}</button>`).join('')+`</div><div class="chips" style="margin:6px 0 12px">${[['ur','اردو میڈیم'],['en','English Medium'],['all',t('all')]].map(a=>`<button class="chip ${smed()==a[0]?'on':''}" onclick="S.sm='${a[0]}';render()">${a[1]}</button>`).join('')}</div>`;
+const L=SHORTS.map((x,i)=>({x,i})).filter(o=>(f=='all'||o.x.k==f)&&(smed()=='all'||o.x.m==smed()));
 if(!L.length)return h+`<div class="card ctr"><div style="font-size:40px">🎬</div><p class="mu">${t('empty')}</p></div>`;
 return h+L.map(o=>{const x=o.x,pl=x.k!='pdf'&&playable(x);return`<div class="card ch"><div class="num">${ic[x.k]||'▶'}</div><div class="t">${esc(x.t)}<div class="mu">${t('cls')} ${x.c}</div></div>${pl?`<button class="btn sm" onclick="openFeed(${o.i})">▶ ${t('play')}</button>`:`<a class="btn sm" href="${x.u}" target="_blank" rel="noopener">${t('open')}</a>`}</div>`}).join('')}
 function contactCard(){return`<div class="card"><b>${t('ct')}</b><div style="font-size:18px;font-weight:800;margin:4px 0 6px">Azmatullah Shaikh</div>${socialRows()}</div><div class="card"><p class="mu" style="margin:0 0 8px">${t('rg')}</p><p class="mu" style="margin:0 0 8px;font-size:11px">${t('ref')}</p><a href="privacy.html" style="color:var(--p);font-size:13px;font-weight:700">${t('pp')}</a> · <a href="delete-account.html" style="color:var(--p);font-size:13px;font-weight:700">${t('da')}</a></div>`}
@@ -186,8 +187,8 @@ const S={tab:'home',lang:'ur',cls:8,med:'ur',gcls:8,ft:'all'};
 try{const s=JSON.parse(localStorage.getItem('gm')||'{}');Object.assign(S,s)}catch(e){}
 const t=k=>T[S.lang][k];
 const save=()=>{try{localStorage.setItem('gm',JSON.stringify({lang:S.lang,cls:S.cls,med:S.med,gcls:S.gcls,th:S.th}))}catch(e){}};
-function setLang(l){S.lang=l;S.med=l;save();render()}
-function tab(x){closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&y.m==S.med&&playable(y)))openFeed()}
+function setLang(l){S.lang=l;S.med=l;S.sm='';save();render()}
+function tab(x){closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&(smed()=='all'||y.m==smed())&&playable(y)))openFeed()}
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const TR=[['sin 30°','1/2'],['cos 60°','1/2'],['sin 90°','1'],['cos 0°','1'],['tan 45°','1'],['sin 60°','√3/2'],['cos 30°','√3/2'],['tan 0°','0']];

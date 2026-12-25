@@ -242,7 +242,7 @@ function aiSys(){return 'You are GrowMaths Tutor, a friendly maths teacher for M
 async function aiSend(){const i=document.getElementById('ai_i'),tx=(i&&i.value||'').trim();if(!tx||CHAT.busy)return;let st={};try{st=JSON.parse(localStorage.getItem('gm_ai')||'{}')}catch(e){}const dd=today();if(st.d!=dd){st.d=dd;st.n=0}
 if(st.n>=20){CHAT.msgs.push({r:'a',t:t('ailim')});return chatRender()}
 CHAT.msgs.push({r:'u',t:tx});CHAT.busy=true;chatRender();
-try{const r=await window.aiAsk(tx,aiSys());st.n++;try{localStorage.setItem('gm_ai',JSON.stringify(st))}catch(e){}CHAT.msgs.push({r:'a',t:r})}catch(e){console.warn(e);CHAT.msgs.push({r:'a',t:t('aifail')+' ['+String(e&&e.message||'').slice(0,160)+']'})}CHAT.busy=false;chatRender()}
+try{const r=await window.aiAsk(tx,aiSys());st.n++;try{localStorage.setItem('gm_ai',JSON.stringify(st))}catch(e){}CHAT.msgs.push({r:'a',t:r})}catch(e){console.warn(e);CHAT.msgs.push({r:'a',t:t('aifail')+' ['+String(e&&e.message||'').slice(0,500)+']'})}CHAT.busy=false;chatRender()}
 const smed=()=>S.sm||S.med;
 function pf(x){S.ft=x;render()}
 let FEED=[],FOBS=null,ytReady=null;
@@ -382,10 +382,11 @@ window.fsUpdate=(p,id,o)=>updateDoc(doc(db,...pth(p),id),fix(o));
 window.fsDel=(p,id)=>deleteDoc(doc(db,...pth(p),id));
 window.fsBatch=async(p,arr)=>{for(let i=0;i<arr.length;i+=400){const b=writeBatch(db);arr.slice(i,i+400).forEach(o=>b.set(doc(collection(db,...pth(p))),fix(o)));await b.commit()}};
 let aiC=null,aiK='',aiM='';
-window.aiAsk=async(text,sys)=>{const er=(st,e)=>{const x=new Error(st+': '+String((e&&(e.code||e.message))||e).replace(/\s+/g,' ').slice(0,140));x.code=st;return x};
+window.aiAsk=async(text,sys)=>{const dt=e=>{if(!e)return '';if(typeof e=='string')return e;let m=(e.code?e.code+' ':'')+(e.message||'');const d=e.customErrorData;if(d)m+=' | status='+d.status+' '+(d.statusText||'')+' '+JSON.stringify(d.errorDetails||'').slice(0,200);return m};
+const er=(st,e)=>{const x=new Error(st+': '+dt(e).replace(/\s+/g,' ').slice(0,420));x.code=st;return x};
 if(!aiC||aiK!==sys){let A,B;try{[A,B]=await Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js')])}catch(e){throw er('import',e)}
 let ai;try{const a2=A.getApps().find(x=>x.name=='ai')||A.initializeApp(FBCFG,'ai');if(AC_KEY&&!window.__ac){const AC=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js');AC.initializeAppCheck(a2,{provider:new AC.ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});window.__ac=1}ai=B.getAI(a2,{backend:new B.GoogleAIBackend()})}catch(e){throw er('init',e)}
-const names=aiM?[aiM]:['gemini-2.5-flash','gemini-2.0-flash'];let last;for(const n of names){try{const c=B.getGenerativeModel(ai,{model:n,systemInstruction:sys}).startChat();const r=await c.sendMessage(text);aiC=c;aiK=sys;aiM=n;return r.response.text()}catch(e){last=e;console.warn(n,e)}}throw er('send',last)}
+const names=aiM?[aiM]:['gemini-2.5-flash','gemini-2.0-flash'];const errs=[];for(const n of names){try{const c=B.getGenerativeModel(ai,{model:n,systemInstruction:sys}).startChat();const r=await c.sendMessage(text);aiC=c;aiK=sys;aiM=n;return r.response.text()}catch(e){errs.push(n+' → '+dt(e));console.warn(n,e)}}throw er('send',errs.join(' || '))}
 try{const r=await aiC.sendMessage(text);return r.response.text()}catch(e){throw er('send',e)}};
 window.fbOut=async()=>{try{await signOut(auth)}catch(e){}S.tab='home';render()};
 window.fbDelete=async()=>{S.err='';try{await deleteDoc(ref());await deleteUser(auth.currentUser);S.tab='home'}catch(e){if(e&&e.code=='auth/requires-recent-login'){try{await signOut(auth)}catch(x){}}fail(e)}};

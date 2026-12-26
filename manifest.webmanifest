@@ -1,7 +1,7 @@
 {
- "name": "GrowMaths",
- "short_name": "GrowMaths",
- "description": "Maharashtra Board maths for classes 5 to 10 in Urdu and English medium",
+ "name": "GrowMaths 9 & 10",
+ "short_name": "GrowMaths 9&10",
+ "description": "Maharashtra Board maths for classes 9 and 10 in Urdu and English medium",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

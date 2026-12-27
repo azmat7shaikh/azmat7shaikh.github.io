@@ -99,6 +99,38 @@ textarea.inp{resize:vertical;font-family:inherit}
 .livebar{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill2.lk{background:#451a03;color:#fde68a}:root:not([data-theme="light"]) .pill2.dn{background:#052e16;color:#86efac}:root:not([data-theme="light"]) .pill2.au{background:#450a0a;color:#fca5a5}:root:not([data-theme="light"]) .livebar{background:#431407;border-color:#9a3412;color:#fed7aa}}
 :root[data-theme="dark"] .pill2.lk{background:#451a03;color:#fde68a}:root[data-theme="dark"] .pill2.dn{background:#052e16;color:#86efac}:root[data-theme="dark"] .pill2.au{background:#450a0a;color:#fca5a5}:root[data-theme="dark"] .livebar{background:#431407;border-color:#9a3412;color:#fed7aa}
+
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Poppins,system-ui,sans-serif;font-weight:700}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+.mcard{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:14px 10px;text-align:center;font:inherit;cursor:pointer;transition:.15s}
+.mcard .ic{font-size:26px;display:block;margin-bottom:4px}.mcard b{display:block;font-size:15px}.mcard small{display:block;color:var(--mu);font-size:11px;margin-top:2px;line-height:1.4}
+.mcard.on{border-color:var(--p);background:#2a7d1c16;box-shadow:0 0 0 2px #2a7d1c22}
+.fxhead{display:flex;align-items:center;gap:8px;margin:18px 0 10px}.fxhead h2{margin:0;flex:1}
+.ficon{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);color:var(--p);font-size:15px;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.ficon:active{transform:scale(.92)}
+.fcard{position:relative;overflow:hidden;padding:12px 14px 15px}
+.fmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:11px;color:var(--mu)}
+.flist{transition:opacity .22s ease}.flist.fd{opacity:.2}
+.fitem{padding:9px 0;border-bottom:1px solid var(--bd)}.fitem:last-child{border:0;padding-bottom:2px}
+.ftag{display:inline-block;background:var(--bg);color:var(--p);border-radius:99px;padding:1px 9px;font-size:11px;font-weight:700;margin-bottom:3px}
+.fnm{font-size:13px;font-weight:700;line-height:1.6;margin:1px 0 3px;unicode-bidi:plaintext}
+.feq{direction:ltr;text-align:left;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--tx);background:var(--bg);border-radius:10px;padding:6px 10px;overflow-x:auto;white-space:nowrap}
+body[dir=rtl] .feq{text-align:left}
+.fprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--bd)}.fprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--ac))}
+.gcard{display:flex;gap:12px;align-items:center;cursor:pointer}
+.gic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:24px;flex:none}
+.gmeta{font-size:11px;color:var(--p);font-weight:700;margin-top:2px}
+.gstat{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.combo{background:#fef3c7;color:#92400e;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.blank{display:inline-block;min-width:44px;padding:0 10px;margin:0 4px;border:2px dashed var(--ac);background:#fbbf2422;color:var(--tx);border-radius:10px;font-weight:800;text-align:center}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tfbtn{border:0;border-radius:16px;padding:18px 10px;font:inherit;font-size:18px;font-weight:800;color:#fff;cursor:pointer}
+.tfbtn.tr{background:var(--ok)}.tfbtn.fl{background:var(--bad)}.tfbtn:disabled{opacity:.65}
+.gq{font-size:19px;font-weight:700;text-align:center;padding:18px 10px;line-height:1.9;unicode-bidi:plaintext}
+.gexp{margin-top:12px;font-size:13px;line-height:1.8;unicode-bidi:plaintext}
+.mtag{display:inline-block;background:var(--bg);color:var(--p);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;margin-bottom:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .combo{background:#451a03;color:#fde68a}:root:not([data-theme="light"]) .mcard.on{background:#3fa12724}}
+:root[data-theme="dark"] .combo{background:#451a03;color:#fde68a}:root[data-theme="dark"] .mcard.on{background:#3fa12724}
 </style>
 </head>
 <body>
@@ -126,8 +158,8 @@ const SHORTS=[
 if(location.search.includes('test=1'))SHORTS.push({t:'TEST (YouTube demo video)',c:9,m:'ur',k:'short',u:'https://www.youtube.com/watch?v=M7lc1UVf-VE'});
 const BASE=SHORTS.filter(x=>x.c>=9);let REMOTE=[];const ADMIN='drMriLLTSSVOkEZy95CZT6eZ4M93';
 // =========================================
-Object.assign(T.ur,{admlog:'ایڈمن لاگ اِن',admnote:'صرف استاد کے لیے۔ اپنے Google اکاؤنٹ سے لاگ اِن کریں۔',admnot:'یہ اکاؤنٹ ایڈمن نہیں ہے۔ آپ طالب علم کی طرح لاگ اِن ہوئے ہیں۔',su2:'سائن اپ',si2:'سائن اِن',join:'GrowMaths 9 & 10 میں شامل ہوں',wlc:'خوش آمدید',mobn:'موبائل نمبر',orc:'یا اس کے ساتھ جاری رکھیں',noacc:'اکاؤنٹ نہیں ہے؟',hasacc:'پہلے سے اکاؤنٹ ہے؟',agree:'سائن اپ کر کے آپ ہماری',tcl:'شرائط',andw:'اور',otps:'OTP بھیجا گیا:',chnum:'نمبر بدلیں',otph:'OTP لکھیں',bmk:'بک مارک',wlater:'بعد میں دیکھیں',shr:'شیئر',rel:'متعلقہ ویڈیوز',askd:'ڈاؤٹ پوچھیں',bms:'میرے بک مارکس',wls:'بعد میں دیکھیں',nosv:'ابھی کچھ محفوظ نہیں',saved:'محفوظ شدہ',alg:'ریاضی حصہ اول (الجبرا)',geo:'ریاضی حصہ دوم (جیومیٹری)',exr:'مشقیں (حل)',lrn:'سیکھیں (ویڈیو)',nts:'نوٹس (PDF)',chs:'چیپٹر',soon2:'ابھی مواد شامل نہیں ہوا',tbk:'درسی کتاب',practice:'مشق',tests:'ٹیسٹ',mcqs:'MCQ مشق',board:'بورڈ تیاری',gms:'گیمز',daily:'روز کے 5 سوال',mist:'میری غلطیاں',weak:'کمزور چیپٹر',start:'شروع کریں',min:'منٹ',best:'بہترین',k_chapter:'چیپٹر ٹیسٹ',k_unit:'یونٹ ٹیسٹ',k_mock:'ماک ٹیسٹ',chtests:'چیپٹر ٹیسٹ',mtests:'فل / ماک ٹیسٹ',onet:'1 کوشش فقط',multit:'دوبارہ ممکن',doneb:'مکمل',autob:'آٹو سبمٹ',viewres:'رزلٹ دیکھیں',startnow:'ٹیسٹ شروع کریں',cancel:'منسوخ کریں',rule_t:'امتحان کے اصول (Strict Mode)',rule_1:'یہ ٹیسٹ صرف 1 بار دیا جا سکتا ہے۔',rule_2:'شروع ہونے کے بعد Back / ✕ دبانے، ایپ بند کرنے یا دوسرے ٹیب پر جانے سے ٹیسٹ فوراً ختم اور سبمٹ ہو جائے گا۔',rule_3:'انٹرنیٹ آن رکھیں اور تیار ہونے پر ہی شروع کریں۔',rule_m:'یہ ٹیسٹ شروع کرنے کے بعد Back دبانے پر موجودہ کوشش ختم (سبمٹ) ہو جائے گی۔',exit_q:'کیا آپ واقعی باہر نکلنا چاہتے ہیں؟ ٹیسٹ ابھی سبمٹ ہو کر ختم ہو جائے گا۔',exit_qs:'انتباہ! باہر جانے پر یہ ماک ٹیسٹ ہمیشہ کے لیے ختم اور سبمٹ ہو جائے گا اور دوبارہ شروع نہیں ہوگا۔',auto_back:'⚠ Back دبانے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو کر ختم ہو گیا۔',auto_switch:'⚠ ایپ یا ٹیب بدلنے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو کر ختم ہو گیا۔',auto_exit:'⚠ ٹیسٹ سے باہر نکلنے پر یہ ٹیسٹ سبمٹ ہو گیا۔',auto_close:'⚠ پیج بند یا ریفریش ہونے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو گیا۔',auto_time:'⏱ وقت ختم ہونے پر ٹیسٹ سبمٹ ہو گیا۔',strictbar:'🔒 امتحان موڈ: Back یا ٹیب بدلنے پر ٹیسٹ فوراً سبمٹ ہو جائے گا',keyhide:'نقل سے بچاؤ کے لیے آٹو سبمٹ ٹیسٹ کے صحیح جوابات چھپائے گئے ہیں۔',prac10:'10 MCQ مشق کریں',alldone:'یہ ٹیسٹ مکمل ہو چکا ہے',mcqh:'چیپٹر چنیں۔ 10 سوال آئیں گے اور ہر سوال کے بعد حل دکھایا جائے گا۔',go10:'10 سوال',right:'✓ صحیح!',wrong:'✗ غلط',prv:'پچھلا',nxt:'اگلا',fin:'ختم کریں',m1:'شاباش! بہت اچھا!',m2:'اچھی کوشش، تھوڑی اور مشق!',m3:'ہمت نہ ہاریں۔ غلطیاں دیکھ کر دوبارہ کوشش کریں۔',ch:'چیپٹر',chwise:'چیپٹر کے حساب سے',wrongs:'غلط جوابات',yours:'آپ کا جواب',corr:'صحیح جواب',back:'واپس',noq:'اس ٹیسٹ میں ابھی سوال نہیں ہیں',pyq:'پچھلے پرچے',impq:'اہم سوالات',live:'لائیو ریکارڈنگ',livenow:'لائیو',joinlive:'جوائن کریں',aitab:'AI ٹیوٹر',sirtab:'سر سے پوچھیں',ainote:'AI کبھی غلطی کر سکتا ہے۔ ضرورت ہو تو سر سے پوچھیں۔',aiph:'اپنا میتھس کا سوال لکھیں…',aifail:'AI ابھی جواب نہیں دے سکا۔ تھوڑی دیر بعد کوشش کریں یا "سر سے پوچھیں" میں سوال لکھیں۔',ailim:'آج کے سوالوں کی حد پوری ہو گئی۔ کل پھر پوچھیں یا سر سے پوچھیں۔',doubtph:'اپنا ڈاؤٹ یہاں لکھیں…',dsend:'بھیجیں',dsent:'سوال سر تک پہنچ گیا ✓',dans:'سر کا جواب',dpend:'جواب کا انتظار',typing:'لکھ رہا ہے…',adm:'ایڈمن پینل',ttl:'عنوان (مثلاً: قوت نما)',chn:'چیپٹر نمبر (اختیاری)',lnk:'YouTube لنک یا PDF کا لنک',addv:'شامل کریں',ythelp:'YouTube لنک ایپ کے اندر چلے گا (Allow embedding آن ہو)۔ PDF کے لیے Drive لنک دیں۔ چیپٹر نمبر لکھنے پر وہ ویڈیو یا PDF اسی چیپٹر کے بٹن میں بھی آئے گی۔',lst:'شامل کی گئی فائلیں',e5:'عنوان اور لنک لکھیں',ok2:'شامل ہو گیا ✓',embhint:'اس ویڈیو پر embedding بند ہو سکتی ہے (YouTube Studio میں Allow embedding چیک کریں) یا اس میں میوزک کی پابندی ہے۔',tapsound:'آواز کے لیے ٹیپ کریں',verr:'ویڈیو نہیں چل رہی',onyt:'YouTube پر دیکھیں',plays:'شارٹس چلائیں',play:'چلائیں',noshorts:'جلد شارٹس آئیں گے 🚀',pp:'پرائیویسی پالیسی',da:'اکاؤنٹ ڈیلیٹ کرنے کا طریقہ',wl:'خوش آمدید! لاگ اِن کریں',gg:'Google سے جاری رکھیں',or:'یا',otp:'6 ہندسوں کا OTP',vf:'تصدیق کریں',mob:'موبائل نمبر',so:'OTP بھیجیں',sv2:'محفوظ کریں اور شروع کریں',del:'اکاؤنٹ ڈیلیٹ کریں',dq:'اکاؤنٹ اور سارا ڈیٹا ہمیشہ کے لیے ڈیلیٹ ہو جائے گا۔ یقینی ہیں؟',er_p:'درست 10 ہندسوں کا موبائل نمبر لکھیں',er_o:'OTP غلط ہے',er_l:'کچھ غلط ہو گیا۔ Chrome ایپ میں کھول کر دوبارہ کوشش کریں',er_m:'بہت زیادہ کوششیں، کچھ دیر بعد کوشش کریں',er_r:'ڈیلیٹ کرنے کے لیے پہلے دوبارہ لاگ اِن کریں اور پھر ڈیلیٹ دبائیں',er_q:'آج کے OTP کی حد پوری ہو گئی، Google سے لاگ اِن کریں',er_bill:'موبائل OTP سروس ابھی دستیاب نہیں ہے۔ براہِ کرم “Google سے جاری رکھیں” سے مفت لاگ اِن کریں۔',gbest:'تیز اور بالکل مفت لاگ اِن (تجویز کردہ)',useotp:'موبائل OTP سے لاگ اِن کریں',ld:'لوڈ ہو رہا ہے…',fol:'ہمیں فالو کریں',su:'اکاؤنٹ بنائیں',li:'لاگ اِن',nm:'آپ کا نام',idl:'موبائل نمبر یا Gmail',pw:'پاس ورڈ',cl:'جماعت',e1:'اپنا نام لکھیں',e2:'درست موبائل نمبر (10 ہندسے) یا Gmail لکھیں',e3:'پاس ورڈ کم از کم 6 حروف کا ہو',e4:'پاس ورڈ غلط ہے',fg:'پاس ورڈ بھول گئے؟',rq:'اکاؤنٹ مٹا کر نیا بنائیں؟ آپ کی پروگریس ختم ہو جائے گی۔',yes:'ہاں',no:'نہیں',lo:'لاگ آؤٹ',dk:'ڈارک / لائٹ موڈ',sh:'ایپ شیئر کریں',sd:'آپ کا اکاؤنٹ اور پروگریس محفوظ رہتی ہے',book:'کتاب',done:'مکمل',prog:'پروگریس',stk:'دن',frm:'اہم فارمولے',find:'چیپٹر تلاش کریں',tb:'درسی کتاب (ای بالبھارتی)',prof:'پروفائل',shorts:'شارٹس',all:'سب',short:'شارٹس',rec:'ویڈیوز',pdfs:'PDFs',open:'کھولیں',empty:'یہاں جلد شارٹس، ویڈیوز اور PDFs آئیں گے 🚀',ct:'رابطہ',rg:'© 2026 GrowMaths۔ تمام حقوق محفوظ ہیں (Azmatullah Shaikh)۔ اس ایپ کا مواد (ویڈیوز، شارٹس، PDFs، گیمز، لوگو اور ڈیزائن) بغیر تحریری اجازت نقل، دوبارہ اپ لوڈ، فروخت یا تقسیم کرنا منع ہے۔',rt:'© 2026 GrowMaths · Azmatullah Shaikh · تمام حقوق محفوظ',ref:'نصاب کا حوالہ: بالبھارتی (مہاراشٹر اسٹیٹ بورڈ) کی درسی کتابیں۔ یہ بالبھارتی کی سرکاری ایپ نہیں ہے۔'});
-Object.assign(T.en,{admlog:'Admin login',admnote:'For the teacher only. Sign in with your Google account.',admnot:'This account is not an admin. You are signed in as a student.',su2:'Sign Up',si2:'Sign In',join:'Join GrowMaths 9 & 10',wlc:'Welcome',mobn:'Mobile number',orc:'Or continue with',noacc:'Don’t have an account?',hasacc:'Already have an account?',agree:'By signing up, you agree to our',tcl:'T&C',andw:'and',otps:'OTP sent to',chnum:'Change number',otph:'Enter OTP',bmk:'Bookmark',wlater:'Watch later',shr:'Share',rel:'Related videos',askd:'Ask doubt',bms:'My bookmarks',wls:'Watch later',nosv:'Nothing saved yet',saved:'Saved',alg:'Maths Part I (Algebra)',geo:'Maths Part II (Geometry)',exr:'Exercises (answers)',lrn:'Learning (videos)',nts:'Notes (PDF)',chs:'chapters',soon2:'Content not added yet',tbk:'Textbook',practice:'Practice',tests:'Tests',mcqs:'MCQ Practice',board:'Board Prep',gms:'Games',daily:'Daily 5',mist:'My mistakes',weak:'Weak chapters',start:'Start',min:'min',best:'Best',k_chapter:'Chapter test',k_unit:'Unit test',k_mock:'Mock test',chtests:'Chapter tests',mtests:'Mock / Full tests',onet:'1 attempt only',multit:'Retake allowed',doneb:'Completed',autob:'Auto-submitted',viewres:'View result',startnow:'Start test now',cancel:'Cancel',rule_t:'Exam Rules (Strict Mode)',rule_1:'You can attempt this test only once.',rule_2:'Pressing Back / ✕, closing the app, or switching apps/tabs immediately ends and submits the test.',rule_3:'Keep your internet ON and start only when ready.',rule_m:'If you press Back during this test, your current attempt will end and submit immediately.',exit_q:'Exit this test? Your current attempt will be submitted and ended.',exit_qs:'Warning! Exiting will permanently submit and lock this Mock Test. You cannot restart it.',auto_back:'⚠ Test auto-submitted because you pressed Back.',auto_switch:'⚠ Test auto-submitted because you switched apps or tabs.',auto_exit:'⚠ Test submitted when you exited.',auto_close:'⚠ Test auto-submitted because the page was closed or refreshed.',auto_time:'⏱ Time is up — test submitted automatically.',strictbar:'🔒 Exam mode: Pressing Back or switching tabs submits immediately',keyhide:'Answer key is hidden for auto-submitted tests to prevent sharing.',prac10:'Practice 10 MCQs',alldone:'Already completed',mcqh:'Pick a chapter. You get 10 questions with the solution after each one.',go10:'10 questions',right:'✓ Correct!',wrong:'✗ Wrong',prv:'Previous',nxt:'Next',fin:'Finish',m1:'Excellent work!',m2:'Good try, a little more practice!',m3:'Don’t give up. Review the mistakes and try again.',ch:'Chapter',chwise:'Chapter-wise',wrongs:'Wrong answers',yours:'Your answer',corr:'Correct answer',back:'Back',noq:'No questions in this test yet',pyq:'PYQs',impq:'Important Qs',live:'Live recordings',livenow:'Live',joinlive:'Join',aitab:'AI Tutor',sirtab:'Ask Sir',ainote:'AI can make mistakes. Ask Sir if needed.',aiph:'Type your maths question…',aifail:'AI could not answer right now. Try again later or write your question in “Ask Sir”.',ailim:'Today’s question limit is reached. Ask again tomorrow or ask Sir.',doubtph:'Write your doubt here…',dsend:'Send',dsent:'Your question reached Sir ✓',dans:'Sir’s answer',dpend:'Waiting for answer',typing:'typing…',adm:'Admin panel',ttl:'Title (e.g. Indices)',chn:'Chapter number (optional)',lnk:'YouTube link or PDF link',addv:'Add',ythelp:'YouTube links play inside the app (Allow embedding must be on). Use a Drive link for PDFs. If you enter a chapter number the video or PDF also appears on that chapter’s button.',lst:'Added items',e5:'Enter a title and a link',ok2:'Added ✓',embhint:'Embedding may be off for this video (check Allow embedding in YouTube Studio) or the video has a music restriction.',tapsound:'Tap for sound',verr:'Video is not playing',onyt:'Watch on YouTube',plays:'Play Shorts',play:'Play',noshorts:'Shorts are coming soon 🚀',pp:'Privacy Policy',da:'How to delete your account',wl:'Welcome! Please sign in',gg:'Continue with Google',or:'or',otp:'6-digit OTP',vf:'Verify',mob:'Mobile number',so:'Send OTP',sv2:'Save & start',del:'Delete account',dq:'Your account and all data will be deleted permanently. Are you sure?',er_p:'Enter a valid 10-digit mobile number',er_o:'Wrong OTP',er_l:'Something went wrong. Open in the Chrome app and try again',er_m:'Too many attempts, try again later',er_r:'Please log in again, then tap Delete',er_q:'Today’s OTP limit is reached, please use Google sign-in',er_bill:'Mobile OTP is unavailable right now. Please tap “Continue with Google” for free instant login.',gbest:'Fast & free login (recommended)',useotp:'Use Mobile OTP instead',ld:'Loading…',fol:'Follow us',su:'Create account',li:'Log in',nm:'Your name',idl:'Mobile number or Gmail',pw:'Password',cl:'Class',e1:'Enter your name',e2:'Enter a valid 10-digit mobile number or Gmail',e3:'Password must be at least 6 characters',e4:'Wrong password',fg:'Forgot password?',rq:'Erase this account and create a new one? Your progress will be lost.',yes:'Yes',no:'No',lo:'Log out',dk:'Dark / Light mode',sh:'Share app',sd:'Your account and progress are saved securely',book:'Book',done:'done',prog:'Progress',stk:'day streak',frm:'Quick formulas',find:'Search chapters',tb:'Textbook (eBalbharati)',prof:'Profile',shorts:'Shorts',all:'All',short:'Shorts',rec:'Videos',pdfs:'PDFs',open:'Open',empty:'Shorts, videos and PDFs are coming here soon 🚀',ct:'Contact',rg:'© 2026 GrowMaths. All rights reserved (Azmatullah Shaikh). Copying, re-uploading, selling or distributing any content of this app (videos, shorts, PDFs, games, logo and design) without written permission is prohibited.',rt:'© 2026 GrowMaths · Azmatullah Shaikh · All rights reserved',ref:'Syllabus reference: Balbharati (Maharashtra State Board) textbooks. This is not an official Balbharati app.'});
+Object.assign(T.ur,{admlog:'ایڈمن لاگ اِن',admnote:'صرف استاد کے لیے۔ اپنے Google اکاؤنٹ سے لاگ اِن کریں۔',admnot:'یہ اکاؤنٹ ایڈمن نہیں ہے۔ آپ طالب علم کی طرح لاگ اِن ہوئے ہیں۔',su2:'سائن اپ',si2:'سائن اِن',join:'GrowMaths 9 & 10 میں شامل ہوں',wlc:'خوش آمدید',mobn:'موبائل نمبر',orc:'یا اس کے ساتھ جاری رکھیں',noacc:'اکاؤنٹ نہیں ہے؟',hasacc:'پہلے سے اکاؤنٹ ہے؟',agree:'سائن اپ کر کے آپ ہماری',tcl:'شرائط',andw:'اور',otps:'OTP بھیجا گیا:',chnum:'نمبر بدلیں',otph:'OTP لکھیں',bmk:'بک مارک',wlater:'بعد میں دیکھیں',shr:'شیئر',rel:'متعلقہ ویڈیوز',askd:'ڈاؤٹ پوچھیں',bms:'میرے بک مارکس',wls:'بعد میں دیکھیں',nosv:'ابھی کچھ محفوظ نہیں',saved:'محفوظ شدہ',alg:'ریاضی حصہ اول (الجبرا)',geo:'ریاضی حصہ دوم (جیومیٹری)',exr:'مشقیں (حل)',lrn:'سیکھیں (ویڈیو)',nts:'نوٹس (PDF)',chs:'چیپٹر',soon2:'ابھی مواد شامل نہیں ہوا',tbk:'درسی کتاب',practice:'مشق',tests:'ٹیسٹ',mcqs:'MCQ مشق',board:'بورڈ تیاری',gms:'گیمز',daily:'روز کے 5 سوال',mist:'میری غلطیاں',weak:'کمزور چیپٹر',start:'شروع کریں',min:'منٹ',best:'بہترین',k_chapter:'چیپٹر ٹیسٹ',k_unit:'یونٹ ٹیسٹ',k_mock:'ماک ٹیسٹ',chtests:'چیپٹر ٹیسٹ',mtests:'فل / ماک ٹیسٹ',onet:'1 کوشش فقط',multit:'دوبارہ ممکن',doneb:'مکمل',autob:'آٹو سبمٹ',viewres:'رزلٹ دیکھیں',startnow:'ٹیسٹ شروع کریں',cancel:'منسوخ کریں',rule_t:'امتحان کے اصول (Strict Mode)',rule_1:'یہ ٹیسٹ صرف 1 بار دیا جا سکتا ہے۔',rule_2:'شروع ہونے کے بعد Back / ✕ دبانے، ایپ بند کرنے یا دوسرے ٹیب پر جانے سے ٹیسٹ فوراً ختم اور سبمٹ ہو جائے گا۔',rule_3:'انٹرنیٹ آن رکھیں اور تیار ہونے پر ہی شروع کریں۔',rule_m:'یہ ٹیسٹ شروع کرنے کے بعد Back دبانے پر موجودہ کوشش ختم (سبمٹ) ہو جائے گی۔',exit_q:'کیا آپ واقعی باہر نکلنا چاہتے ہیں؟ ٹیسٹ ابھی سبمٹ ہو کر ختم ہو جائے گا۔',exit_qs:'انتباہ! باہر جانے پر یہ ماک ٹیسٹ ہمیشہ کے لیے ختم اور سبمٹ ہو جائے گا اور دوبارہ شروع نہیں ہوگا۔',auto_back:'⚠ Back دبانے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو کر ختم ہو گیا۔',auto_switch:'⚠ ایپ یا ٹیب بدلنے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو کر ختم ہو گیا۔',auto_exit:'⚠ ٹیسٹ سے باہر نکلنے پر یہ ٹیسٹ سبمٹ ہو گیا۔',auto_close:'⚠ پیج بند یا ریفریش ہونے کی وجہ سے یہ ٹیسٹ آٹو سبمٹ ہو گیا۔',auto_time:'⏱ وقت ختم ہونے پر ٹیسٹ سبمٹ ہو گیا۔',strictbar:'🔒 امتحان موڈ: Back یا ٹیب بدلنے پر ٹیسٹ فوراً سبمٹ ہو جائے گا',keyhide:'نقل سے بچاؤ کے لیے آٹو سبمٹ ٹیسٹ کے صحیح جوابات چھپائے گئے ہیں۔',prac10:'10 MCQ مشق کریں',alldone:'یہ ٹیسٹ مکمل ہو چکا ہے',pickmed:'اپنا میڈیم منتخب کریں',mednote:'درسی کتاب، ویڈیوز، PPT، نوٹس، ٹیسٹ، PYQs، فارمولے اور گیمز آپ کے منتخب میڈیم میں آئیں گے۔ شارٹس (Reels) سب کے لیے مشترک رہیں گے۔',medur:'اردو میڈیم',meden:'English Medium',medur_s:'مکمل اردو مواد',meden_s:'Complete English content',chgmed:'میڈیم تبدیل کریں',chgmed_q:'کیا آپ واقعی اپنا میڈیم بدلنا چاہتے ہیں؟ سارا مطالعہ، ٹیسٹ، فارمولے اور گیمز نئے میڈیم میں نظر آئیں گے۔',reelsall:'شارٹس (Reels) سب طلبہ کے لیے مشترک ہیں — اردو اور انگریزی دونوں دکھائے جاتے ہیں۔',ppt:'PPT',frm_pause:'روکیں',frm_play:'چلائیں',frm_ref:'نئے فارمولے',g_sub:'اپنی جماعت اور میڈیم کے مطابق دلچسپ میتھس گیمز کھیلیں',tf_t:'صحیح یا غلط بلٹز',tf_d:'45 سیکنڈ میں صحیح یا غلط پہچانیں · کمبو اسکور!',fb_t:'خالی جگہ بھریں',fb_d:'مساوات اور فارمولے کا غائب عدد یا علامت ڈھونڈیں',fr_t:'فارمولا پہچانیں',fr_d:'فارمولا اور اس کے نام کی تیز مشق (بورڈ تیاری)',btn_t:'✓ صحیح',btn_f:'✗ غلط',combo:'کمبو',timeup:'⏱ وقت ختم!',best_sc:'بہترین',correct_is:'صحیح جواب',g_m1:'شاباش! کمال کر دیا 🏆',g_m2:'بہت اچھی کوشش! تھوڑی اور مشق 👍',g_m3:'ہمت نہ ہاریں، دوبارہ کھیلیں! 💪',nxt_q:'اگلا سوال',see_res:'نتیجہ دیکھیں',pairs:'جوڑیاں',med_only:'صرف آپ کے میڈیم کے مطابق',cont_b:'جاری رکھیں',mcqh:'چیپٹر چنیں۔ 10 سوال آئیں گے اور ہر سوال کے بعد حل دکھایا جائے گا۔',go10:'10 سوال',right:'✓ صحیح!',wrong:'✗ غلط',prv:'پچھلا',nxt:'اگلا',fin:'ختم کریں',m1:'شاباش! بہت اچھا!',m2:'اچھی کوشش، تھوڑی اور مشق!',m3:'ہمت نہ ہاریں۔ غلطیاں دیکھ کر دوبارہ کوشش کریں۔',ch:'چیپٹر',chwise:'چیپٹر کے حساب سے',wrongs:'غلط جوابات',yours:'آپ کا جواب',corr:'صحیح جواب',back:'واپس',noq:'اس ٹیسٹ میں ابھی سوال نہیں ہیں',pyq:'پچھلے پرچے',impq:'اہم سوالات',live:'لائیو ریکارڈنگ',livenow:'لائیو',joinlive:'جوائن کریں',aitab:'AI ٹیوٹر',sirtab:'سر سے پوچھیں',ainote:'AI کبھی غلطی کر سکتا ہے۔ ضرورت ہو تو سر سے پوچھیں۔',aiph:'اپنا میتھس کا سوال لکھیں…',aifail:'AI ابھی جواب نہیں دے سکا۔ تھوڑی دیر بعد کوشش کریں یا "سر سے پوچھیں" میں سوال لکھیں۔',ailim:'آج کے سوالوں کی حد پوری ہو گئی۔ کل پھر پوچھیں یا سر سے پوچھیں۔',doubtph:'اپنا ڈاؤٹ یہاں لکھیں…',dsend:'بھیجیں',dsent:'سوال سر تک پہنچ گیا ✓',dans:'سر کا جواب',dpend:'جواب کا انتظار',typing:'لکھ رہا ہے…',adm:'ایڈمن پینل',ttl:'عنوان (مثلاً: قوت نما)',chn:'چیپٹر نمبر (اختیاری)',lnk:'YouTube لنک یا PDF کا لنک',addv:'شامل کریں',ythelp:'YouTube لنک ایپ کے اندر چلے گا (Allow embedding آن ہو)۔ PDF کے لیے Drive لنک دیں۔ چیپٹر نمبر لکھنے پر وہ ویڈیو یا PDF اسی چیپٹر کے بٹن میں بھی آئے گی۔',lst:'شامل کی گئی فائلیں',e5:'عنوان اور لنک لکھیں',ok2:'شامل ہو گیا ✓',embhint:'اس ویڈیو پر embedding بند ہو سکتی ہے (YouTube Studio میں Allow embedding چیک کریں) یا اس میں میوزک کی پابندی ہے۔',tapsound:'آواز کے لیے ٹیپ کریں',verr:'ویڈیو نہیں چل رہی',onyt:'YouTube پر دیکھیں',plays:'شارٹس چلائیں',play:'چلائیں',noshorts:'جلد شارٹس آئیں گے 🚀',pp:'پرائیویسی پالیسی',da:'اکاؤنٹ ڈیلیٹ کرنے کا طریقہ',wl:'خوش آمدید! لاگ اِن کریں',gg:'Google سے جاری رکھیں',or:'یا',otp:'6 ہندسوں کا OTP',vf:'تصدیق کریں',mob:'موبائل نمبر',so:'OTP بھیجیں',sv2:'محفوظ کریں اور شروع کریں',del:'اکاؤنٹ ڈیلیٹ کریں',dq:'اکاؤنٹ اور سارا ڈیٹا ہمیشہ کے لیے ڈیلیٹ ہو جائے گا۔ یقینی ہیں؟',er_p:'درست 10 ہندسوں کا موبائل نمبر لکھیں',er_o:'OTP غلط ہے',er_l:'کچھ غلط ہو گیا۔ Chrome ایپ میں کھول کر دوبارہ کوشش کریں',er_m:'بہت زیادہ کوششیں، کچھ دیر بعد کوشش کریں',er_r:'ڈیلیٹ کرنے کے لیے پہلے دوبارہ لاگ اِن کریں اور پھر ڈیلیٹ دبائیں',er_q:'آج کے OTP کی حد پوری ہو گئی، Google سے لاگ اِن کریں',er_bill:'موبائل OTP سروس ابھی دستیاب نہیں ہے۔ براہِ کرم “Google سے جاری رکھیں” سے مفت لاگ اِن کریں۔',gbest:'تیز اور بالکل مفت لاگ اِن (تجویز کردہ)',useotp:'موبائل OTP سے لاگ اِن کریں',ld:'لوڈ ہو رہا ہے…',fol:'ہمیں فالو کریں',su:'اکاؤنٹ بنائیں',li:'لاگ اِن',nm:'آپ کا نام',idl:'موبائل نمبر یا Gmail',pw:'پاس ورڈ',cl:'جماعت',e1:'اپنا نام لکھیں',e2:'درست موبائل نمبر (10 ہندسے) یا Gmail لکھیں',e3:'پاس ورڈ کم از کم 6 حروف کا ہو',e4:'پاس ورڈ غلط ہے',fg:'پاس ورڈ بھول گئے؟',rq:'اکاؤنٹ مٹا کر نیا بنائیں؟ آپ کی پروگریس ختم ہو جائے گی۔',yes:'ہاں',no:'نہیں',lo:'لاگ آؤٹ',dk:'ڈارک / لائٹ موڈ',sh:'ایپ شیئر کریں',sd:'آپ کا اکاؤنٹ اور پروگریس محفوظ رہتی ہے',book:'کتاب',done:'مکمل',prog:'پروگریس',stk:'دن',frm:'اہم فارمولے',find:'چیپٹر تلاش کریں',tb:'درسی کتاب (ای بالبھارتی)',prof:'پروفائل',shorts:'شارٹس',all:'سب',short:'شارٹس',rec:'ویڈیوز',pdfs:'PDFs',open:'کھولیں',empty:'یہاں جلد شارٹس، ویڈیوز اور PDFs آئیں گے 🚀',ct:'رابطہ',rg:'© 2026 GrowMaths۔ تمام حقوق محفوظ ہیں (Azmatullah Shaikh)۔ اس ایپ کا مواد (ویڈیوز، شارٹس، PDFs، گیمز، لوگو اور ڈیزائن) بغیر تحریری اجازت نقل، دوبارہ اپ لوڈ، فروخت یا تقسیم کرنا منع ہے۔',rt:'© 2026 GrowMaths · Azmatullah Shaikh · تمام حقوق محفوظ',ref:'نصاب کا حوالہ: بالبھارتی (مہاراشٹر اسٹیٹ بورڈ) کی درسی کتابیں۔ یہ بالبھارتی کی سرکاری ایپ نہیں ہے۔'});
+Object.assign(T.en,{admlog:'Admin login',admnote:'For the teacher only. Sign in with your Google account.',admnot:'This account is not an admin. You are signed in as a student.',su2:'Sign Up',si2:'Sign In',join:'Join GrowMaths 9 & 10',wlc:'Welcome',mobn:'Mobile number',orc:'Or continue with',noacc:'Don’t have an account?',hasacc:'Already have an account?',agree:'By signing up, you agree to our',tcl:'T&C',andw:'and',otps:'OTP sent to',chnum:'Change number',otph:'Enter OTP',bmk:'Bookmark',wlater:'Watch later',shr:'Share',rel:'Related videos',askd:'Ask doubt',bms:'My bookmarks',wls:'Watch later',nosv:'Nothing saved yet',saved:'Saved',alg:'Maths Part I (Algebra)',geo:'Maths Part II (Geometry)',exr:'Exercises (answers)',lrn:'Learning (videos)',nts:'Notes (PDF)',chs:'chapters',soon2:'Content not added yet',tbk:'Textbook',practice:'Practice',tests:'Tests',mcqs:'MCQ Practice',board:'Board Prep',gms:'Games',daily:'Daily 5',mist:'My mistakes',weak:'Weak chapters',start:'Start',min:'min',best:'Best',k_chapter:'Chapter test',k_unit:'Unit test',k_mock:'Mock test',chtests:'Chapter tests',mtests:'Mock / Full tests',onet:'1 attempt only',multit:'Retake allowed',doneb:'Completed',autob:'Auto-submitted',viewres:'View result',startnow:'Start test now',cancel:'Cancel',rule_t:'Exam Rules (Strict Mode)',rule_1:'You can attempt this test only once.',rule_2:'Pressing Back / ✕, closing the app, or switching apps/tabs immediately ends and submits the test.',rule_3:'Keep your internet ON and start only when ready.',rule_m:'If you press Back during this test, your current attempt will end and submit immediately.',exit_q:'Exit this test? Your current attempt will be submitted and ended.',exit_qs:'Warning! Exiting will permanently submit and lock this Mock Test. You cannot restart it.',auto_back:'⚠ Test auto-submitted because you pressed Back.',auto_switch:'⚠ Test auto-submitted because you switched apps or tabs.',auto_exit:'⚠ Test submitted when you exited.',auto_close:'⚠ Test auto-submitted because the page was closed or refreshed.',auto_time:'⏱ Time is up — test submitted automatically.',strictbar:'🔒 Exam mode: Pressing Back or switching tabs submits immediately',keyhide:'Answer key is hidden for auto-submitted tests to prevent sharing.',prac10:'Practice 10 MCQs',alldone:'Already completed',pickmed:'Choose your medium',mednote:'Textbook, Videos, PPT, Notes, Tests, PYQs, Formulas and Games will load in your chosen medium. Shorts (Reels) stay shared for everyone.',medur:'اردو میڈیم',meden:'English Medium',medur_s:'All content in Urdu',meden_s:'All content in English',chgmed:'Change medium',chgmed_q:'Switch your medium? Your study content, tests, formulas and games will switch to the new medium.',reelsall:'Reels (Shorts) are shared for all students across both mediums.',ppt:'PPT',frm_pause:'Pause',frm_play:'Auto',frm_ref:'Next mix',g_sub:'Play interactive maths games in your chosen medium',tf_t:'True / False Blitz',tf_d:'45-second rapid fire with combo streaks!',fb_t:'Fill the Blank',fb_d:'Find the missing number or symbol in equations & formulas',fr_t:'Formula Rush',fr_d:'Fast formula ↔ concept recall for board exams',btn_t:'✓ True',btn_f:'✗ False',combo:'Combo',timeup:'⏱ Time’s up!',best_sc:'Best',correct_is:'Correct answer',g_m1:'Awesome work! 🏆',g_m2:'Good try! A little more practice 👍',g_m3:'Keep going, try one more round! 💪',nxt_q:'Next',see_res:'See result',pairs:'pairs',med_only:'Locked to your medium',cont_b:'Continue',mcqh:'Pick a chapter. You get 10 questions with the solution after each one.',go10:'10 questions',right:'✓ Correct!',wrong:'✗ Wrong',prv:'Previous',nxt:'Next',fin:'Finish',m1:'Excellent work!',m2:'Good try, a little more practice!',m3:'Don’t give up. Review the mistakes and try again.',ch:'Chapter',chwise:'Chapter-wise',wrongs:'Wrong answers',yours:'Your answer',corr:'Correct answer',back:'Back',noq:'No questions in this test yet',pyq:'PYQs',impq:'Important Qs',live:'Live recordings',livenow:'Live',joinlive:'Join',aitab:'AI Tutor',sirtab:'Ask Sir',ainote:'AI can make mistakes. Ask Sir if needed.',aiph:'Type your maths question…',aifail:'AI could not answer right now. Try again later or write your question in “Ask Sir”.',ailim:'Today’s question limit is reached. Ask again tomorrow or ask Sir.',doubtph:'Write your doubt here…',dsend:'Send',dsent:'Your question reached Sir ✓',dans:'Sir’s answer',dpend:'Waiting for answer',typing:'typing…',adm:'Admin panel',ttl:'Title (e.g. Indices)',chn:'Chapter number (optional)',lnk:'YouTube link or PDF link',addv:'Add',ythelp:'YouTube links play inside the app (Allow embedding must be on). Use a Drive link for PDFs. If you enter a chapter number the video or PDF also appears on that chapter’s button.',lst:'Added items',e5:'Enter a title and a link',ok2:'Added ✓',embhint:'Embedding may be off for this video (check Allow embedding in YouTube Studio) or the video has a music restriction.',tapsound:'Tap for sound',verr:'Video is not playing',onyt:'Watch on YouTube',plays:'Play Shorts',play:'Play',noshorts:'Shorts are coming soon 🚀',pp:'Privacy Policy',da:'How to delete your account',wl:'Welcome! Please sign in',gg:'Continue with Google',or:'or',otp:'6-digit OTP',vf:'Verify',mob:'Mobile number',so:'Send OTP',sv2:'Save & start',del:'Delete account',dq:'Your account and all data will be deleted permanently. Are you sure?',er_p:'Enter a valid 10-digit mobile number',er_o:'Wrong OTP',er_l:'Something went wrong. Open in the Chrome app and try again',er_m:'Too many attempts, try again later',er_r:'Please log in again, then tap Delete',er_q:'Today’s OTP limit is reached, please use Google sign-in',er_bill:'Mobile OTP is unavailable right now. Please tap “Continue with Google” for free instant login.',gbest:'Fast & free login (recommended)',useotp:'Use Mobile OTP instead',ld:'Loading…',fol:'Follow us',su:'Create account',li:'Log in',nm:'Your name',idl:'Mobile number or Gmail',pw:'Password',cl:'Class',e1:'Enter your name',e2:'Enter a valid 10-digit mobile number or Gmail',e3:'Password must be at least 6 characters',e4:'Wrong password',fg:'Forgot password?',rq:'Erase this account and create a new one? Your progress will be lost.',yes:'Yes',no:'No',lo:'Log out',dk:'Dark / Light mode',sh:'Share app',sd:'Your account and progress are saved securely',book:'Book',done:'done',prog:'Progress',stk:'day streak',frm:'Quick formulas',find:'Search chapters',tb:'Textbook (eBalbharati)',prof:'Profile',shorts:'Shorts',all:'All',short:'Shorts',rec:'Videos',pdfs:'PDFs',open:'Open',empty:'Shorts, videos and PDFs are coming here soon 🚀',ct:'Contact',rg:'© 2026 GrowMaths. All rights reserved (Azmatullah Shaikh). Copying, re-uploading, selling or distributing any content of this app (videos, shorts, PDFs, games, logo and design) without written permission is prohibited.',rt:'© 2026 GrowMaths · Azmatullah Shaikh · All rights reserved',ref:'Syllabus reference: Balbharati (Maharashtra State Board) textbooks. This is not an official Balbharati app.'});
 const SV=(c)=>`<svg viewBox="0 0 24 24" width="26" height="26">${c}</svg>`;
 const ICO={ig:SV('<defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fd5949"/><stop offset=".5" stop-color="#d6249f"/><stop offset="1" stop-color="#285aeb"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#fff"/>'),yt:SV('<rect x="1" y="5" width="22" height="14" rx="4" fill="#f00"/><path d="M10 9l5 3-5 3z" fill="#fff"/>'),gm:SV('<rect x="2" y="4" width="20" height="16" rx="3" fill="#fff" stroke="#d0d0d0"/><path d="M3 6l9 7 9-7" fill="none" stroke="#ea4335" stroke-width="2.2"/><path d="M3 6v13" stroke="#4285f4" stroke-width="2.2"/><path d="M21 6v13" stroke="#34a853" stroke-width="2.2"/>')};
 function socialRows(){return [[ICO.ig,'Instagram','@growmathsofficial',INSTA],[ICO.yt,'YouTube','@growmathsofficial',YT],[ICO.gm,'Gmail',MAIL,'mailto:'+MAIL]].map(r=>`<a class="soc" href="${r[3]}" ${r[3].startsWith('mailto')?'':'target="_blank" '}rel="noopener">${r[0]}<span><b>${r[1]}</b><small>${r[2]}</small></span></a>`).join('')}
@@ -135,10 +167,124 @@ function socials(){return`<div class="card">${socialRows()}</div>`}
 const EBAL='https://ebalbharati.in';
 const TEXTBOOKS={};
 const ANN={ur:'GrowMaths میں خوش آمدید! نئے شارٹس اور ویڈیوز جلد آ رہے ہیں۔',en:'Welcome to GrowMaths! New shorts and videos are coming soon.'};
-const FORM={5:['Perimeter of rectangle = 2(l + b)','Area of rectangle = l × b','Area of square = s × s'],6:['HCF × LCM = product of the two numbers','Percentage = (part ÷ whole) × 100','Profit = Selling price − Cost price'],7:['(a + b)² = a² + 2ab + b²','Pythagoras: a² + b² = c²','Circumference = 2πr'],8:['(a + b)² = a² + 2ab + b²','a² − b² = (a + b)(a − b)','Compound interest: A = P(1 + R/100)ⁿ'],9:['sin²θ + cos²θ = 1','Area of circle = πr²','Volume of cone = ⅓πr²h'],10:['x = [−b ± √(b² − 4ac)] ÷ 2a','tₙ = a + (n − 1)d','Sₙ = n/2 [2a + (n − 1)d]']};
+const FORM_BANK={
+9:[
+ {ch:'Alg 1',cu:'الجبرا 1',ur:'سیٹوں کا اتحاد',en:'Union of two sets',eq:'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'ناطق اعداد کا مربع',en:'Square of a binomial sum',eq:'(a + b)² = a² + 2ab + b²'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'فرق کا مربع',en:'Square of a difference',eq:'(a − b)² = a² − 2ab + b²'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'مربعات کا فرق',en:'Difference of squares',eq:'a² − b² = (a + b)(a − b)'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'قوتِ نما کا اصول',en:'Product law of indices',eq:'aᵐ × aⁿ = aᵐ⁺ⁿ'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'مجموعے کا مکعب',en:'Cube of a sum',eq:'(a + b)³ = a³ + 3a²b + 3ab² + b³'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'فرق کا مکعب',en:'Cube of a difference',eq:'(a − b)³ = a³ − 3a²b + 3ab² − b³'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'دو کثیر رکنی کا حاصل ضرب',en:'Identity for (x+a)(x+b)',eq:'(x + a)(x + b) = x² + (a + b)x + ab'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'مکعبوں کا مجموعہ',en:'Sum of cubes',eq:'a³ + b³ = (a + b)(a² − ab + b²)'},
+ {ch:'Alg 4',cu:'الجبرا 4',ur:'متناسب کے لیے شرط',en:'Equal ratios property',eq:'a/b = c/d  ⇒  ad = bc'},
+ {ch:'Alg 4',cu:'الجبرا 4',ur:'ترکیب و تفصیل',en:'Componendo–Dividendo',eq:'a/b = c/d  ⇒  (a + b)/(a − b) = (c + d)/(c − d)'},
+ {ch:'Alg 4',cu:'الجبرا 4',ur:'مساوی نسبت کا مسئلہ',en:'Theorem on equal ratios',eq:'a/b = c/d = (a + c)/(b + d)'},
+ {ch:'Alg 6',cu:'الجبرا 6',ur:'مفرد سود',en:'Simple interest',eq:'I = (P × R × N) ÷ 100'},
+ {ch:'Alg 6',cu:'الجبرا 6',ur:'بچت (آمدنی اور خرچ)',en:'Savings formula',eq:'Savings = Income − Expenditure'},
+ {ch:'Alg 7',cu:'الجبرا 7',ur:'اوسط (Mean)',en:'Mean of ungrouped data',eq:'x̄ = Σxᵢ ÷ N'},
+ {ch:'Alg 7',cu:'الجبرا 7',ur:'وسطانیہ (طاق تعداد N)',en:'Median (when N is odd)',eq:'Position = (N + 1) ÷ 2'},
+ {ch:'Geo 3',cu:'جیومیٹری 3',ur:'مثلث کے زاویوں کا مجموعہ',en:'Angle sum of a triangle',eq:'∠A + ∠B + ∠C = 180°'},
+ {ch:'Geo 3',cu:'جیومیٹری 3',ur:'مثلث کے بیرونی زاویے کا مسئلہ',en:'Remote interior angle theorem',eq:'Exterior ∠ = sum of 2 remote interior ∠s'},
+ {ch:'Geo 3',cu:'جیومیٹری 3',ur:'ہیرون کا ضابطہ (رقبہ)',en:'Heron’s formula (area)',eq:'A = √[s(s − a)(s − b)(s − c)],  s = (a+b+c)/2'},
+ {ch:'Geo 6',cu:'جیومیٹری 6',ur:'دائرے کا رقبہ اور محیط',en:'Circle area & circumference',eq:'A = πr²,   C = 2πr'},
+ {ch:'Geo 7',cu:'جیومیٹری 7',ur:'دو نقاط کا فاصلہ',en:'Distance formula',eq:'d = √[(x₂ − x₁)² + (y₂ − y₁)²]'},
+ {ch:'Geo 8',cu:'جیومیٹری 8',ur:'علمِ مثلث کا بنیادی ضابطہ',en:'Pythagorean trig identity',eq:'sin²θ + cos²θ = 1'},
+ {ch:'Geo 9',cu:'جیومیٹری 9',ur:'اسطوانہ کا سطحی رقبہ و حجم',en:'Cylinder CSA & volume',eq:'CSA = 2πrh,   V = πr²h'},
+ {ch:'Geo 9',cu:'جیومیٹری 9',ur:'مخروط اور کرہ کا حجم',en:'Cone & sphere volume',eq:'Cone = ⅓πr²h,   Sphere = (4/3)πr³'}
+],
+10:[
+ {ch:'Alg 1',cu:'الجبرا 1',ur:'مربع قالب (Determinant)',en:'Value of 2×2 determinant',eq:'D = |a  b; c  d| = ad − bc'},
+ {ch:'Alg 1',cu:'الجبرا 1',ur:'کرامر کا اُصول',en:'Cramer’s Rule',eq:'x = Dₓ ÷ D,   y = Dᵧ ÷ D   (D ≠ 0)'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'دو درجی ضابطہ',en:'Quadratic formula',eq:'x = [−b ± √(b² − 4ac)] ÷ 2a'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'ممیّز (Discriminant)',en:'Discriminant of quadratic eq.',eq:'Δ = b² − 4ac'},
+ {ch:'Alg 2',cu:'الجبرا 2',ur:'جذروں کا مجموعہ اور حاصل ضرب',en:'Sum & product of roots',eq:'α + β = −b/a,   αβ = c/a'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'حسابی تسلسل کا n واں رکن',en:'nth term of an A.P.',eq:'tₙ = a + (n − 1)d'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'پہلے n ارکان کا مجموعہ',en:'Sum of first n terms of A.P.',eq:'Sₙ = (n/2)[2a + (n − 1)d]'},
+ {ch:'Alg 3',cu:'الجبرا 3',ur:'پہلے و آخری رکن سے مجموعہ',en:'Sum using first & last term',eq:'Sₙ = (n/2)(t₁ + tₙ)'},
+ {ch:'Alg 4',cu:'الجبرا 4',ur:'GST اور قابلِ ادا ٹیکس',en:'GST payable formula',eq:'GST Payable = Output Tax − ITC'},
+ {ch:'Alg 4',cu:'الجبرا 4',ur:'کل سرمایہ کاری (شیئرز)',en:'Total investment in shares',eq:'Sum Invested = No. of Shares × MV'},
+ {ch:'Alg 5',cu:'الجبرا 5',ur:'احتمال (Probability)',en:'Probability of event A',eq:'P(A) = n(A) ÷ n(S)'},
+ {ch:'Alg 5',cu:'الجبرا 5',ur:'تکمیلی واقعے کا احتمال',en:'Complementary event',eq:'P(A) + P(A′) = 1'},
+ {ch:'Alg 6',cu:'الجبرا 6',ur:'اوسط (براہِ راست طریقہ)',en:'Mean (Direct method)',eq:'x̄ = Σfᵢxᵢ ÷ Σfᵢ'},
+ {ch:'Alg 6',cu:'الجبرا 6',ur:'وسطانیہ (گروہی مواد)',en:'Median (grouped data)',eq:'Median = L + [(N/2 − cf) ÷ f] × h'},
+ {ch:'Alg 6',cu:'الجبرا 6',ur:'کثیرہ (Mode)',en:'Mode (grouped data)',eq:'Mode = L + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h'},
+ {ch:'Geo 1',cu:'جیومیٹری 1',ur:'متشابہ مثلثوں کے رقبے',en:'Areas of similar triangles',eq:'A₁/A₂ = (s₁/s₂)²'},
+ {ch:'Geo 2',cu:'جیومیٹری 2',ur:'مسئلہ فیثاغورث',en:'Pythagoras theorem',eq:'(Hypotenuse)² = side₁² + side₂²'},
+ {ch:'Geo 2',cu:'جیومیٹری 2',ur:'ہندسی وسط کا مسئلہ',en:'Geometric mean theorem',eq:'QS² = PS × SR'},
+ {ch:'Geo 3',cu:'جیومیٹری 3',ur:'محصور زاویے کا مسئلہ',en:'Inscribed angle theorem',eq:'Inscribed ∠ = ½ × m(intercepted arc)'},
+ {ch:'Geo 5',cu:'جیومیٹری 5',ur:'فاصلے کا ضابطہ',en:'Distance formula',eq:'d = √[(x₂ − x₁)² + (y₂ − y₁)²]'},
+ {ch:'Geo 5',cu:'جیومیٹری 5',ur:'قطع کا ضابطہ (Section)',en:'Section formula',eq:'x = (mx₂ + nx₁)/(m + n),  y = (my₂ + ny₁)/(m + n)'},
+ {ch:'Geo 5',cu:'جیومیٹری 5',ur:'مثال مرکز (Centroid) اور میلان',en:'Centroid & slope of a line',eq:'G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3),  m = (y₂−y₁)/(x₂−x₁)'},
+ {ch:'Geo 6',cu:'جیومیٹری 6',ur:'مثلثیاتی مماثلتیں',en:'Trig identities',eq:'sin²θ+cos²θ=1 · 1+tan²θ=sec²θ · 1+cot²θ=cosec²θ'},
+ {ch:'Geo 7',cu:'جیومیٹری 7',ur:'قطاعِ دائرہ اور قوس',en:'Sector area & arc length',eq:'A = (θ/360)πr²,   l = (θ/360)2πr'},
+ {ch:'Geo 7',cu:'جیومیٹری 7',ur:'مخروط کی ترچھی اونچائی و CSA',en:'Cone slant height & CSA',eq:'l = √(r² + h²),   CSA = πrl'},
+ {ch:'Geo 7',cu:'جیومیٹری 7',ur:'مقطوعہ مخروط (Frustum) کا حجم',en:'Volume of frustum of cone',eq:'V = ⅓πh(r₁² + r₂² + r₁r₂)'}
+]};
+const FORM={};for(const k in FORM_BANK)FORM[k]=FORM_BANK[k];
+const FRM_DUR=6000;
+let FRM_ORD=[],FRM_POS=0,FRM_CLS=0,FRM_PAUSED=false,FRM_TM=null,FRM_PG=null,FRM_START=0;
+function frmPool(){return FORM_BANK[S.cls]||FORM_BANK[10]}
+function frmMix(force){
+  const list=frmPool();
+  if(force||FRM_CLS!==S.cls||!FRM_ORD.length||FRM_POS>=FRM_ORD.length){
+    const prev=FRM_ORD.slice(Math.max(0,FRM_POS-3),FRM_POS);
+    let idx=list.map((_,i)=>i).sort(()=>Math.random()-.5);
+    if(prev.length&&idx.length>6&&prev.includes(idx[0]))idx.reverse();
+    FRM_ORD=idx;FRM_POS=0;FRM_CLS=S.cls;
+  }
+}
+function frmSlice(){frmMix(false);const list=frmPool();return FRM_ORD.slice(FRM_POS,FRM_POS+3).map(i=>list[i])}
+function frmStop(){clearTimeout(FRM_TM);clearInterval(FRM_PG);FRM_TM=null;FRM_PG=null}
+function frmTick(){
+  const b=document.getElementById('fbar');if(!b)return frmStop();
+  if(FRM_PAUSED||document.hidden||!AUTH||S.tab!=='home'||QZ)return;
+  const pct=Math.min(100,((Date.now()-FRM_START)/FRM_DUR)*100);
+  b.style.width=pct+'%';
+}
+function frmStart(){
+  frmStop();
+  if(!AUTH||S.tab!=='home'||QZ||FRM_PAUSED)return;
+  FRM_START=Date.now();
+  const b=document.getElementById('fbar');if(b)b.style.width='0%';
+  FRM_PG=setInterval(frmTick,100);
+  FRM_TM=setTimeout(()=>{if(AUTH&&S.tab==='home'&&!QZ&&!FRM_PAUSED&&!document.hidden)frmNext(false);else frmStart()},FRM_DUR);
+}
+function frmNext(manual){
+  const el=document.getElementById('flist');
+  if(!el)return frmStop();
+  const list=frmPool();
+  FRM_POS+=3;if(FRM_POS>=FRM_ORD.length){FRM_ORD=list.map((_,i)=>i).sort(()=>Math.random()-.5);FRM_POS=0}
+  const renderRows=()=>{
+    const e2=document.getElementById('flist'),c2=document.getElementById('fcnt');if(!e2)return;
+    e2.innerHTML=frmItemsHtml();
+    if(c2)c2.textContent=Math.min(FRM_POS+1,list.length)+'–'+Math.min(FRM_POS+3,list.length)+' / '+list.length;
+    e2.classList.remove('fd');
+    frmStart();
+  };
+  el.classList.add('fd');
+  setTimeout(renderRows,manual?90:180);
+}
+function frmTogglePause(){
+  FRM_PAUSED=!FRM_PAUSED;
+  const btn=document.getElementById('fpause');
+  if(btn){btn.textContent=FRM_PAUSED?'▶':'⏸';btn.title=FRM_PAUSED?t('frm_play'):t('frm_pause')}
+  if(FRM_PAUSED)frmStop();else frmStart();
+}
+function frmItemsHtml(){
+  const ur=S.lang==='ur';
+  return frmSlice().map(f=>`<div class="fitem"><span class="ftag">${esc(ur?f.cu:f.ch)}</span><div class="fnm">${esc(ur?f.ur:f.en)}</div><div class="feq">${esc(f.eq)}</div></div>`).join('');
+}
+function frmCardHtml(){
+  frmMix(false);
+  const list=frmPool();
+  const cnt=Math.min(FRM_POS+1,list.length)+'–'+Math.min(FRM_POS+3,list.length)+' / '+list.length;
+  return`<div class="fxhead"><h2>📐 ${t('frm')}</h2><button class="ficon" id="fpause" onclick="frmTogglePause()" aria-label="${FRM_PAUSED?t('frm_play'):t('frm_pause')}" title="${FRM_PAUSED?t('frm_play'):t('frm_pause')}">${FRM_PAUSED?'▶':'⏸'}</button><button class="ficon" onclick="frmNext(true)" aria-label="${t('frm_ref')}" title="${t('frm_ref')}">↻</button></div><div class="card fcard"><div class="fmeta"><span>${t('cls')} ${S.cls}</span><span id="fcnt" style="direction:ltr">${cnt}</span></div><div class="flist" id="flist">${frmItemsHtml()}</div><div class="fprog"><i id="fbar"></i></div></div>`;
+}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let AUTH=false,U=null,P={},ST={xp:0,streak:0,last:''},AIU={d:'',n:0};
-let NEWU=null;
+let NEWU=null,NEED_MED=false,SEL_MED='ur';
 const AI_DAILY_LIMIT=20;
 const sv=(k,v)=>{if(k=='gm_p'||k=='gm_s')window.fbSync&&window.fbSync()};
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -157,12 +303,14 @@ function adminLogin(){try{sessionStorage.setItem('gm_adm','1')}catch(e){}window.
 function authGo(){S.pph=val('a_t').replace(/\D/g,'');if(S.am=='up')S.pn=val('a_n').trim();window.fbSendOtp&&fbSendOtp()}
 function authView(){const er=S.err?`<p class="err">${S.err}</p>`:'';
 if(S.loading)return`<div class="card ctr"><p class="mu">${t('ld')}</p></div>`;
-if(NEWU)return`<div class="card"><h2 style="margin-top:0">${t('prof')}</h2><input id="a_n" class="inp" placeholder="${t('nm')}" value="${esc(NEWU.name||'')}"><select id="a_c" class="inp">${[9,10].map(c=>`<option value="${c}" ${c==S.cls?'selected':''}>${t('cls')} ${c}</option>`).join('')}</select><select id="a_m" class="inp"><option value="ur" ${S.med=='ur'?'selected':''}>اردو میڈیم</option><option value="en" ${S.med=='en'?'selected':''}>English Medium</option></select>${er}<button class="btn" style="width:100%" onclick="fbSaveProfile()">${t('sv2')}</button></div>`;
+if(NEED_MED)return`<div class="card"><h2 style="margin-top:0">📘 ${t('pickmed')}</h2><p class="mu" style="margin-top:0;line-height:1.8">${t('mednote')}</p><div class="mcards"><button type="button" class="mcard ${SEL_MED=='ur'?'on':''}" onclick="pickNewMed('ur')"><span class="ic">اردو</span><b>اردو میڈیم</b><small>مکمل اردو مواد</small></button><button type="button" class="mcard ${SEL_MED=='en'?'on':''}" onclick="pickNewMed('en')"><span class="ic">EN</span><b>English Medium</b><small>Complete English content</small></button></div>${er}<button class="btn" style="width:100%" onclick="fbSaveMediumOnly()">${t('cont_b')}</button></div>`;
+if(NEWU)return`<div class="card"><h2 style="margin-top:0">${t('pickmed')}</h2><p class="mu" style="margin-top:0;font-size:12px;line-height:1.8">${t('mednote')}</p><div class="mcards"><button type="button" class="mcard ${SEL_MED=='ur'?'on':''}" onclick="pickNewMed('ur')"><span class="ic">اردو</span><b>${t('medur')}</b><small>${t('medur_s')}</small></button><button type="button" class="mcard ${SEL_MED=='en'?'on':''}" onclick="pickNewMed('en')"><span class="ic">EN</span><b>${t('meden')}</b><small>${t('meden_s')}</small></button></div><input id="a_n" class="inp" placeholder="${t('nm')}" value="${esc(NEWU.name||'')}"><select id="a_c" class="inp">${[9,10].map(c=>`<option value="${c}" ${c==S.cls?'selected':''}>${t('cls')} ${c}</option>`).join('')}</select><input type="hidden" id="a_m" value="${SEL_MED}">${er}<button class="btn" style="width:100%" onclick="fbSaveProfile()">${t('sv2')}</button></div>`;
 const up=S.am=='up';
 if(S.adm)return`<h1 class="ah">👑 ${t('admlog')}</h1><p class="mu">${t('admnote')}</p>${er}<button class="gbtn" onclick="adminLogin()">${GICO}<span>${t('gg')}</span></button><p class="ctr" style="margin-top:24px"><button class="alink" onclick="S.adm=0;S.err='';render()">← ${t('back')}</button></p>`;
 if(S.ph)return`<h1 class="ah">${t('wlc')}</h1><p class="mu" style="direction:ltr;text-align:start">${t('otps')} +91 ${esc(S.pph||'')}</p><input id="a_o" class="inp" inputmode="numeric" maxlength="6" placeholder="${t('otph')}" style="direction:ltr;text-align:center;letter-spacing:6px;font-size:20px"><button class="btn" style="width:100%" onclick="fbVerify()">${t('vf')}</button>${er}<p class="ctr"><button class="alink" onclick="S.ph=0;S.err='';render()">${t('chnum')}</button></p>`;
 return`<h1 class="ah">${up?t('join'):t('wlc')}</h1><button class="gbtn" style="padding:15px" onclick="fbGoogle()">${GICO}<span>${t('gg')}</span></button><p class="mu ctr" style="font-size:12px;margin:8px 0 18px">${t('gbest')}</p><div style="border-top:1px solid var(--bd);padding-top:14px;text-align:center"><button class="alink" style="font-size:14px" onclick="S.showOtp=!S.showOtp;S.err='';render()">${S.showOtp?'▲':'▼'} ${t('useotp')}</button></div>${S.showOtp?`<div style="margin-top:12px">${up?`<input id="a_n" class="inp" placeholder="${t('nm')}" autocomplete="name" oninput="authChk()" value="${esc(S.pn||'')}">`:''}<div style="display:flex;gap:8px;direction:ltr"><span class="inp" style="width:74px;text-align:center">🇮🇳 +91</span><input id="a_t" class="inp" inputmode="numeric" maxlength="10" placeholder="${t('mobn')}" value="${esc(S.pph||'')}" oninput="authChk()" style="direction:ltr"></div><button id="ab" class="btn off" style="width:100%;padding:14px" onclick="authGo()">${up?t('su2'):t('si2')}</button></div>`:''}${er?`<div style="margin-top:10px">${er}</div>`:''}<p style="margin:22px 0">${up?t('hasacc'):t('noacc')} <button class="alink" onclick="S.am='${up?'in':'up'}';S.err='';render()">${up?t('si2'):t('su2')}</button></p><p class="ctr" style="margin-top:26px"><button class="alink" style="font-size:13px;opacity:.8" onclick="S.adm=1;S.err='';render()">👑 ${t('admlog')}</button></p>${up?`<p class="mu" style="font-size:12px">${t('agree')} <a href="terms.html" style="color:var(--p)">${t('tcl')}</a> ${t('andw')} <a href="privacy.html" style="color:var(--p)">${t('pp')}</a></p>`:''}`}
-function profileCard(){return`<div class="card"><b>${t('prof')}</b><div style="font-size:18px;font-weight:800;margin:4px 0">${esc(U.n)}${isAdmin()?' <span class="adm">👑 Admin</span>':''}</div><p class="mu" style="margin:0 0 10px;direction:ltr;text-align:start">${esc(U.id)} · ${t('cls')} ${S.cls}</p><div class="b2"><button class="btn o sm" onclick="toggleTheme()">🌓 ${t('dk')}</button><button class="btn o sm" onclick="shareApp()">↗ ${t('sh')}</button><button class="btn o sm" onclick="logout()">⎋ ${t('lo')}</button><button class="btn o sm" onclick="S.dl=1;render()">🗑 ${t('del')}</button>${isAdmin()?`<button class="btn sm" onclick="tab('admin')">🛠 ${t('adm')}</button>`:''}</div>${S.dl?`<p class="mu" style="margin:12px 0 8px">${t('dq')}</p><button class="btn sm" style="background:var(--bad)" onclick="S.dl=0;fbDelete()">${t('yes')}</button> <button class="btn o sm" onclick="S.dl=0;render()">${t('no')}</button>`:''}${S.err?`<p class="err">${S.err}</p>`:''}</div>`}
+function askChangeMed(){const nxt=S.med=='ur'?'en':'ur',lbl=nxt=='ur'?'اردو میڈیم':'English Medium';showMod(`📘 ${t('chgmed')}`,`<p style="margin:0 0 12px;font-size:14px;line-height:1.7">${t('chgmed_q')}<br><b>→ ${lbl}</b></p>`,t('yes'),()=>window.fbChangeMed&&fbChangeMed(nxt),false)}
+function profileCard(){return`<div class="card"><b>${t('prof')}</b><div style="font-size:18px;font-weight:800;margin:4px 0">${esc(U.n)}${isAdmin()?' <span class="adm">👑 Admin</span>':''}</div><p class="mu" style="margin:0 0 6px;direction:ltr;text-align:start">${esc(U.id)} · ${t('cls')} ${S.cls}</p><span class="mtag">📘 ${S.med=='ur'?'اردو میڈیم':'English Medium'}</span><div class="b2"><button class="btn o sm" onclick="askChangeMed()">⇄ ${t('chgmed')}</button><button class="btn o sm" onclick="toggleTheme()">🌓 ${t('dk')}</button><button class="btn o sm" onclick="shareApp()">↗ ${t('sh')}</button><button class="btn o sm" onclick="logout()">⎋ ${t('lo')}</button><button class="btn o sm" onclick="S.dl=1;render()">🗑 ${t('del')}</button>${isAdmin()?`<button class="btn sm" onclick="tab('admin')">🛠 ${t('adm')}</button>`:''}</div>${S.dl?`<p class="mu" style="margin:12px 0 8px">${t('dq')}</p><button class="btn sm" style="background:var(--bad)" onclick="S.dl=0;fbDelete()">${t('yes')}</button> <button class="btn o sm" onclick="S.dl=0;render()">${t('no')}</button>`:''}${S.err?`<p class="err">${S.err}</p>`:''}</div>`}
 const isAdmin=()=>!!(U&&U.uid===ADMIN);
 const ms=x=>x&&x.toMillis?x.toMillis():(typeof x=='number'?x:0);
 const STK=['ex','learn','note','book'];let STUDYI=[],BOOKS={};
@@ -173,7 +321,9 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 let TESTS=[],ATT=[],MIST=[],LIVE=null,QZ=null,QTM=null,DOUBTS=[],MYD=[],EXLOAD='',CHAT=null;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const nl=x=>esc(x).replace(/\n/g,'<br>');
-const medChips=()=>`<div class="chips" style="margin:6px 0 12px"><button class="chip ${S.med=='ur'?'on':''}" onclick="pm('ur')">اردو میڈیم</button><button class="chip ${S.med=='en'?'on':''}" onclick="pm('en')">English Medium</button></div>`;
+const isMedLocked=()=>!isAdmin();
+const medChips=()=>isMedLocked()?'':`<div class="chips" style="margin:6px 0 12px"><button class="chip ${S.med=='ur'?'on':''}" onclick="pm('ur')">اردو میڈیم</button><button class="chip ${S.med=='en'?'on':''}" onclick="pm('en')">English Medium</button></div>`;
+function pickNewMed(m){const ne=document.getElementById('a_n'),ce=document.getElementById('a_c');if(ne&&NEWU)NEWU.name=ne.value;if(ce)S.cls=+ce.value||S.cls;SEL_MED=m;S.med=m;S.lang=m;save();render()}
 function lkKey(){return U?'gm_lk_'+U.uid:''}
 function lkRead(){if(!U)return{};try{return JSON.parse(localStorage.getItem(lkKey())||'{}')}catch(e){return{}}}
 function lkWrite(m){if(!U)return;try{localStorage.setItem(lkKey(),JSON.stringify(m))}catch(e){}}
@@ -313,7 +463,7 @@ async function startTest(id){
 }
 async function startMcq(ch){S.err='';let qs=[];try{qs=await fsGet('questions',[['cls','==',S.cls],['ch','==',ch]])}catch(e){S.err=t('er_l')}qs=shuf(qs.filter(x=>qok(x)&&x.med==S.med)).slice(0,10);if(!qs.length){S.err=S.err||t('noq');return render()}qStart({mode:'practice',instant:true,title:chName(ch),qs})}
 async function startDaily(){S.err='';let qs=[];try{qs=await fsGet('questions',[['cls','==',S.cls],['med','==',S.med]],300)}catch(e){S.err=t('er_l')}qs=shuf(qs.filter(x=>qok(x)&&x.med==S.med)).slice(0,5);if(!qs.length){S.err=S.err||t('noq');return render()}qStart({mode:'daily',instant:true,title:t('daily'),qs})}
-function startMist(){const qs=shuf(MIST.filter(qok)).slice(0,10);if(!qs.length){S.err=t('noq');return render()}qStart({mode:'mist',instant:true,title:t('mist'),qs})}
+function startMist(){const qs=shuf(MIST.filter(x=>qok(x)&&(!isMedLocked()||!x.med||x.med==S.med))).slice(0,10);if(!qs.length){S.err=t('noq');return render()}qStart({mode:'mist',instant:true,title:t('mist'),qs})}
 function saveMist(c){if(!c.id||MIST.some(m=>m.id==c.id))return;const d={q:c.q,opts:c.opts,ans:c.ans,exp:c.exp||'',ch:c.ch||0,cls:c.cls||S.cls,med:c.med||S.med,at:TSK};MIST.push({id:c.id,...d});fsSet('users/'+U.uid+'/mistakes',c.id,d).catch(console.warn)}
 function delMist(id){MIST=MIST.filter(m=>m.id!=id);fsDel('users/'+U.uid+'/mistakes',id).catch(console.warn)}
 function qpick(j){const q=QZ;if(!q||q.done)return;if(q.instant&&q.ans[q.i]>=0)return;q.ans[q.i]=j;const c=q.qs[q.i];if(q.instant){if(j!==c.ans)saveMist(c);else if(q.mode=='mist')delMist(c.id)}if(q.mode==='test'&&q.strict)syncActiveAttempt(q);render()}
@@ -363,11 +513,11 @@ function resultView(){
 // ---- practice tab ----
 function practiceView(){let sub=S.pt||'test';if(sub=='board'&&S.cls!=10)sub='test';const er=S.err?`<p class="err">${S.err}</p>`:'';
 const tabs=[['test','tests'],['mcq','mcqs']];if(S.cls==10)tabs.push(['board','board']);tabs.push(['game','gms']);
-let h=`<div class="chips">${tabs.map(a=>`<button class="chip ${sub==a[0]?'on':''}" onclick="S.pt='${a[0]}';S.err='';render()">${t(a[1])}</button>`).join('')}</div>`;
+let h=`<div class="chips">${tabs.map(a=>`<button class="chip ${sub==a[0]?'on':''}" onclick="if(typeof gClear==='function')gClear();G=null;S.pt='${a[0]}';S.err='';render()">${t(a[1])}</button>`).join('')}</div>`;
 if(sub=='game'){const o=S.tab;S.tab='games';const g=view();S.tab=o;return h+g}
 h+=clsChips('cls','pc')+medChips()+er;
 if(sub=='test'){const wk=weak();
-h+=`<div class="grid" style="margin-bottom:10px"><div class="tile" onclick="startDaily()"><span class="ic">⚡</span>${t('daily')}</div><div class="tile" onclick="startMist()"><span class="ic">📓</span>${t('mist')} (${MIST.length})</div></div>`;
+h+=`<div class="grid" style="margin-bottom:10px"><div class="tile" onclick="startDaily()"><span class="ic">⚡</span>${t('daily')}</div><div class="tile" onclick="startMist()"><span class="ic">📓</span>${t('mist')} (${MIST.filter(x=>!isMedLocked()||!x.med||x.med==S.med).length})</div></div>`;
 if(wk.length)h+=`<div class="card"><b>⚠ ${t('weak')}</b>${wk.map(w=>`<div class="mu" style="margin-top:4px">${t('ch')} ${w.ch} · ${esc(chName(w.ch))} — ${w.p}%</div>`).join('')}</div>`;
 const all=TESTS.filter(x=>x.cls==S.cls&&x.med==S.med).sort((a,b)=>(a.order||0)-(b.order||0));
 const mocks=all.filter(x=>testMeta(x).isHome),others=all.filter(x=>!testMeta(x).isHome);
@@ -434,10 +584,10 @@ const nav=[['study','Study'],['content','Shorts / PYQ'],['questions','Questions'
 if(!S.as)S.as='study';
 let h=`<div class="row" style="margin-bottom:10px"><button class="btn o sm" onclick="tab('more')">←</button><h2 style="margin:0">🛠 ${t('adm')}</h2></div><div class="chips">${nav.map(a=>`<button class="chip ${s==a[0]?'on':''}" onclick="S.as='${a[0]}';S.err='';S.ok='';${a[0]=='doubts'?'loadDoubts();':''}render()">${a[1]}</button>`).join('')}</div>`;
 if(s=='content'){const list=REMOTE.filter(x=>!STK.includes(x.kind)).map(x=>`<div class="card ch"><div class="num">${ic[x.kind]||'▶'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'English'}${x.ch?' · Ch '+x.ch:''}</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="S.dc='';fbDelContent('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`).join('');
-return h+`<div class="card"><input id="c_t" class="inp" placeholder="${t('ttl')}">${sel('c_c',cl)}${sel('c_m',md)}${sel('c_k',[['short',t('short')],['video',t('rec')],['pdf',t('pdfs')],['pyq','PYQ (Class 10)'],['imp','Important Questions'],['live','Live recording']])}<input id="c_h" class="inp" inputmode="numeric" placeholder="${t('chn')}"><input id="c_u" class="inp" placeholder="${t('lnk')}" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="fbAddContent()">+ ${t('addv')}</button><p class="mu" style="font-size:12px">${t('ythelp')}</p></div><h2>${t('lst')} (${REMOTE.filter(x=>!STK.includes(x.kind)).length})</h2>${list||`<p class="mu">${t('empty')}</p>`}`}
+return h+`<div class="card"><input id="c_t" class="inp" placeholder="${t('ttl')}">${sel('c_c',cl)}${sel('c_m',md)}${sel('c_k',[['short',t('short')],['video',t('rec')],['pdf','PDF / PPT'],['pyq','PYQ (Class 10)'],['imp','Important Questions'],['live','Live recording']])}<input id="c_h" class="inp" inputmode="numeric" placeholder="${t('chn')}"><input id="c_u" class="inp" placeholder="${t('lnk')}" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="fbAddContent()">+ ${t('addv')}</button><p class="mu" style="font-size:12px">${t('ythelp')}</p></div><h2>${t('lst')} (${REMOTE.filter(x=>!STK.includes(x.kind)).length})</h2>${list||`<p class="mu">${t('empty')}</p>`}`}
 if(s=='study'){const all=STUDYI.slice().sort((a,b)=>a.cls-b.cls||String(a.part).localeCompare(String(b.part))||(a.ch||0)-(b.ch||0)||String(a.kind).localeCompare(String(b.kind))||natural(a.ex||'',b.ex||'')),ik={ex:'📝',learn:'🎬',note:'📄',book:'📘'};
 const list=all.map(x=>`<div class="card ch"><div class="num">${ik[x.kind]||'▶'}</div><div class="t">${esc(x.ex||x.title||'')}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'} · ${x.part=='alg'?'Algebra':'Geometry'}${x.kind=='book'?'':' · Ch '+x.ch}</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="S.dc='';fbDelContent('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`).join('');
-return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Class → Part → Chapter chunein, phir kya daalna hai. Ek ke baad ek daalte jayein, chunav yaad rehta hai.</p>${sel('s_c',cl,'admFill()')}${sel('s_m',md)}${sel('s_p',[['alg','Part I – Algebra'],['geo','Part II – Geometry']],'admFill()')}<select id="s_ch" class="inp"></select>${sel('s_k',[['ex','Exercise answers (PDF / image)'],['learn','Learning video'],['note','Chapter notes (PDF)'],['book','Textbook link (whole part)']])}<input id="s_e" class="inp" placeholder="Exercise name (Practice Set 1.1)  /  Topic name (for videos)"><textarea id="s_d" class="inp" rows="3" placeholder="Description (videos): is video mein kya sikhaya gaya hai"></textarea><input id="s_o" class="inp" inputmode="numeric" placeholder="Order number (video sequence: 10, 20, 30…)"><select id="s_f" class="inp"><option value="">File type: Auto</option><option value="pdf">PDF</option><option value="img">Image</option><option value="vid">Video</option></select><input id="s_u" class="inp" placeholder="Link: YouTube / Drive / PDF / image" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="studyAdd()">+ Add</button></div><h2>Study items (${all.length})</h2>${list||'<p class="mu">—</p>'}`}
+return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Class → Part → Chapter chunein, phir kya daalna hai. Ek ke baad ek daalte jayein, chunav yaad rehta hai.</p>${sel('s_c',cl,'admFill()')}${sel('s_m',md)}${sel('s_p',[['alg','Part I – Algebra'],['geo','Part II – Geometry']],'admFill()')}<select id="s_ch" class="inp"></select>${sel('s_k',[['ex','Exercise answers (PDF / image)'],['learn','Learning video'],['note','Chapter notes (PDF / PPT)'],['book','Textbook link (whole part)']])}<input id="s_e" class="inp" placeholder="Exercise name (Practice Set 1.1)  /  Topic name (for videos)"><textarea id="s_d" class="inp" rows="3" placeholder="Description (videos): is video mein kya sikhaya gaya hai"></textarea><input id="s_o" class="inp" inputmode="numeric" placeholder="Order number (video sequence: 10, 20, 30…)"><select id="s_f" class="inp"><option value="">File type: Auto</option><option value="pdf">PDF</option><option value="ppt">PPT / Slides</option><option value="img">Image</option><option value="vid">Video</option></select><input id="s_u" class="inp" placeholder="Link: YouTube / Drive / PDF / image" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="studyAdd()">+ Add</button></div><h2>Study items (${all.length})</h2>${list||'<p class="mu">—</p>'}`}
 if(s=='questions')return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Template: GrowMaths-MCQ-Template.xlsx → fill rows → Download as CSV → upload or paste below. Chapter col: Class 9 Alg=1–7, Geo=8–16; Class 10 Alg=1–6, Geo=7–13.</p><input type="file" id="q_f" accept=".csv,text/csv,text/plain" class="inp" onchange="qFile(this)"><textarea id="q_t" class="inp" rows="6" placeholder="Paste rows here…" style="direction:ltr"></textarea>${er}${ok}<button class="btn" style="width:100%" onclick="qImport()">Import questions</button></div>`;
 if(s=='tests'){const list=TESTS.map(x=>{const m=testMeta(x),loc=m.isHome?'🏠 Home':(m.part?`📍 ${m.part==='alg'?'Alg':'Geo'}${m.ch?' Ch '+m.ch:' Full'}`:'Practice');return`<div class="card ch"><div class="num">${m.strict?'🔒':'⏱'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'} · ${x.kind} · ${loc} · ${m.strict?'1-try':'Retake'} · set: ${esc(x.set)} · ${x.mins} min</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="testDel('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`}).join('');
 return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Pehle Questions tab mein CSV upload karein. Mock / Full Syllabus test Home par dikhega; Chapter test Study → Chapter ke andar dikhega.</p><input id="t_t" class="inp" placeholder="Test title (e.g. Ch 1: Linear Eq – Test 1)"><input id="t_s" class="inp" placeholder="Set name (e.g. 10ur-alg-ch1-t1)" style="direction:ltr">${sel('t_c',cl,'admTestFill()')}${sel('t_m',md)}${sel('t_k',[['chapter','Chapter test (inside Study)'],['unit','Unit test (combined chapters)'],['mock','Mock / Full test (on Home)']],'admTestKind()')}${sel('t_p',[['alg','Part I – Algebra (Study)'],['geo','Part II – Geometry (Study)'],['full','Full Syllabus / Mastery (Home)']],'admTestFill()')}<select id="t_ch" class="inp"></select>${sel('t_st',[['0','Retake allowed (Practice)'],['1','1 attempt only · Exit = Auto-submit (Exam)']])}<input id="t_n" class="inp" inputmode="numeric" placeholder="Minutes (e.g. 20; 0 = no timer)"><input id="t_o" class="inp" inputmode="numeric" placeholder="Order number (10, 20, 30…)">${er}${ok}<button class="btn" style="width:100%" onclick="testAdd()">+ Add test</button></div><h2>Tests (${TESTS.length})</h2>${list||'<p class="mu">—</p>'}`}
@@ -468,11 +618,12 @@ const stItems=(k,part,n)=>STUDYI.filter(x=>x.cls==S.cls&&x.med==S.med&&x.part==p
 const natural=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 const absU=u=>/^https?:/i.test(u||'')?u:location.origin+'/'+String(u||'').replace(/^\//,'');
 const driveId=u=>{const m=String(u||'').match(/(?:\/file\/d\/|[?&]id=|\/d\/)([\w-]{15,})/);return m?m[1]:''};
-const fileType=x=>x.ft||(/\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(x.url||'')?'img':(ytid(x.url)||/\.(mp4|webm|m4v)(\?|#|$)/i.test(x.url||''))?'vid':'pdf');
+const slidesId=u=>{const m=String(u||'').match(/docs\.google\.com\/presentation\/d\/([\w-]{15,})/);return m?m[1]:''};
+const fileType=x=>x.ft||(/\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(x.url||'')?'img':(ytid(x.url)||/\.(mp4|webm|m4v)(\?|#|$)/i.test(x.url||''))?'vid':(slidesId(x.url)||/\.pptx?(\?|#|$)/i.test(x.url||''))?'ppt':'pdf');
 const imgSrc=u=>{const d=driveId(u);return d?'https://drive.google.com/thumbnail?id='+d+'&sz=w1600':absU(u)};
 function ovOpen(title,inner,ext,cl){closeOv();const d=document.createElement('div');d.id='ov';d.innerHTML=`<div class="ovh"><button class="fx" onclick="closeOv()">✕</button><b>${esc(title||'')}</b>${ext?`<a class="btn sm" href="${safeUrl(ext)}" target="_blank" rel="noopener">${t('open')} ↗</a>`:''}</div><div class="ovb ${cl||''}">${inner}</div>`;document.body.appendChild(d)}
 function closeOv(){const d=document.getElementById('ov');if(d)d.remove()}
-function openPdf(u,title){const d=driveId(u);const src=d?'https://drive.google.com/file/d/'+d+'/preview':(/\.pdf(\?|#|$)/i.test(u)?'https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(absU(u)):absU(u));ovOpen(title,`<iframe src="${src}" allow="autoplay"></iframe>`,u)}
+function openPdf(u,title){const sl=slidesId(u),d=driveId(u);const src=sl?'https://docs.google.com/presentation/d/'+sl+'/preview':d?'https://drive.google.com/file/d/'+d+'/preview':(/\.(pdf|pptx?)(\?|#|$)/i.test(u)?'https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(absU(u)):absU(u));ovOpen(title,`<iframe src="${src}" allow="autoplay; fullscreen"></iframe>`,u)}
 function openImg(id){const x=STUDYI.find(r=>r.id==id);if(!x)return;ovOpen(x.ex||x.title,`<img src="${imgSrc(x.url)}" alt="">`,x.url)}
 const byOrd=(a,b)=>(a.ord||0)-(b.ord||0)||natural(a.ex||a.title||'',b.ex||b.title||'');
 let SAVED=[];
@@ -492,7 +643,7 @@ if(x.kind=='learn')markWatched(x);
 const bm=isSaved('bm',x.id),wl=isSaved('wl',x.id),rel=STUDYI.filter(r=>r.kind=='learn'&&r.cls==x.cls&&r.med==x.med&&r.part==x.part&&r.ch==x.ch&&r.id!=x.id).sort(byOrd);
 const inner=`<div class="vw">${media}</div><div class="vi"><h3>${esc(x.ex||x.title||'')}</h3>${x.desc?`<p class="vd">${nl(x.desc)}</p>`:''}<div class="va"><button id="bm_btn" class="${bm?'on':''}" onclick="saveTg('bm','${x.id}')"><span>${bm?'🔖':'🏷️'}</span>${t('bmk')}</button><button id="wl_btn" class="${wl?'on':''}" onclick="saveTg('wl','${x.id}')"><span>${wl?'✅':'⏰'}</span>${t('wlater')}</button><button onclick="shareVid('${x.id}')"><span>↗️</span>${t('shr')}</button><button onclick="openChat()"><span>❓</span>${t('askd')}</button></div>${rel.length?`<h4 style="margin:14px 0 8px">${t('rel')}</h4>`+rel.map(r=>`<div class="card ch" style="cursor:pointer" onclick="playLec('${r.id}')"><div class="num">${P['w_'+r.id]?'✓':'▶'}</div><div class="t">${esc(r.ex||r.title||'')}</div></div>`).join(''):''}</div>`;
 ovOpen(x.ex||x.title,inner,ext,'lec')}
-function savedView(){const ty=S.sv||'bm',L=SAVED.filter(x=>x.type==ty);
+function savedView(){const ty=S.sv||'bm',L=SAVED.filter(x=>x.type==ty&&(!isMedLocked()||!x.med||x.med==S.med));
 const head=`<div class="row" style="margin-bottom:10px"><button class="btn o sm" onclick="tab('more')">← ${t('back')}</button><h2 style="margin:0">${t('saved')}</h2></div><div class="chips">${[['bm','bms'],['wl','wls']].map(a=>`<button class="chip ${ty==a[0]?'on':''}" onclick="S.sv='${a[0]}';render()">${t(a[1])}</button>`).join('')}</div>`;
 return head+(L.length?L.map(x=>`<div class="card ch"><div class="num">${ty=='bm'?'🔖':'⏰'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'}</div></div>${STUDYI.some(r=>r.id==x.cid)?`<button class="btn sm" onclick="playLec('${x.cid}')">▶</button>`:''}<button class="btn o sm" onclick="saveTg('${ty}','${x.cid}');render()">🗑</button></div>`).join(''):`<div class="card ctr"><p class="mu">${t('nosv')}</p></div>`)}
 const savedCards=()=>`<div class="grid" style="margin-bottom:10px"><div class="tile" onclick="S.sv='bm';tab('saved')"><span class="ic">🔖</span>${t('bms')}</div><div class="tile" onclick="S.sv='wl';tab('saved')"><span class="ic">⏰</span>${t('wls')}</div></div>`;
@@ -503,7 +654,7 @@ function stCh(n){S.sc=n;S.sk='';render();scrollTo(0,0)}
 function stSec(k){S.sk=k;S.sx=0;S.se='';const its=stItems(k,S.sp,S.sc);render();scrollTo(0,0);if(k=='note'&&its.length==1)openFile(its[0].id)}
 function stLab(i){const its=stItems(S.sk,S.sp,S.sc),labs=[...new Set(its.map(x=>x.ex||''))].sort(natural),g=its.filter(x=>(x.ex||'')==labs[i]);S.se=labs[i];
 if(S.sk=='learn'&&g.length==1)return playLec(g[0].id);if(S.sk=='ex'&&g.length==1&&fileType(g[0])!='img')return openFile(g[0].id);S.sx=1;render();scrollTo(0,0)}
-function fileBlock(x){const f=fileType(x);if(f=='img')return`<img class="exi" src="${imgSrc(x.url)}" alt="" onclick="openImg('${x.id}')">`;return`<div class="card ch"><div class="num">${f=='vid'?'🎬':'📄'}</div><div class="t">${esc(x.ex||x.title||'')}</div><button class="btn sm" onclick="openFile('${x.id}')">${f=='vid'?'▶':t('open')}</button></div>`}
+function fileBlock(x){const f=fileType(x);if(f=='img')return`<img class="exi" src="${imgSrc(x.url)}" alt="" onclick="openImg('${x.id}')">`;return`<div class="card ch"><div class="num">${f=='vid'?'🎬':f=='ppt'?'📊':'📄'}</div><div class="t">${esc(x.ex||x.title||'')}</div><button class="btn sm" onclick="openFile('${x.id}')">${f=='vid'?'▶':t('open')}</button></div>`}
 function studyView(){const cls=S.cls,nm=c=>c[S.med=='ur'?'ur':'en'];
 const head=(ti)=>`<div class="row" style="margin-bottom:12px"><button class="btn o sm" onclick="stBack()">← ${t('back')}</button><b class="sp" style="font-size:16px;unicode-bidi:plaintext">${esc(ti)}</b></div>`;
 if(!S.sp)return clsChips('cls','pc')+medChips()+['alg','geo'].map(p=>`<div class="card ch" style="cursor:pointer" onclick="stPart('${p}')"><div class="num">${p=='alg'?'🧮':'📐'}</div><div class="t">${t(p)}<div class="mu">${chapters(cls,p).length} ${t('chs')}</div></div><span class="btn sm">›</span></div>`).join('');
@@ -515,7 +666,7 @@ if(!S.sk)return head(cn)+[['ex','exr','📝',stItems('ex',S.sp,S.sc).length],['l
 if(S.sk=='test')return head(cn+' · '+t('chtests'))+(S.err?`<p class="err">${S.err}</p>`:'')+(chTests.length?chTests.map(testCard).join(''):`<div class="card ctr"><p class="mu">${t('soon2')}</p></div>`)+`<button class="btn o" style="width:100%;margin-top:6px" onclick="startMcq(${c.g})">⚡ ${t('prac10')}</button>`;
 const lab=S.sk=='ex'?'exr':S.sk=='learn'?'lrn':'nts',its=stItems(S.sk,S.sp,S.sc);
 if(!its.length)return head(cn+' · '+t(lab))+`<div class="card ctr"><p class="mu">${t('soon2')}</p></div>`;
-if(S.sk=='note')return head(cn+' · '+t(lab))+its.map(x=>`<div class="card ch"><div class="num">📄</div><div class="t">${esc(x.ex||x.title||t('nts'))}</div><button class="btn sm" onclick="openFile('${x.id}')">${t('open')}</button></div>`).join('');
+if(S.sk=='note')return head(cn+' · '+t(lab))+its.map(x=>`<div class="card ch"><div class="num">${fileType(x)=='ppt'?'📊':'📄'}</div><div class="t">${esc(x.ex||x.title||t('nts'))}</div><button class="btn sm" onclick="openFile('${x.id}')">${t('open')}</button></div>`).join('');
 if(S.sk=='learn')return head(cn+' · '+t(lab))+its.slice().sort(byOrd).map(x=>`<div class="card ch" style="cursor:pointer" onclick="playLec('${x.id}')"><div class="num">${P['w_'+x.id]?'✓':'▶'}</div><div class="t">${esc(x.ex||x.title||'')}${x.desc?`<div class="mu" style="font-size:12px">${esc(x.desc.slice(0,70))}</div>`:''}</div><span class="btn sm">›</span></div>`).join('');
 if(S.sx){const g=its.filter(x=>(x.ex||'')==S.se);return head((S.se||t(lab))+' · '+cn)+g.map(fileBlock).join('')}
 const labs=[...new Set(its.map(x=>x.ex||''))].sort(natural);
@@ -544,7 +695,7 @@ function fcl(c){S.fc=c=='all'?'all':+c;openFeed()}
 function closeFeed(silent){document.querySelectorAll('#feed .sl').forEach(unmount);if(FOBS){FOBS.disconnect();FOBS=null}const d=document.getElementById('feed');if(d)d.remove();document.body.style.overflow='';if(!silent)render()}
 function openFeed(idx,custom){closeFeed(true);if(S.mute===undefined)S.mute=true;let list;
 if(custom)list=custom;else if(idx!==undefined&&SHORTS[idx]&&SHORTS[idx].k!='short')list=[SHORTS[idx]];
-else list=SHORTS.filter(x=>x.k=='short'&&(smed()=='all'||x.m==smed())&&(!S.fc||S.fc=='all'||x.c==S.fc)&&playable(x));
+else list=SHORTS.filter(x=>x.k=='short'&&(isMedLocked()||smed()=='all'||x.m==smed())&&(!S.fc||S.fc=='all'||x.c==S.fc)&&playable(x));
 FEED=list;const st=idx!==undefined?Math.max(0,list.indexOf(SHORTS[idx])):0,d=document.createElement('div');d.id='feed';
 const ch=['all',9,10].map(c=>`<button class="fc ${(S.fc||'all')==c?'on':''}" onclick="fcl('${c}')">${c=='all'?t('all'):c}</button>`).join('');
 d.innerHTML=`<div class="fbar"><button class="fx" onclick="closeFeed()">✕</button><div class="fchips">${ch}</div><button class="fx" id="fm" onclick="fmute()">${S.mute?'🔇':'🔊'}</button></div><div class="hint" id="fh" onclick="fmute()" style="display:${S.mute?'':'none'}">🔇 ${t('tapsound')}</div>`+(list.length?`<div class="fscroll">`+list.map((x,i)=>`<section class="sl" data-i="${i}"><div class="pl"></div><div class="tp" onclick="ftap(${i})"></div><div class="cap"><b>${esc(x.t)}</b><span>${t('cls')} ${x.c}</span></div><div class="pg"><i></i></div></section>`).join('')+`</div>`:`<div class="fempty">${t('noshorts')}</div>`);
@@ -552,42 +703,243 @@ document.body.appendChild(d);document.body.style.overflow='hidden';
 if(list.length){const sc=d.querySelector('.fscroll'),sls=[...sc.children];
 FOBS=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.7){sls.forEach(s=>{if(s!==e.target)unmount(s)});mount(e.target)}})},{root:sc,threshold:[.7]});
 sls.forEach(s=>FOBS.observe(s));if(st)sls[st].scrollIntoView()}}
-function shortsView(){const f=S.ft||'all',ic={short:'📱',video:'🎬',pdf:'📄',pyq:'📝',imp:'⭐',live:'🔴'};
-let h=`<button class="btn" style="width:100%;margin-bottom:12px" onclick="openFeed()">▶ ${t('plays')}</button><div class="chips">`+[['all','all'],['short','short'],['video','rec'],['pdf','pdfs']].map(a=>`<button class="chip ${f==a[0]?'on':''}" onclick="pf('${a[0]}')">${t(a[1])}</button>`).join('')+`</div><div class="chips" style="margin:6px 0 12px">${[['ur','اردو میڈیم'],['en','English Medium'],['all',t('all')]].map(a=>`<button class="chip ${smed()==a[0]?'on':''}" onclick="S.sm='${a[0]}';render()">${a[1]}</button>`).join('')}</div>`;
-const L=SHORTS.map((x,i)=>({x,i})).filter(o=>(f=='all'||o.x.k==f)&&(smed()=='all'||o.x.m==smed()));
+function shortsView(){const f=S.ft||'all',ic={short:'📱',video:'🎬',pdf:'📄',ppt:'📊',pyq:'📝',imp:'⭐',live:'🔴'};
+const medBar=isMedLocked()?`<p class="mu" style="font-size:12px;margin:8px 0 10px">🎬 ${t('reelsall')}</p>`:`<div class="chips" style="margin:6px 0 12px">${[['ur','اردو میڈیم'],['en','English Medium'],['all',t('all')]].map(a=>`<button class="chip ${smed()==a[0]?'on':''}" onclick="S.sm='${a[0]}';render()">${a[1]}</button>`).join('')}</div>`;
+let h=`<button class="btn" style="width:100%;margin-bottom:12px" onclick="openFeed()">▶ ${t('plays')}</button><div class="chips">`+[['all','all'],['short','short'],['video','rec'],['pdf','pdfs']].map(a=>`<button class="chip ${f==a[0]?'on':''}" onclick="pf('${a[0]}')">${t(a[1])}</button>`).join('')+`</div>`+medBar;
+const L=SHORTS.map((x,i)=>({x,i})).filter(o=>{const isSh=o.x.k=='short';const okKind=(f=='all'||o.x.k==f||(f=='pdf'&&o.x.k=='ppt'));if(!okKind)return false;if(isSh)return isMedLocked()||smed()=='all'||o.x.m==smed();return isMedLocked()?(o.x.m==S.med&&o.x.c==S.cls):(smed()=='all'||o.x.m==smed())});
 if(!L.length)return h+`<div class="card ctr"><div style="font-size:40px">🎬</div><p class="mu">${t('empty')}</p></div>`;
-return h+L.map(o=>{const x=o.x,pl=x.k!='pdf'&&playable(x);return`<div class="card ch"><div class="num">${ic[x.k]||'▶'}</div><div class="t">${esc(x.t)}<div class="mu">${t('cls')} ${x.c}</div></div>${pl?`<button class="btn sm" onclick="openFeed(${o.i})">▶ ${t('play')}</button>`:`<a class="btn sm" href="${safeUrl(x.u)}" target="_blank" rel="noopener">${t('open')}</a>`}</div>`}).join('')}
+return h+L.map(o=>{const x=o.x,isDoc=(x.k=='pdf'||x.k=='ppt'),pl=!isDoc&&playable(x);const ico=(x.k=='pdf'&&fileType({url:x.u})=='ppt')?'📊':(ic[x.k]||'▶');return`<div class="card ch"><div class="num">${ico}</div><div class="t" style="unicode-bidi:plaintext">${esc(x.t)}<div class="mu">${t('cls')} ${x.c}${x.k=='short'?' · Reel':''}</div></div>${pl?`<button class="btn sm" onclick="openFeed(${o.i})">▶ ${t('play')}</button>`:`<a class="btn sm" href="${safeUrl(x.u)}" target="_blank" rel="noopener">${t('open')}</a>`}</div>`}).join('')}
 function contactCard(){return`<div class="card"><b>${t('ct')}</b><div style="font-size:18px;font-weight:800;margin:4px 0 6px">Azmatullah Shaikh</div>${socialRows()}</div><div class="card"><p class="mu" style="margin:0 0 8px">${t('rg')}</p><p class="mu" style="margin:0 0 8px;font-size:11px">${t('ref')}</p><a href="privacy.html" style="color:var(--p);font-size:13px;font-weight:700">${t('pp')}</a> · <a href="delete-account.html" style="color:var(--p);font-size:13px;font-weight:700">${t('da')}</a></div>`}
 const S={tab:'home',lang:'ur',cls:9,med:'ur',gcls:9,ft:'all'};
 try{const s=JSON.parse(localStorage.getItem('gm')||'{}');Object.assign(S,s)}catch(e){}
 const t=k=>T[S.lang][k];
 const save=()=>{try{localStorage.setItem('gm',JSON.stringify({lang:S.lang,cls:S.cls,med:S.med,gcls:S.gcls,th:S.th}))}catch(e){}};
-function setLang(l){S.lang=l;S.med=l;S.sm='';save();render()}
-function tab(x){if(QZ&&!QZ.done&&QZ.mode==='test')return;if(x=='games'){S.pt='game';x='practice'}if(x=='study'&&S.tab=='study'){S.sp=S.sc=S.sk=S.se='';S.sx=0}closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&(smed()=='all'||y.m==smed())&&playable(y)))openFeed()}
+function setLang(l){if(AUTH&&!isAdmin())return;S.lang=l;S.med=l;S.sm='';save();render()}
+function tab(x){if(QZ&&!QZ.done&&QZ.mode==='test')return;if(x=='games'){S.pt='game';x='practice'}if(x=='study'&&S.tab=='study'){S.sp=S.sc=S.sk=S.se='';S.sx=0}if(typeof gClear==='function')gClear();if(typeof frmStop==='function')frmStop();closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&(isMedLocked()||smed()=='all'||y.m==smed())&&playable(y)))openFeed()}
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
-const TR=[['sin 30°','1/2'],['cos 60°','1/2'],['sin 90°','1'],['cos 0°','1'],['tan 45°','1'],['sin 60°','√3/2'],['cos 30°','√3/2'],['tan 0°','0']];
-function gen(c){let q,a,k=r(0,2);
-if(c==5){if(k==0){let x=r(120,899),y=r(100,99+r(1,100));q=x+' + '+y;a=x+y}else if(k==1){let x=r(500,999),y=r(100,499);q=x+' − '+y;a=x-y}else{let x=r(2,12),y=r(2,12);q=x+' × '+y;a=x*y}}
-else if(c==6){if(k==0){let g=r(2,9),x=g*r(2,6),y=g*r(7,12);q='HCF('+x+', '+y+')';a=gcd(x,y)}else if(k==1){let x=r(11,99)/10,y=r(11,99)/10;q=x.toFixed(1)+' + '+y.toFixed(1);a=(x+y).toFixed(1)}else{let m=r(2,9),x=r(2,9);q=x+' : '+(x*m)+' = 1 : ?';a=m}}
-else if(c==7){if(k==0){let x=r(3,20),y=r(3,20);q='(−'+x+') + '+y;a=y-x}else if(k==1){let p=[10,20,25,50][r(0,3)],n=r(1,10)*20;q=p+'% of '+n;a=p*n/100}else{let x=r(2,12),y=r(2,9);q='(−'+x+') × (−'+y+')';a=x*y}}
-else if(c==8){if(k==0){let x=r(4,20);q='√'+(x*x);a=x}else if(k==1){let x=r(2,15),y=r(20,60);q='x + '+x+' = '+(x+y)+',  x = ?';a=y}else{let x=r(5,25);q=x+'²';a=x*x}}
-else if(c==9){if(k==0){let x=r(2,9),m=r(2,6),b=r(1,9);q=m+'x + '+b+' = '+(m*x+b)+',  x = ?';a=x}else if(k==1){let x=r(6,15),y=r(2,5);q='('+x+'+'+y+')('+x+'−'+y+')';a=x*x-y*y}else{let x=r(2,9),y=r(2,9);q='(x+'+x+')(x+'+y+') , x = 1';a=(1+x)*(1+y)}}
-else{if(k==0){let T3=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]][r(0,4)];q='Legs '+T3[0]+', '+T3[1]+' → Hypotenuse = ?';a=T3[2]}else if(k==1){let p=r(1,6),s=r(1,6);q='x² − '+(p+s)+'x + '+(p*s)+' = 0 → larger root?';a=Math.max(p,s)}else{let v=TR[r(0,TR.length-1)];q=v[0]+' = ?';a=v[1]}}
-a=String(a);let o=new Set([a]);
-if(isNaN(+a)||a.includes('/')||a.includes('√')){const P=['1/2','√3/2','1','0','1/√2','√3'];while(o.size<4)o.add(P[r(0,5)])}
-else{const n=+a,d=a.includes('.');while(o.size<4){let z=n+r(-6,6)||n+7;o.add(d?(z).toFixed(1):String(Math.round(z)))}}
-return{q,a,o:[...o].sort(()=>Math.random()-.5)}}
-let G=null;
-function quiz(){G={g:'quiz',i:0,s:0,cur:gen(S.gcls),done:false,lock:false};render()}
-function pick(v,el){if(G.lock)return;G.lock=true;const ok=v==G.cur.a;if(ok)G.s++;el.classList.add(ok?'ok':'bad');if(!ok)document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v==G.cur.a)b.classList.add('ok')});
-setTimeout(()=>{G.i++;if(G.i>=10){G.done=true;addXP(G.s*10)}else{G.cur=gen(S.gcls);G.lock=false}render()},700)}
-function memory(){let p=[];for(let i=0;i<6;i++){let x=gen(S.gcls);p.push({id:i,q:x.q,a:x.a})}
+const TR=[['sin 30°','1/2'],['cos 60°','1/2'],['sin 90°','1'],['cos 0°','1'],['tan 45°','1'],['sin 60°','√3/2'],['cos 30°','√3/2'],['tan 0°','0'],['sin 45°','1/√2'],['tan 60°','√3']];
+const M=x=>`<span class="m">${esc(x)}</span>`;
+const gBestRead=()=>{try{return JSON.parse(localStorage.getItem('gm_gb')||'{}')}catch(e){return{}}};
+const gBestSave=(k,sc)=>{const b=gBestRead(),cur=b[k]||0;if(sc>cur){b[k]=sc;try{localStorage.setItem('gm_gb',JSON.stringify(b))}catch(e){}}};
+let G=null,GTM=null;
+function gClear(){clearInterval(GTM);GTM=null}
+function gBack(){gClear();G=null;render();scrollTo(0,0)}
+function gUr(){return S.lang==='ur'}
+function gMsg(p){return p>=75?t('g_m1'):p>=50?t('g_m2'):t('g_m3')}
+
+// --- 1. Bilingual Speed Quiz generator ---
+function gen(c){
+  const ur=gUr();let q='',qt='',a='',k=r(0,4);
+  if(c==9){
+    if(k==0){let x=r(2,9),m=r(2,6),b=r(1,9);qt=(ur?'حل کریں: ':'Solve: ')+m+'x + '+b+' = '+(m*x+b)+' , x = ?';q=(ur?'خطی مساوات حل کریں: ':'Solve linear equation: ')+M(m+'x + '+b+' = '+(m*x+b))+(ur?' ، x = ؟':' , x = ?');a=x}
+    else if(k==1){let x=r(6,15),y=r(2,5);qt='('+x+'+'+y+')('+x+'−'+y+')';q=(ur?'ضابطہ استعمال کریں: ':'Evaluate: ')+M('('+x+' + '+y+')('+x+' − '+y+')');a=x*x-y*y}
+    else if(k==2){let x=r(2,8),y=r(2,8);qt='(x+'+x+')(x+'+y+'), x=1';q=(ur?'اگر '+M('x = 1')+' ہو تو قیمت: ':'Value when '+M('x = 1')+': ')+M('(x + '+x+')(x + '+y+')');a=(1+x)*(1+y)}
+    else if(k==3){let v=TR[r(0,7)];qt=v[0]+' = ?';q=(ur?'مثلثی نسبت کی قیمت: ':'Exact trig value: ')+M(v[0]+' = ?');a=v[1]}
+    else{let nA=r(5,12),nB=r(5,12),nI=r(1,Math.min(nA,nB)-1);qt='n(A)='+nA+', n(B)='+nB+', n(A∩B)='+nI+' → n(A∪B)';q=(ur?'اگر '+M('n(A)='+nA+', n(B)='+nB+', n(A∩B)='+nI)+' تو ':'If '+M('n(A)='+nA+', n(B)='+nB+', n(A∩B)='+nI)+', ')+M('n(A ∪ B) = ?');a=nA+nB-nI}
+  }else{
+    if(k==0){let T3=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,12,15]][r(0,5)];qt=T3[0]+', '+T3[1]+' → Hyp?';q=ur?('مسئلہ فیثاغورث: ضلعے '+M(T3[0])+' اور '+M(T3[1])+' ہوں تو وتر = ؟'):('Pythagoras: legs '+M(T3[0])+' and '+M(T3[1])+' → Hypotenuse = ?');a=T3[2]}
+    else if(k==1){let p=r(1,7),s=r(p+1,9);qt='x²−'+(p+s)+'x+'+(p*s)+'=0 (larger root)';q=ur?('دو درجی مساوات '+M('x² − '+(p+s)+'x + '+(p*s)+' = 0')+' کا بڑا جذر؟'):('Larger root of '+M('x² − '+(p+s)+'x + '+(p*s)+' = 0')+' ?');a=Math.max(p,s)}
+    else if(k==2){let a0=r(2,10),d=r(2,6),n=r(4,9);qt='AP: a='+a0+', d='+d+' → t'+n;q=ur?('حسابی تسلسل '+M('a='+a0+', d='+d)+' میں '+M('t'+n)+' = ؟'):('A.P. with '+M('a='+a0+', d='+d)+', find '+M('t'+n)+' = ?');a=a0+(n-1)*d}
+    else if(k==3){let v=TR[r(0,TR.length-1)];qt=v[0]+' = ?';q=(ur?'قیمت معلوم کریں: ':'Find value: ')+M(v[0]+' = ?');a=v[1]}
+    else{let a1=r(1,5),b1=r(1,5),c1=r(1,5),d1=r(1,5);qt='D = |'+a1+','+b1+'; '+c1+','+d1+'|';q=ur?('مربع قالب کی قیمت: '+M('D = |'+a1+'  '+b1+'; '+c1+'  '+d1+'|')):('Determinant value: '+M('D = |'+a1+'  '+b1+'; '+c1+'  '+d1+'|'));a=a1*d1-b1*c1}
+  }
+  a=String(a);let o=new Set([a]);
+  if(isNaN(+a)||a.includes('/')||a.includes('√')){const P=['1/2','√3/2','1','0','1/√2','√3','1/√3'];while(o.size<4)o.add(P[r(0,P.length-1)])}
+  else{const n=+a;while(o.size<4){let z=n+r(-7,7);if(z!==n)o.add(String(z))}}
+  return{q,qt,a,o:[...o].sort(()=>Math.random()-.5)}
+}
+
+// --- 2. Bilingual True / False Blitz Bank ---
+const TF_BANK={
+9:[
+ {ur:'ہر دو متغیری خطی مساوات میں دونوں متغیروں کا درجہ 1 ہوتا ہے۔',en:'Every linear equation in two variables has degree 1 in each variable.',ans:true,eu:'جی ہاں، خطی مساوات کی عام صورت ax + by + c = 0 ہوتی ہے۔',ee:'Yes, standard form is ax + by + c = 0 with a, b not both 0.'},
+ {ur:'خالی سیٹ (Empty set) ایک غیر متناہی سیٹ ہے۔',en:'An empty set is an infinite set.',ans:false,eu:'غلط! خالی سیٹ میں 0 ارکان ہوتے ہیں، اس لیے یہ متناہی سیٹ ہے۔',ee:'False! An empty set has 0 elements, so it is finite.'},
+ {ur:'sin²θ + cos²θ کی قیمت ہمیشہ 1 ہوتی ہے۔',en:'The value of sin²θ + cos²θ is always 1.',ans:true,eu:'صحیح! یہ علمِ مثلث کی بنیادی مماثلت ہے۔',ee:'True! This is the fundamental Pythagorean trig identity.'},
+ {ur:'مثلث کے تمام اندرونی زاویوں کا مجموعہ 360° ہوتا ہے۔',en:'The sum of interior angles of a triangle is 360°.',ans:false,eu:'غلط! مثلث کے زاویوں کا مجموعہ 180° ہوتا ہے (چوکور کا 360° ہوتا ہے)۔',ee:'False! Triangle angle sum is 180° (quadrilateral is 360°).'},
+ {ur:'√2 ایک غیر ناطق (Irrational) عدد ہے۔',en:'√2 is an irrational number.',ans:true,eu:'صحیح! √2 کو p/q کی صورت میں نہیں لکھا جا سکتا۔',ee:'True! √2 cannot be written as p/q with integers.'},
+ {ur:'اگر a² − b² ہو تو اس کے اجزا (a − b)(a − b) ہیں۔',en:'Factorization of a² − b² is (a − b)(a − b).',ans:false,eu:'غلط! صحیح اجزا (a + b)(a − b) ہوتے ہیں۔',ee:'False! It factors as (a + b)(a − b).'},
+ {ur:'tan 45° کی قیمت 1 ہوتی ہے۔',en:'The value of tan 45° is 1.',ans:true,eu:'صحیح! sin 45° اور cos 45° دونوں 1/√2 ہیں، اس لیے tan 45° = 1۔',ee:'True! sin 45° = cos 45° = 1/√2, so tan 45° = 1.'},
+ {ur:'متوازی الاضلاع کے مقابل کے زاویے متماثل (برابر) ہوتے ہیں۔',en:'Opposite angles of a parallelogram are congruent (equal).',ans:true,eu:'صحیح! متوازی الاضلاع کی یہ اہم خصوصیت ہے۔',ee:'True! Opposite angles of a parallelogram are always equal.'},
+ {ur:'اگر (x, y) میں x > 0 اور y < 0 ہو تو یہ نقطہ دوسرے ربع (Quadrant II) میں ہے۔',en:'The point with x > 0 and y < 0 lies in Quadrant II.',ans:false,eu:'غلط! x > 0 اور y < 0 چوتھے ربع (Quadrant IV) میں ہوتا ہے۔',ee:'False! (+, −) lies in Quadrant IV, while Quadrant II is (−, +).'},
+ {ur:'مخروط کا حجم πr²h ہوتا ہے۔',en:'The volume of a cone is πr²h.',ans:false,eu:'غلط! مخروط کا حجم ⅓πr²h ہوتا ہے (πr²h اسطوانے کا حجم ہے)۔',ee:'False! Cone volume is ⅓πr²h (πr²h is a cylinder).'},
+ {ur:'مساوی ضریبوں والے متوازی خطوط ایک دوسرے کو کبھی قطع نہیں کرتے۔',en:'Two distinct parallel lines in a plane never intersect.',ans:true,eu:'صحیح! متوازی خطوط کے درمیان فاصلہ ہمیشہ یکساں رہتا ہے۔',ee:'True! Parallel lines stay equidistant and never meet.'},
+ {ur:'3, 4 اور 5 فیثاغورث کے ثلاثی (Pythagorean triplet) ہیں۔',en:'3, 4 and 5 form a Pythagorean triplet.',ans:true,eu:'صحیح! 3² + 4² = 9 + 16 = 25 = 5²۔',ee:'True! Because 3² + 4² = 9 + 16 = 25 = 5².'},
+ {ur:'کثیر رکنی 5x³ − 2x + 7 کا درجہ (Degree) 7 ہے۔',en:'The degree of polynomial 5x³ − 2x + 7 is 7.',ans:false,eu:'غلط! سب سے بڑی قوت 3 ہے، اس لیے درجہ 3 ہے۔',ee:'False! The highest power of x is 3, so its degree is 3.'},
+ {ur:'sin 30° کی قیمت 1/2 ہے۔',en:'The value of sin 30° is 1/2.',ans:true,eu:'صحیح! اور cos 60° کی قیمت بھی 1/2 ہوتی ہے۔',ee:'True! And cos 60° is also 1/2.'},
+ {ur:'ہر مربع (Square) ایک مستطیل (Rectangle) بھی ہوتا ہے۔',en:'Every square is also a rectangle.',ans:true,eu:'صحیح! کیونکہ مربع کے چاروں زاویے 90° اور مقابل کے اضلاع برابر ہوتے ہیں۔',ee:'True! A square has four right angles and equal opposite sides.'},
+ {ur:'دو طاق اعداد کا حاصل ضرب ہمیشہ جفت عدد ہوتا ہے۔',en:'The product of two odd numbers is always even.',ans:false,eu:'غلط! مثال کے طور پر 3 × 5 = 15 (طاق عدد)۔',ee:'False! Example: 3 × 5 = 15, which is odd.'}
+],
+10:[
+ {ur:'اگر دو درجی مساوات کا ممیّز Δ = 0 ہو تو دونوں جذر حقیقی اور مساوی ہوتے ہیں۔',en:'If discriminant Δ = 0, a quadratic equation has real and equal roots.',ans:true,eu:'صحیح! اس صورت میں دونوں جذر −b/(2a) ہوتے ہیں۔',ee:'True! Both roots equal −b/(2a).'},
+ {ur:'کسی بھی واقعے کا احتمال 1.5 ہو سکتا ہے۔',en:'The probability of an event can be 1.5.',ans:false,eu:'غلط! احتمال ہمیشہ 0 اور 1 کے درمیان (0 ≤ P(E) ≤ 1) ہوتا ہے۔',ee:'False! Probability always lies between 0 and 1.'},
+ {ur:'کرامر کے اُصول میں D = 0 ہو تو x = Dx/D سے واحد حل ملتا ہے۔',en:'In Cramer’s Rule, if D = 0 we get a unique solution.',ans:false,eu:'غلط! 0 سے تقسیم ممکن نہیں، واحد حل کے لیے D ≠ 0 ہونا ضروری ہے۔',ee:'False! Division by zero is undefined; unique solution needs D ≠ 0.'},
+ {ur:'حسابی تسلسل 2, 5, 8, 11… کا مشترک فرق d = 3 ہے۔',en:'The common difference of A.P. 2, 5, 8, 11… is d = 3.',ans:true,eu:'صحیح! 5 − 2 = 3، 8 − 5 = 3۔',ee:'True! Each term increases by 3.'},
+ {ur:'دائرے کے باہر کے نقطے سے دائرے پر کھینچے گئے دو مماس لمبائی میں برابر ہوتے ہیں۔',en:'Two tangent segments drawn from an external point to a circle are equal.',ans:true,eu:'صحیح! یہ مماس کے قطعے کا مسئلہ ہے۔',ee:'True! By the tangent segment theorem.'},
+ {ur:'5, 12 اور 13 فیثاغورث کے ثلاثی (Pythagorean triplet) ہیں۔',en:'5, 12 and 13 form a Pythagorean triplet.',ans:true,eu:'صحیح! 5² + 12² = 25 + 144 = 169 = 13²۔',ee:'True! Because 25 + 144 = 169 = 13².'},
+ {ur:'اگر دو متشابہ مثلثوں کے اضلاع کی نسبت 2:3 ہو تو ان کے رقبوں کی نسبت 4:9 ہوگی۔',en:'If corresponding sides of similar triangles are in ratio 2:3, their areas are in ratio 4:9.',ans:true,eu:'صحیح! رقبوں کی نسبت اضلاع کی نسبت کے مربع کے برابر ہوتی ہے۔',ee:'True! Area ratio = (2/3)² = 4/9.'},
+ {ur:'1 + tan²θ کی قیمت cosec²θ ہوتی ہے۔',en:'1 + tan²θ is equal to cosec²θ.',ans:false,eu:'غلط! 1 + tan²θ = sec²θ ہوتا ہے (1 + cot²θ = cosec²θ)۔',ee:'False! 1 + tan²θ = sec²θ (while 1 + cot²θ = cosec²θ).'},
+ {ur:'محصور زاویے کی پیمائش اس کے مقطوعہ قوس کی پیمائش کا نصف ہوتی ہے۔',en:'An inscribed angle is half the measure of its intercepted arc.',ans:true,eu:'صحیح! محصور زاویے کے مسئلے کے مطابق۔',ee:'True! By the inscribed angle theorem.'},
+ {ur:'دوری کے ضابطے کے مطابق نقطہ (3, 4) کا مبدا (0, 0) سے فاصلہ 7 ہے۔',en:'Distance of point (3, 4) from origin (0, 0) is 7.',ans:false,eu:'غلط! فاصلہ √(3² + 4²) = √25 = 5 ہوتا ہے۔',ee:'False! It is √(3² + 4²) = √25 = 5.'},
+ {ur:'دو درجی مساوات x² − 5x + 6 = 0 کے جذروں کا مجموعہ 5 ہے۔',en:'Sum of roots of x² − 5x + 6 = 0 is 5.',ans:true,eu:'صحیح! α + β = −b/a = −(−5)/1 = 5۔',ee:'True! α + β = −b/a = 5.'},
+ {ur:'ایک سکہ اچھالنے پر Head آنے کا احتمال 1/4 ہوتا ہے۔',en:'Probability of getting Head on tossing one fair coin is 1/4.',ans:false,eu:'غلط! S = {H, T} ہے، اس لیے P(H) = 1/2 ہے۔',ee:'False! Sample space has 2 outcomes, so P(H) = 1/2.'},
+ {ur:'CGST اور SGST کی شرحیں ہمیشہ برابر ہوتی ہیں (GST کا نصف نصف)۔',en:'CGST and SGST rates are always equal (half of GST each).',ans:true,eu:'صحیح! مثلاً اگر GST = 18% ہو تو CGST = 9% اور SGST = 9%۔',ee:'True! E.g. 18% GST = 9% CGST + 9% SGST.'},
+ {ur:'مخروط کا ترچھا ارتفاع l = r + h ہوتا ہے۔',en:'Slant height of a cone is l = r + h.',ans:false,eu:'غلط! صحیح ضابطہ l = √(r² + h²) ہوتا ہے۔',ee:'False! Correct formula is l = √(r² + h²).'},
+ {ur:'دائرے کی مماس رداس (نصف قطر) پر عمود ہوتی ہے۔',en:'A tangent to a circle is perpendicular to the radius at the point of contact.',ans:true,eu:'صحیح! ان کے درمیان زاویہ ہمیشہ 90° ہوتا ہے۔',ee:'True! Tangent ⊥ radius (90° angle).'},
+ {ur:'اگر P(A) = 0.7 ہو تو P(A′) = 0.7 ہوگا۔',en:'If P(A) = 0.7, then P(A′) = 0.7.',ans:false,eu:'غلط! P(A′) = 1 − P(A) = 1 − 0.7 = 0.3۔',ee:'False! P(A′) = 1 − 0.7 = 0.3.'}
+]};
+
+// --- 3. Bilingual Fill-in-the-Blank Bank + dynamic generators ---
+const FB_BANK={
+9:[
+ {l:'a² − b² = (a + b)(a −',r:')',a:'b',o:['b','a','2b','b²'],ur:'مربعات کے فرق کا ضابطہ',en:'Difference of squares',eu:'a² − b² = (a + b)(a − b)',ee:'a² − b² = (a + b)(a − b)'},
+ {l:'sin²θ +',r:'= 1',a:'cos²θ',o:['cos²θ','tan²θ','sin θ','2'],ur:'علمِ مثلث کی مماثلت',en:'Trig identity',eu:'sin²θ + cos²θ = 1',ee:'sin²θ + cos²θ = 1'},
+ {l:'n(A ∪ B) = n(A) + n(B) −',r:'',a:'n(A ∩ B)',o:['n(A ∩ B)','n(A)','n(S)','0'],ur:'سیٹ کا اتحاد',en:'Union of sets',eu:'مشترک ارکان ایک بار تفریق ہوتے ہیں۔',ee:'Subtract the intersection once.'},
+ {l:'∠A + ∠B + ∠C =',r:'°',a:'180',o:['180','90','360','270'],ur:'مثلث کے زاویوں کا مجموعہ',en:'Triangle angle sum',eu:'مثلث کے تینوں زاویوں کا مجموعہ 180° ہوتا ہے۔',ee:'Angles of a triangle add up to 180°.'},
+ {l:'(a + b)² = a² +',r:'+ b²',a:'2ab',o:['2ab','ab','4ab','2a'],ur:'مجموعے کا مربع',en:'Binomial square',eu:'(a + b)² = a² + 2ab + b²',ee:'(a + b)² = a² + 2ab + b²'},
+ {l:'I = (P × R × N) ÷',r:'',a:'100',o:['100','12','365','10'],ur:'مفرد سود کا ضابطہ',en:'Simple interest',eu:'مفرد سود میں 100 سے تقسیم کرتے ہیں۔',ee:'Simple interest divides PRN by 100.'},
+ {l:'aᵐ × aⁿ =',r:'',a:'aᵐ⁺ⁿ',o:['aᵐ⁺ⁿ','aᵐ⁻ⁿ','aᵐⁿ','(2a)ᵐ'],ur:'قوتِ نما کا قانون',en:'Law of indices',eu:'ایک جیسے اساس میں قوتیں جمع ہوتی ہیں۔',ee:'When multiplying same bases, add exponents.'}
+],
+10:[
+ {l:'Δ = b² −',r:'ac',a:'4',o:['4','2','1','−4'],ur:'ممیّز (Discriminant)',en:'Discriminant formula',eu:'Δ = b² − 4ac ہوتا ہے۔',ee:'Discriminant is b² − 4ac.'},
+ {l:'tₙ = a + (n −',r:')d',a:'1',o:['1','2','0','a'],ur:'حسابی تسلسل کا n واں رکن',en:'A.P. nth term',eu:'پہلے رکن سے (n − 1) بار فرق جمع ہوتا ہے۔',ee:'Add d exactly (n − 1) times.'},
+ {l:'P(A) + P(A′) =',r:'',a:'1',o:['1','0','2','1/2'],ur:'تکمیلی واقعہ',en:'Complementary probability',eu:'واقعہ اور اس کے نہ ہونے کے احتمال کا مجموعہ 1 ہوتا ہے۔',ee:'Complementary probabilities sum to 1.'},
+ {l:'1 + tan²θ =',r:'',a:'sec²θ',o:['sec²θ','cosec²θ','cos²θ','cot²θ'],ur:'مثلثیاتی مماثلت',en:'Trig identity',eu:'1 + tan²θ = sec²θ۔',ee:'1 + tan²θ = sec²θ.'},
+ {l:'D = |a b; c d| = ad −',r:'',a:'bc',o:['bc','ac','bd','ab'],ur:'مربع قالب کی قیمت',en:'2×2 Determinant',eu:'(a × d) − (b × c) = ad − bc۔',ee:'Determinant equals ad − bc.'},
+ {l:'x = Dₓ ÷',r:'',a:'D',o:['D','Dᵧ','a','2'],ur:'کرامر کا اُصول',en:'Cramer’s Rule',eu:'x معلوم کرنے کے لیے Dx کو D سے تقسیم کرتے ہیں۔',ee:'x = Dx / D (where D ≠ 0).'},
+ {l:'l = √(r² +',r:')',a:'h²',o:['h²','h','2h','r'],ur:'مخروط کا ترچھا ارتفاع',en:'Cone slant height',eu:'فیثاغورث کے مطابق l² = r² + h²۔',ee:'By Pythagoras, l² = r² + h².'}
+]};
+function makeBlankQ(c){
+  const ur=gUr(),type=r(0,2);
+  if(type===0){
+    const bank=FB_BANK[c]||FB_BANK[10],it=bank[r(0,bank.length-1)];
+    return{tag:ur?it.ur:it.en,l:it.l,r:it.r,a:it.a,o:shuf(it.o.slice()),exp:ur?it.eu:it.ee};
+  }
+  if(type===1){
+    const m=r(2,6),x=r(2,8),b=r(1,12),rhs=m*x+b;
+    const opts=new Set([String(b)]);while(opts.size<4){const z=b+r(-5,6);if(z>0&&z!==b)opts.add(String(z))}
+    return{tag:(ur?'خالی عدد ڈھونڈیں (':'Missing number (')+'x = '+x+')',l:m+'('+x+') +',r:'= '+rhs,a:String(b),o:shuf([...opts]),exp:ur?('کیونکہ '+m+'×'+x+' = '+(m*x)+'، اس لیے '+rhs+' − '+(m*x)+' = '+b+'۔'):('Since '+m+'×'+x+' = '+(m*x)+', '+rhs+' − '+(m*x)+' = '+b+'.')};
+  }
+  const T3=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]][r(0,4)];
+  const opts=new Set([String(T3[1])]);while(opts.size<4){const z=T3[1]+r(-4,5);if(z>0&&z!==T3[1])opts.add(String(z))}
+  return{tag:ur?'مسئلہ فیثاغورث':'Pythagoras Theorem',l:T3[0]+'² + (',r:')² = '+T3[2]+'²',a:String(T3[1]),o:shuf([...opts]),exp:ur?(T3[2]+'² − '+T3[0]+'² = '+(T3[2]*T3[2]-T3[0]*T3[0])+' = '+T3[1]+'²، اس لیے جواب '+T3[1]+'۔'):(T3[2]+'² − '+T3[0]+'² = '+(T3[2]*T3[2]-T3[0]*T3[0])+' = '+T3[1]+'², so blank is '+T3[1]+'.')};
+}
+
+// --- 4. Bilingual Formula Rush (powered by FORM_BANK) ---
+function makeFormulaQ(c){
+  const ur=gUr(),bank=FORM_BANK[c]||FORM_BANK[10];
+  const ans=bank[r(0,bank.length-1)];
+  const mode=r(0,1);
+  const pool=shuf(bank.filter(x=>x!==ans)).slice(0,3);
+  const all=shuf([ans,...pool]);
+  if(mode===0){
+    return{mode,prompt:ans.eq,lbl:ur?'یہ کون سا فارمولا ہے؟':'Which formula is this?',a:ur?ans.ur:ans.en,o:all.map(x=>ur?x.ur:x.en),ch:ur?ans.cu:ans.ch,eq:ans.eq,nm:ur?ans.ur:ans.en};
+  }
+  return{mode,prompt:ur?ans.ur:ans.en,lbl:ur?'صحیح فارمولا چنیں:':'Pick the correct formula:',a:ans.eq,o:all.map(x=>x.eq),ch:ur?ans.cu:ans.ch,eq:ans.eq,nm:ur?ans.ur:ans.en};
+}
+
+// --- Game Launchers & Handlers ---
+function quiz(){gClear();G={g:'quiz',i:0,s:0,cur:gen(S.gcls),done:false,lock:false};render()}
+function pick(v,el){if(!G||G.lock)return;G.lock=true;const ok=v==G.cur.a;if(ok)G.s++;el.classList.add(ok?'ok':'bad');if(!ok)document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v==G.cur.a)b.classList.add('ok')});
+setTimeout(()=>{if(!G||G.g!='quiz')return;G.i++;if(G.i>=10){G.done=true;gBestSave('quiz_'+S.gcls,G.s);addXP(G.s*10)}else{G.cur=gen(S.gcls);G.lock=false}render()},750)}
+
+function memory(){gClear();let p=[];const used=new Set();let tries=0;
+while(p.length<6&&tries<40){tries++;let x=gen(S.gcls);if(used.has(x.qt))continue;used.add(x.qt);p.push({id:p.length,q:x.qt,a:x.a})}
 let cards=[];p.forEach(x=>{cards.push({id:x.id,t:x.q,f:0,d:0});cards.push({id:x.id,t:x.a,f:0,d:0})});
 G={g:'mem',c:cards.sort(()=>Math.random()-.5),sel:[],mv:0,lock:false};render()}
-function flip(i){const c=G.c[i];if(G.lock||c.f||c.d)return;c.f=1;G.sel.push(i);
+function flip(i){if(!G||G.g!='mem')return;const c=G.c[i];if(G.lock||c.f||c.d)return;c.f=1;G.sel.push(i);
 if(G.sel.length==2){G.mv++;const[a,b]=G.sel.map(j=>G.c[j]);G.lock=true;
-setTimeout(()=>{if(a.id==b.id&&a.t!=b.t){a.d=b.d=1;if(G.c.every(c=>c.d))addXP(30)}else{a.f=b.f=0}G.sel=[];G.lock=false;render()},800)}render()}
+setTimeout(()=>{if(!G||G.g!='mem')return;if(a.id==b.id&&a.t!=b.t){a.d=b.d=1;if(G.c.every(x=>x.d)){G.done=true;addXP(30)}}else{a.f=b.f=0}G.sel=[];G.lock=false;render()},800)}render()}
+
+function tfStart(){
+  gClear();
+  const list=shuf((TF_BANK[S.gcls]||TF_BANK[10]).slice());
+  G={g:'tf',list,i:0,s:0,tot:0,combo:0,bestC:0,time:45,done:false,fb:null};
+  GTM=setInterval(()=>{if(!G||G.g!='tf'||G.done)return gClear();G.time--;const el=document.getElementById('gt');if(el)el.textContent=G.time+'s';if(G.time<=0){G.done=true;gClear();gBestSave('tf_'+S.gcls,G.s);addXP(Math.min(G.s*5,100));render()}},1000);
+  render();
+}
+function tfPick(val){
+  if(!G||G.g!='tf'||G.done||G.fb)return;
+  const cur=G.list[G.i%G.list.length],ok=(val===cur.ans);
+  G.tot++;
+  if(ok){G.combo++;G.bestC=Math.max(G.bestC,G.combo);G.s+=(G.combo>=3?2:1);if(G.combo>=3)addXP(5)}else{G.combo=0}
+  G.fb={ok,exp:gUr()?cur.eu:cur.ee};
+  render();
+  setTimeout(()=>{if(!G||G.g!='tf'||G.done)return;G.fb=null;G.i++;if(G.i>=G.list.length){G.list=shuf(G.list);G.i=0}render()},900);
+}
+
+function fbStart(){gClear();G={g:'fb',i:0,s:0,cur:makeBlankQ(S.gcls),done:false,picked:null};render()}
+function fbPick(idx){
+  if(!G||G.g!='fb'||G.done||G.picked!==null)return;
+  G.picked=idx;
+  const ok=(G.cur.o[idx]===G.cur.a);if(ok)G.s++;
+  render();
+}
+function fbNext(){
+  if(!G||G.g!='fb')return;
+  G.i++;
+  if(G.i>=10){G.done=true;gBestSave('fb_'+S.gcls,G.s);addXP(G.s*10)}
+  else{G.cur=makeBlankQ(S.gcls);G.picked=null}
+  render();
+}
+
+function frStart(){gClear();G={g:'fr',i:0,s:0,cur:makeFormulaQ(S.gcls),done:false,picked:null};render()}
+function frPick(idx){
+  if(!G||G.g!='fr'||G.done||G.picked!==null)return;
+  G.picked=idx;
+  const ok=(G.cur.o[idx]===G.cur.a);if(ok)G.s++;
+  render();
+}
+function frNext(){
+  if(!G||G.g!='fr')return;
+  G.i++;
+  if(G.i>=10){G.done=true;gBestSave('fr_'+S.gcls,G.s);addXP(G.s*10)}
+  else{G.cur=makeFormulaQ(S.gcls);G.picked=null}
+  render();
+}
+
+function gamesView(){
+  if(!G){
+    const bs=gBestRead(),ur=gUr();
+    const row=(ic,ti,ds,key,fn)=>`<div class="card gcard" onclick="${fn}"><div class="gic">${ic}</div><div style="flex:1"><b>${ti}</b><div class="mu" style="line-height:1.5">${ds}</div>${bs[key]?`<div class="gmeta">🏆 ${t('best_sc')}: ${bs[key]}</div>`:''}</div><span class="btn sm">›</span></div>`;
+    return `<p class="mu" style="margin:0 0 8px">${t('g_sub')} (${t('cls')} ${S.gcls} · ${ur?'اردو':'English'})</p>`
+      + clsChips('gcls','pg')
+      + row('⚡',t('quiz'),t('qd'),'quiz_'+S.gcls,'quiz()')
+      + row('🔥',t('tf_t'),t('tf_d'),'tf_'+S.gcls,'tfStart()')
+      + row('🎯',t('fb_t'),t('fb_d'),'fb_'+S.gcls,'fbStart()')
+      + row('🧠',t('fr_t'),t('fr_d'),'fr_'+S.gcls,'frStart()')
+      + row('🧩',t('mem'),t('md'),'mem_'+S.gcls,'memory()');
+  }
+  const ur=gUr();
+  if(G.g=='quiz'){
+    if(G.done){const p=Math.round(G.s*10);return`<div class="card ctr"><div style="font-size:48px">${G.s>=7?'🏆':'👍'}</div><h2>${t('sc')}: ${G.s}/10</h2><p class="mu">${gMsg(p)}</p><button class="btn" onclick="quiz()">${t('again')}</button> <button class="btn o" onclick="gBack()">←</button></div>`}
+    return`<div class="gstat"><button class="btn o sm" onclick="gBack()">✕</button><span class="sp"></span><span class="pill2">${t('q')} ${G.i+1}/10 · ${t('sc')} ${G.s}</span></div><div class="bar"><i style="width:${G.i*10}%"></i></div><div class="card" style="margin-top:10px"><div class="gq">${G.cur.q}</div></div><div class="opts" style="direction:ltr">${G.cur.o.map(o=>`<button class="opt" data-v="${esc(o)}" onclick="pick(this.dataset.v,this)">${esc(o)}</button>`).join('')}</div>`;
+  }
+  if(G.g=='mem'){
+    const w=G.c.every(c=>c.d),left=G.c.filter(c=>!c.d).length/2;
+    return`<div class="gstat"><button class="btn o sm" onclick="gBack()">✕</button><span class="sp"></span><span class="pill2">${t('moves')}: ${G.mv} · ${left} ${t('pairs')}</span></div><div class="mem">${G.c.map((c,i)=>`<button class="mc ${c.d?'d':c.f?'f':''}" onclick="flip(${i})">${c.f||c.d?esc(c.t):'?'}</button>`).join('')}</div>${w?`<div class="card ctr" style="margin-top:14px"><h2>${t('win')}</h2><p class="mu">${t('moves')}: ${G.mv} · +30 XP</p><button class="btn" onclick="memory()">${t('again')}</button> <button class="btn o" onclick="gBack()">←</button></div>`:''}`;
+  }
+  if(G.g=='tf'){
+    if(G.done){return`<div class="card ctr"><div style="font-size:46px">${G.s>=8?'🏆':G.s>=4?'🔥':'💪'}</div><h2 style="margin:6px 0">${t('timeup')}</h2><p style="font-size:20px;font-weight:800;margin:4px 0">${t('sc')}: ${G.s}</p><p class="mu">${G.tot} ${ur?'سوال حل کیے':'answered'} · ${t('combo')}: ×${G.bestC}</p><button class="btn" onclick="tfStart()">${t('again')}</button> <button class="btn o" onclick="gBack()">←</button></div>`}
+    const cur=G.list[G.i%G.list.length];
+    return`<div class="gstat"><button class="btn o sm" onclick="gBack()">✕</button><span class="pill2">${t('sc')}: ${G.s}</span>${G.combo>=2?`<span class="combo">🔥 ${t('combo')} ×${G.combo}</span>`:''}<span class="sp"></span><b id="gt" style="direction:ltr;color:${G.time<=10?'var(--bad)':'var(--p)'}">${G.time}s</b></div><div class="bar"><i style="width:${Math.max(0,(G.time/45)*100)}%;background:${G.time<=10?'var(--bad)':'var(--ac)'}"></i></div><div class="card" style="margin-top:12px"><div class="gq">${esc(ur?cur.ur:cur.en)}</div></div><div class="tfrow"><button class="tfbtn tr" ${G.fb?'disabled':''} onclick="tfPick(true)">${t('btn_t')}</button><button class="tfbtn fl" ${G.fb?'disabled':''} onclick="tfPick(false)">${t('btn_f')}</button></div>${G.fb?`<div class="card gexp" style="border-color:${G.fb.ok?'var(--ok)':'var(--bad)'}"><b style="color:${G.fb.ok?'var(--ok)':'var(--bad)'}">${G.fb.ok?t('right'):t('wrong')}</b><br>${esc(G.fb.exp)}</div>`:''}`;
+  }
+  if(G.g=='fb'){
+    if(G.done){const p=G.s*10;return`<div class="card ctr"><div style="font-size:48px">${G.s>=7?'🏆':'👍'}</div><h2>${t('sc')}: ${G.s}/10</h2><p class="mu">${gMsg(p)}</p><button class="btn" onclick="fbStart()">${t('again')}</button> <button class="btn o" onclick="gBack()">←</button></div>`}
+    const cur=G.cur,pk=G.picked;
+    const eqHtml=`<div class="feq" style="text-align:center;font-size:18px;padding:14px 10px">${esc(cur.l)} <span class="blank">${pk!==null?esc(cur.a):'?'}</span> ${esc(cur.r)}</div>`;
+    const opts=cur.o.map((o,i)=>{let cl='opt';if(pk!==null){if(o===cur.a)cl+=' ok';else if(i===pk)cl+=' bad'}return`<button class="${cl}" style="font-size:16px" ${pk!==null?'disabled':''} onclick="fbPick(${i})">${esc(o)}</button>`}).join('');
+    return`<div class="gstat"><button class="btn o sm" onclick="gBack()">✕</button><span class="sp"></span><span class="pill2">${t('q')} ${G.i+1}/10 · ${t('sc')} ${G.s}</span></div><div class="bar"><i style="width:${G.i*10}%"></i></div><div class="card" style="margin-top:10px"><span class="ftag">${esc(cur.tag)}</span>${eqHtml}</div><div class="opts" style="direction:ltr">${opts}</div>${pk!==null?`<div class="card gexp"><b>${cur.o[pk]===cur.a?t('right'):t('wrong')}</b><br>${esc(cur.exp)}</div><button class="btn" style="width:100%" onclick="fbNext()">${G.i<9?t('nxt_q'):t('see_res')}</button>`:''}`;
+  }
+  if(G.g=='fr'){
+    if(G.done){const p=G.s*10;return`<div class="card ctr"><div style="font-size:48px">${G.s>=7?'🏆':'👍'}</div><h2>${t('sc')}: ${G.s}/10</h2><p class="mu">${gMsg(p)}</p><button class="btn" onclick="frStart()">${t('again')}</button> <button class="btn o" onclick="gBack()">←</button></div>`}
+    const cur=G.cur,pk=G.picked;
+    const promptHtml=cur.mode===0?`<div class="feq" style="text-align:center;font-size:16px;padding:12px">${esc(cur.prompt)}</div>`:`<div class="gq" style="padding:10px">${esc(cur.prompt)}</div>`;
+    const opts=cur.o.map((o,i)=>{let cl='qo';if(pk!==null){if(o===cur.a)cl+=' ok';else if(i===pk)cl+=' bad'}return`<button class="${cl}" style="${cur.mode===1?'direction:ltr;text-align:center;justify-content:center;font-weight:700;font-size:14px':''}" ${pk!==null?'disabled':''} onclick="frPick(${i})"><span>${esc(o)}</span></button>`}).join('');
+    return`<div class="gstat"><button class="btn o sm" onclick="gBack()">✕</button><span class="sp"></span><span class="pill2">${t('q')} ${G.i+1}/10 · ${t('sc')} ${G.s}</span></div><div class="bar"><i style="width:${G.i*10}%"></i></div><div class="card" style="margin-top:10px"><p class="mu ctr" style="margin:0 0 8px">${esc(cur.lbl)}</p>${promptHtml}</div><div class="qos">${opts}</div>${pk!==null?`<div class="card gexp"><span class="ftag">${esc(cur.ch)}</span><br><b>${cur.o[pk]===cur.a?t('right'):t('wrong')}</b> ${esc(cur.nm)}<div class="feq" style="margin-top:6px">${esc(cur.eq)}</div></div><button class="btn" style="width:100%" onclick="frNext()">${G.i<9?t('nxt_q'):t('see_res')}</button>`:''}`;
+  }
+  return '';
+}
 const clsChips=(k,fn)=>'<div class="chips">'+[9,10].map(c=>`<button class="chip ${S[k]==c?'on':''}" onclick="${fn}(${c})">${t('cls')} ${c}</button>`).join('')+'</div>';
 function view(){
 if(QZ)return quizView();
@@ -599,23 +951,20 @@ return`${S.err2?`<div class="card" style="border-color:var(--bad)"><p class="err
 ${homeTests.length?`<h2>🎯 ${t('mtests')} · ${t('cls')} ${S.cls}</h2>${homeTests.map(testCard).join('')}`:''}
 <div class="card">📢 ${ANN[S.lang]}</div>${LIVE?`<div class="card" style="border-color:#dc2626"><b>🔴 ${t('livenow')}: ${esc(LIVE.title||'')}</b><div class="mu" style="margin:4px 0 8px">${esc(LIVE.when||'')}</div>${LIVE.url?`<a class="btn sm" href="${safeUrl(LIVE.url)}" target="_blank" rel="noopener">${t('joinlive')}</a>`:''}</div>`:''}
 <div class="grid"><div class="tile" onclick="tab('study')"><span class="ic">🎬</span>${t('vid')}</div><div class="tile" onclick="tab('study')"><span class="ic">📄</span>${t('pdf')}</div><div class="tile" onclick="tab('games')"><span class="ic">🎮</span>${t('quiz')}</div><div class="tile" onclick="tab('games')"><span class="ic">🧩</span>${t('mem')}</div></div>
-<h2>${t('cls')}</h2>${clsChips('cls','pc')}<h2>${t('frm')}</h2><div class="card" style="direction:ltr;text-align:left;font-weight:600;font-size:14px">${FORM[S.cls].map(f=>`<div style="padding:4px 0">${f}</div>`).join('')}</div><h2>${t('fol')}</h2>${socials()}`}
+<h2>${t('cls')}</h2>${clsChips('cls','pc')}${frmCardHtml()}<h2>${t('fol')}</h2>${socials()}`}
 if(S.tab=='saved')return savedView();
 if(S.tab=='study')return studyView();
 if(S.tab=='practice')return practiceView();
 if(S.tab=='admin'&&isAdmin())return adminView();
 if(S.tab=='shorts')return shortsView();
-if(S.tab=='games'){if(!G)return clsChips('gcls','pg')+`<div class="card" onclick="quiz()"><div class="row"><span style="font-size:34px">⚡</span><div><b>${t('quiz')}</b><div class="mu">${t('qd')}</div></div></div></div><div class="card" onclick="memory()"><div class="row"><span style="font-size:34px">🧩</span><div><b>${t('mem')}</b><div class="mu">${t('md')}</div></div></div></div>`;
-if(G.g=='quiz'){if(G.done)return`<div class="card ctr"><div style="font-size:48px">${G.s>=7?'🏆':'👍'}</div><h2>${t('sc')}: ${G.s}/10</h2><button class="btn" onclick="quiz()">${t('again')}</button> <button class="btn o" onclick="tab('games')">←</button></div>`;
-return`<div class="bar"><i style="width:${G.i*10}%"></i></div><p class="mu ctr">${t('q')} ${G.i+1}/10 · ${t('sc')} ${G.s}</p><div class="card"><div class="q">${G.cur.q}</div></div><div class="opts" style="direction:ltr">${G.cur.o.map(o=>`<button class="opt" data-v="${o}" onclick="pick('${o}',this)">${o}</button>`).join('')}</div>`}
-const w=G.c.every(c=>c.d);return`<p class="mu ctr">${t('moves')}: ${G.mv}</p><div class="mem">${G.c.map((c,i)=>`<button class="mc ${c.d?'d':c.f?'f':''}" onclick="flip(${i})">${c.f||c.d?c.t:'?'}</button>`).join('')}</div>${w?`<div class="card ctr" style="margin-top:14px"><h2>${t('win')}</h2><button class="btn" onclick="memory()">${t('again')}</button></div>`:''}<p class="ctr"><button class="btn o sm" onclick="tab('games')">←</button></p>`}
+if(S.tab=='games')return gamesView();
 return profileCard()+savedCards()+`<div class="card"><h2 style="margin-top:0">📲 ${t('ih')}</h2><ol class="steps"><li>${t('i1')}</li><li>${t('i2')}</li><li>${t('i3')}</li><li>${t('i4')}</li></ol></div><div class="card ctr"><img src="${LOGO}" alt="GrowMaths" style="width:110px;height:110px;border-radius:50%;background:#fff;margin-bottom:8px"><b>growmathsofficial</b><p class="mu">${t('sub')}</p><a class="btn" href="${INSTA}" target="_blank" rel="noopener">${t('ins')}</a></div>${contactCard()}`}
-function pc(c){S.cls=c;S.sp=S.sc=S.sk=S.se='';S.sx=0;save();render();window.fbLoadContent&&fbLoadContent()}function pg(c){S.gcls=c;save();render()}function pm(m){S.med=m;S.sp=S.sc=S.sk=S.se='';S.sx=0;save();render();window.fbLoadContent&&fbLoadContent()}
+function pc(c){S.cls=c;S.gcls=c;S.sp=S.sc=S.sk=S.se='';S.sx=0;FRM_CLS=0;save();render();window.fbLoadContent&&fbLoadContent()}function pg(c){S.gcls=c;save();render()}function pm(m){S.med=m;S.sp=S.sc=S.sk=S.se='';S.sx=0;save();render();window.fbLoadContent&&fbLoadContent()}
 function render(){if(S.cls<9)S.cls=9;if(S.gcls<9)S.gcls=9;cbShow();document.body.dir=S.lang=='ur'?'rtl':'ltr';document.documentElement.lang=S.lang;
 document.getElementById('tag').textContent=t('tag');document.getElementById('lb').textContent=t('lb');
 document.getElementById('hd').innerHTML=(AUTH&&isAdmin())?'<span class="adm">👑 Admin</span>':'';
 document.getElementById('app').innerHTML=(AUTH?view():authView())+`<p class="mu ctr" style="font-size:11px;margin-top:20px">${t('rt')}</p>`;
-const inTest=!!(AUTH&&QZ&&!QZ.done);document.getElementById('lb').style.visibility=inTest?'hidden':'visible';document.getElementById('nav').style.display=inTest?'none':'flex';document.getElementById('nav').innerHTML=!AUTH?'':[['home','🏠'],['study','📚'],['shorts','📱'],['practice','✏️'],['more','⋯']].map(x=>`<button class="${S.tab==x[0]?'on':''}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join('');setTimeout(()=>{if(QZ&&QZ.end&&!QZ.done)qTick();if(S.tab=='admin'&&S.as=='study'&&isAdmin())admFill();if(S.tab=='admin'&&S.as=='tests'&&isAdmin())admTestFill();if(!AUTH&&!NEWU&&!S.loading&&!S.ph)authChk()},0)}
+const inTest=!!(AUTH&&QZ&&!QZ.done);const hideLb=inTest||(AUTH&&!isAdmin());document.getElementById('lb').style.visibility=hideLb?'hidden':'visible';if(typeof frmStop==='function'&&(!AUTH||S.tab!=='home'||QZ))frmStop();document.getElementById('nav').style.display=inTest?'none':'flex';document.getElementById('nav').innerHTML=!AUTH?'':[['home','🏠'],['study','📚'],['shorts','📱'],['practice','✏️'],['more','⋯']].map(x=>`<button class="${S.tab==x[0]?'on':''}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join('');setTimeout(()=>{if(QZ&&QZ.end&&!QZ.done)qTick();if(AUTH&&S.tab==='home'&&!QZ&&typeof frmStart==='function')frmStart();if(S.tab=='admin'&&S.as=='study'&&isAdmin())admFill();if(S.tab=='admin'&&S.as=='tests'&&isAdmin())admTestFill();if(!AUTH&&!NEWU&&!NEED_MED&&!S.loading&&!S.ph)authChk()},0)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(S.th)document.documentElement.setAttribute('data-theme',S.th);
 S.loading=true;setTimeout(()=>{if(S.loading){S.loading=false;S.err=t('er_l');render()}},12000);
@@ -636,22 +985,38 @@ const ref=()=>doc(db,'users',auth.currentUser.uid);
 const det=e=>{let m=String((e&&e.message)||'');const sr=e&&e.customData&&e.customData._serverResponse;if(sr)m+=' '+(typeof sr=='string'?sr:JSON.stringify(sr));return m.replace(/\s+/g,' ').slice(0,320)};
 const fail=e=>{const c=(e&&e.code)||'';S.err=c=='auth/invalid-verification-code'||c=='auth/code-expired'?t('er_o'):c=='auth/too-many-requests'?t('er_m'):c=='auth/quota-exceeded'?t('er_q'):(c=='auth/billing-not-enabled'||c=='auth/operation-not-allowed')?t('er_bill'):c=='auth/invalid-phone-number'?t('er_p'):c=='auth/requires-recent-login'?t('er_r'):(c=='auth/popup-closed-by-user'||c=='auth/cancelled-popup-request')?'':t('er_l')+' ['+(c||'')+(det(e)?' | '+det(e):'')+']';console.warn(e);render()};
 onAuthStateChanged(auth,async u=>{S.err='';
-if(!u){AUTH=false;U=null;NEWU=null;P={};ST={xp:0,streak:0,last:''};AIU={d:'',n:0};S.loading=false;S.ph=0;return render()}
+if(!u){AUTH=false;U=null;NEWU=null;NEED_MED=false;if(typeof frmStop==='function')frmStop();if(typeof gClear==='function')gClear();P={};ST={xp:0,streak:0,last:''};AIU={d:'',n:0};S.loading=false;S.ph=0;return render()}
 try{const d=await getDoc(doc(db,'users',u.uid));const id=u.email||u.phoneNumber||'';
-if(d.exists()){const x=d.data();U={n:x.name,id,uid:u.uid};P=x.progress||{};ST={xp:x.xp||0,streak:x.streak||0,last:x.last||''};AIU={d:x.aiDate||'',n:x.aiCount||0};if(x.cls)S.cls=x.cls;if(x.med)S.med=x.med;save();NEWU=null;AUTH=true;touch();fbLoadContent();try{if(sessionStorage.getItem('gm_adm')){sessionStorage.removeItem('gm_adm');if(isAdmin()){S.tab='admin';S.as='study'}else{S.err2=t('admnot')}}}catch(e){}}
-else{NEWU={uid:u.uid,id,name:u.displayName||S.pn||''}}}catch(e){console.warn(e);S.err=t('er_l')}
+if(d.exists()){const x=d.data();U={n:x.name,id,uid:u.uid};P=x.progress||{};ST={xp:x.xp||0,streak:x.streak||0,last:x.last||''};AIU={d:x.aiDate||'',n:x.aiCount||0};if(x.cls){S.cls=x.cls;S.gcls=x.cls}if(x.med==='ur'||x.med==='en'){S.med=x.med;if(!isAdmin())S.lang=x.med;NEED_MED=false}else if(!isAdmin()){NEED_MED=true;SEL_MED=S.med||'ur'}save();NEWU=null;AUTH=!NEED_MED;if(AUTH){touch();fbLoadContent()}try{if(sessionStorage.getItem('gm_adm')){sessionStorage.removeItem('gm_adm');if(isAdmin()){S.tab='admin';S.as='study'}else{S.err2=t('admnot')}}}catch(e){}}
+else{NEED_MED=false;SEL_MED=S.med||'ur';NEWU={uid:u.uid,id,name:u.displayName||S.pn||''}}}catch(e){console.warn(e);S.err=t('er_l')}
 S.loading=false;render()});
 window.fbGoogle=async()=>{S.err='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=(e&&e.code)||'';if(c=='auth/popup-blocked'||c=='auth/operation-not-supported-in-this-environment')try{await signInWithRedirect(auth,new GoogleAuthProvider())}catch(x){fail(x)}else fail(e)}};
 window.fbSendOtp=async()=>{S.err='';const n=val('a_t').replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(n)){S.err=t('er_p');return render()}
 try{rcv=rcv||new RecaptchaVerifier(auth,'rc',{size:'invisible','expired-callback':()=>{try{rcv&&rcv.clear()}catch(x){}rcv=null}});conf=await signInWithPhoneNumber(auth,'+91'+n,rcv);S.ph=1;S.pph=n;render()}catch(e){try{rcv&&rcv.clear()}catch(x){}rcv=null;fail(e)}};
 window.fbVerify=async()=>{S.err='';try{await conf.confirm(val('a_o').trim())}catch(e){fail(e)}};
 window.fbSaveProfile=async()=>{S.err='';const n=val('a_n').trim();if(!n){S.err=t('e1');return render()}
-const c=+val('a_c')||9,m=val('a_m')||'ur';try{await setDoc(ref(),{name:n,cls:c,med:m,progress:{},xp:0,streak:0,last:'',aiDate:'',aiCount:0,createdAt:serverTimestamp()});U={n,id:NEWU.id,uid:NEWU.uid};P={};ST={xp:0,streak:0,last:''};AIU={d:'',n:0};S.cls=c;S.med=m;save();NEWU=null;AUTH=true;touch();render();fbLoadContent()}catch(e){fail(e)}};
+const c=+val('a_c')||9,m=SEL_MED||val('a_m')||'ur';try{await setDoc(ref(),{name:n,cls:c,med:m,progress:{},xp:0,streak:0,last:'',aiDate:'',aiCount:0,createdAt:serverTimestamp()});U={n,id:NEWU.id,uid:NEWU.uid};P={};ST={xp:0,streak:0,last:''};AIU={d:'',n:0};S.cls=c;S.gcls=c;S.med=m;S.lang=m;S.sm='';save();NEWU=null;NEED_MED=false;AUTH=true;touch();render();fbLoadContent()}catch(e){fail(e)}};
+window.fbSaveMediumOnly=async()=>{S.err='';if(!auth.currentUser)return;const m=SEL_MED||'ur';try{await setDoc(ref(),{med:m,updatedAt:serverTimestamp()},{merge:true});S.med=m;S.lang=m;S.sm='';save();NEED_MED=false;AUTH=true;touch();render();fbLoadContent(true)}catch(e){fail(e)}};
+window.fbChangeMed=async m=>{if(!auth.currentUser||!AUTH)return;try{await setDoc(ref(),{med:m,updatedAt:serverTimestamp()},{merge:true});S.med=m;if(!isAdmin())S.lang=m;S.sm='';S.sp=S.sc=S.sk=S.se='';S.sx=0;FRM_CLS=0;G=null;save();clearContentCache();EXLOAD=U.uid;await fbLoadContent(true);render()}catch(e){fail(e)}};
 window.fbSync=()=>{if(!auth.currentUser||!AUTH)return;clearTimeout(tm);tm=setTimeout(()=>setDoc(ref(),{progress:P,xp:ST.xp,streak:ST.streak,last:ST.last,updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.warn(e)),800)};
 window.fbSaveAi=u=>{if(!auth.currentUser||!AUTH)return;setDoc(ref(),{aiDate:u.d,aiCount:u.n},{merge:true}).catch(e=>console.warn(e))};
 const clearContentCache=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('gm_c_')).forEach(k=>localStorage.removeItem(k))}catch(e){}};
-window.fbLoadContent=async force=>{try{const adm=isAdmin(),key='gm_c_'+(adm?'all':S.cls+S.med);let arr=null;if(force)clearContentCache();else{try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<CONTENT_CACHE_MS)arr=c.d}catch(e){}}
-if(!arr){const r=await window.fsGet('content',adm?[]:[['cls','==',S.cls],['med','==',S.med]]);arr=r.map(d=>({...d,createdAt:ms(d.createdAt)}));try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:arr}))}catch(e){}}
+window.fbLoadContent=async force=>{try{const adm=isAdmin(),key='gm_c_v2_'+(adm?'all':S.cls+'_'+S.med);let arr=null;if(force)clearContentCache();else{try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<CONTENT_CACHE_MS)arr=c.d}catch(e){}}
+if(!arr){
+  let r=[];
+  if(adm){r=await window.fsGet('content',[])}
+  else{
+    const [medRes,shortRes]=await Promise.all([
+      window.fsGet('content',[['cls','==',S.cls],['med','==',S.med]]).catch(()=>[]),
+      window.fsGet('content',[['kind','==','short']]).catch(()=>[])
+    ]);
+    const mp=new Map();
+    medRes.concat(shortRes).forEach(d=>mp.set(d.id,d));
+    r=[...mp.values()];
+  }
+  arr=r.map(d=>({...d,createdAt:ms(d.createdAt)}));
+  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:arr}))}catch(e){}
+}
 setRemote(arr)}catch(e){console.warn(e)}window.loadExtras&&loadExtras()};
 window.fbAddContent=async()=>{S.err='';S.ok='';const tt=val('c_t').trim();let u=val('c_u').trim();if(!tt||!u){S.err=t('e5');return render()}
 const y=ytid(u);if(y)u='https://youtu.be/'+y;
@@ -673,8 +1038,8 @@ if(!aiC||aiK!==sys){let B;try{B=await import('https://www.gstatic.com/firebasejs
 let ai;try{const a2=getApps().find(x=>x.name=='ai')||initializeApp(FBCFG,'ai');if(AC_KEY&&!window.__ac){const AC=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js');AC.initializeAppCheck(a2,{provider:new AC.ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});window.__ac=1}ai=B.getAI(a2,{backend:new B.GoogleAIBackend()})}catch(e){throw er('init',e)}
 const names=aiM?[aiM]:AI_MODELS;const errs=[];for(const n of names){try{const c=B.getGenerativeModel(ai,{model:n,systemInstruction:sys}).startChat();const r=await c.sendMessage(text);aiC=c;aiK=sys;aiM=n;return r.response.text()}catch(e){errs.push(n+' → '+dt(e));console.warn(n,e)}}throw er('send',errs.join(' || '))}
 try{const r=await aiC.sendMessage(text);return r.response.text()}catch(e){throw er('send',e)}};
-window.fbOut=async()=>{if(typeof detachExamGuards==='function')detachExamGuards();clearInterval(QTM);QZ=null;try{await signOut(auth)}catch(e){}try{localStorage.removeItem('gm_ai')}catch(e){}AIU={d:'',n:0};EXLOAD='';ATT=[];MIST=[];SAVED=[];S.tab='home';render()};
-window.fbDelete=async()=>{if(typeof detachExamGuards==='function')detachExamGuards();clearInterval(QTM);QZ=null;S.err='';try{await deleteDoc(ref());await deleteUser(auth.currentUser);try{localStorage.removeItem('gm_ai')}catch(e){}AIU={d:'',n:0};EXLOAD='';ATT=[];MIST=[];SAVED=[];S.tab='home'}catch(e){if(e&&e.code=='auth/requires-recent-login'){try{await signOut(auth)}catch(x){}}fail(e)}};
+window.fbOut=async()=>{if(typeof detachExamGuards==='function')detachExamGuards();if(typeof gClear==='function')gClear();if(typeof frmStop==='function')frmStop();clearInterval(QTM);QZ=null;NEED_MED=false;try{await signOut(auth)}catch(e){}try{localStorage.removeItem('gm_ai')}catch(e){}AIU={d:'',n:0};EXLOAD='';ATT=[];MIST=[];SAVED=[];S.tab='home';render()};
+window.fbDelete=async()=>{if(typeof detachExamGuards==='function')detachExamGuards();if(typeof gClear==='function')gClear();if(typeof frmStop==='function')frmStop();clearInterval(QTM);QZ=null;NEED_MED=false;S.err='';try{await deleteDoc(ref());await deleteUser(auth.currentUser);try{localStorage.removeItem('gm_ai')}catch(e){}AIU={d:'',n:0};EXLOAD='';ATT=[];MIST=[];SAVED=[];S.tab='home'}catch(e){if(e&&e.code=='auth/requires-recent-login'){try{await signOut(auth)}catch(x){}}fail(e)}};
 </script>
 </body>
 </html>

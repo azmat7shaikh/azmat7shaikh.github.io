@@ -235,6 +235,18 @@ body[dir=rtl] .feq{text-align:left}
 .mile_tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;background:#fef3c7;color:#92400e;margin-bottom:6px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mile_tag{background:#451a03;color:#fde68a}}
 :root[data-theme="dark"] .mile_tag{background:#451a03;color:#fde68a}
+
+.mq_wrap{overflow:hidden;white-space:nowrap;flex:1;min-width:0;position:relative;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.mq_track{display:inline-flex;align-items:center;width:max-content;will-change:transform}
+.mq_item{display:inline-block;padding-inline-end:44px;unicode-bidi:plaintext}
+.mq_ltr .mq_track{animation:mqScrollLTR 11s linear infinite}
+.mq_rtl .mq_track{animation:mqScrollRTL 11s linear infinite}
+.mq_wrap:active .mq_track{animation-play-state:paused}
+@keyframes mqScrollRTL{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes mqScrollLTR{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.mq_test{font-weight:700;font-size:15px;line-height:1.8}
+.mq_vid{font-weight:700;font-size:14px;line-height:1.8}
+@media(prefers-reduced-motion:reduce){.mq_track{animation:none!important}}
 </style>
 </head>
 <body>
@@ -656,6 +668,12 @@ function mergeLocks(){
 function getAttemptsFor(tid){return ATT.filter(a=>a.tid==tid)}
 function getStrictAttempt(tid){return ATT.find(a=>a.tid==tid&&(a.strict||String(a.id||'').startsWith('m_')))}
 function getLastAttempt(tid){const ats=getAttemptsFor(tid);if(!ats.length)return null;return ats.slice().sort((a,b)=>((b.startedAt||ms(b.at)||0)-(a.startedAt||ms(a.at)||0)))[0]}
+function mqHtml(text,cls){
+  const isUr=(S.med==='ur'||S.lang==='ur');
+  const dirCls=isUr?'mq_ltr':'mq_rtl';
+  const s=esc(text||'');
+  return`<div class="mq_wrap ${dirCls} ${cls||''}" dir="ltr"><div class="mq_track"><span class="mq_item">${s}</span><span class="mq_item" aria-hidden="true">${s}</span></div></div>`;
+}
 function testCard(x){
   const m=testMeta(x),ats=getAttemptsFor(x.id),stAt=m.strict?getStrictAttempt(x.id):null;
   const best=ats.length?Math.max(...ats.map(a=>a.total?Math.round(a.score*100/a.total):0)):null;
@@ -668,17 +686,17 @@ function testCard(x){
     const auto=['back','switch','exit','close'].includes(stAt.autoReason);
     badge=auto?`<span class="pill2 au">${t('autob')}</span>`:`<span class="pill2 dn">✓ ${t('doneb')}</span>`;
     meta=`${t('sc')}: <b>${stAt.score}/${stAt.total} (${pct}%)</b>${auto?' · '+t('autob'):''}`;
-    return`<div class="card tcard_top_accent"><div class="row"><b class="sp" style="unicode-bidi:plaintext">${esc(x.title)}</b>${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn o sm" onclick="openSavedResult('${x.id}','${stAt.id}')">📊 ${t('viewres')}</button>${isAdmin()?`<button class="btn o sm" style="border-color:var(--bad);color:var(--bad)" onclick="adminResetTest('${x.id}','${stAt.id}')">↺ Reset (Admin)</button>`:''}</div></div>`;
+    return`<div class="card tcard_top_accent"><div class="row">${mqHtml(x.title,"mq_test")}${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn o sm" onclick="openSavedResult('${x.id}','${stAt.id}')">📊 ${t('viewres')}</button>${isAdmin()?`<button class="btn o sm" style="border-color:var(--bad);color:var(--bad)" onclick="adminResetTest('${x.id}','${stAt.id}')">↺ Reset (Admin)</button>`:''}</div></div>`;
   }
   const pg=!m.strict?progGet(x.id):null;
   const lastAt=!m.strict?getLastAttempt(x.id):null;
   if(pg){
     badge=`<span class="pill2 lk">⏸ ${t('inprog')}</span>`;
     meta=`${t('q')} ${Math.min((pg.i||0)+1,pg.total||1)}/${pg.total||'—'}${pg.rem>0?' · ⏱ '+fmtSec(pg.rem)+' '+t('left_t'):''}${best!==null?' · '+t('best')+' '+best+'%':''}`;
-    return`<div class="card tcard_top_accent"><div class="row"><b class="sp" style="unicode-bidi:plaintext">${esc(x.title)}</b>${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn sm" onclick="askStartTest('${x.id}')">▶ ${t('cont_t')}</button>${lastAt?`<button class="btn o sm" onclick="openSavedResult('${x.id}','${lastAt.id}')">📊 ${t('lastres')}</button>`:''}</div></div>`;
+    return`<div class="card tcard_top_accent"><div class="row">${mqHtml(x.title,"mq_test")}${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn sm" onclick="askStartTest('${x.id}')">▶ ${t('cont_t')}</button>${lastAt?`<button class="btn o sm" onclick="openSavedResult('${x.id}','${lastAt.id}')">📊 ${t('lastres')}</button>`:''}</div></div>`;
   }
   if(best!==null)meta+=` · ${t('best')} ${best}%`;
-  return`<div class="card tcard_top_accent"><div class="row"><b class="sp" style="unicode-bidi:plaintext">${esc(x.title)}</b>${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn sm" onclick="askStartTest('${x.id}')">${ats.length?t('again'):t('start')}</button>${lastAt?`<button class="btn o sm" onclick="openSavedResult('${x.id}','${lastAt.id}')">📊 ${t('viewres')}</button>`:''}</div></div>`;
+  return`<div class="card tcard_top_accent"><div class="row">${mqHtml(x.title,"mq_test")}${badge}${testBmBtn(x.id)}</div><div class="mu" style="margin:4px 0 10px">${meta}</div><div class="b2"><button class="btn sm" onclick="askStartTest('${x.id}')">${ats.length?t('again'):t('start')}</button>${lastAt?`<button class="btn o sm" onclick="openSavedResult('${x.id}','${lastAt.id}')">📊 ${t('viewres')}</button>`:''}</div></div>`;
 }
 async function adminResetTest(tid,aid){
   try{await fsDel('users/'+U.uid+'/attempts',aid)}catch(e){console.warn(e)}
@@ -1483,7 +1501,7 @@ return`${S.ok2?`<div class="okbar">${esc(S.ok2)}</div>`:''}${S.err2?`<div class=
 <div class="card" style="margin-top:10px"><b>${t('prog')} · ${t('cls')} ${S.cls}</b><div class="bar" style="margin:8px 0"><i style="width:${pc}%"></i></div><span class="mu">${dn}/${tot} ${t('done')}</span></div>
 <div class="eng_strip"><button type="button" class="eng_pill" onclick="tab('practice')">🎯 <b>${t('eng_goal')}</b></button><button type="button" class="eng_pill" onclick="S.pt='test';tab('practice');startMist()">📓 <b>${t('eng_rev')}</b></button><div class="eng_pill">🔥 <b>${ST.streak}</b> ${t('stk')}</div></div>${homeTests.length?rotHeadingHtml('mock','<span class="pill2">'+homeTests.length+'</span>')+`<div class="hrail">${homeTests.map(x=>`<div class="card hcard mock_accent" style="flex:0 0 88%;max-width:340px">${testCard(x).replace(/^<div class="card tcard_top_accent">/,'').replace(/<\/div>$/,'')}</div>`).join('')}</div>`:''}
 <div class="card">📢 ${ANN[S.lang]}</div>${LIVE?`<div class="card" style="border-color:#dc2626"><b>🔴 ${t('livenow')}: ${esc(LIVE.title||'')}</b><div class="mu" style="margin:4px 0 8px">${esc(LIVE.when||'')}</div>${LIVE.url?`<a class="btn sm" href="${safeUrl(LIVE.url)}" target="_blank" rel="noopener">${t('joinlive')}</a>`:''}</div>`:''}
-${(()=>{const vids=STUDYI.filter(x=>x.kind=='learn'&&x.cls==S.cls&&x.med==S.med).sort(byOrd).slice(0,8);if(!vids.length)return'';return rotHeadingHtml('vid','<span class="pill2">'+vids.length+' '+t('vid_count')+'</span>')+'<div class="hrail">'+vids.map(v=>`<div class="card hcard vid_accent" style="cursor:pointer" onclick="playLec(\'${v.id}\')"><span class="mini_badge">${t('cls')} ${v.cls} · ${t('ch')} ${v.ch||'-'}</span><div style="font-weight:700;font-size:14px;line-height:1.5;unicode-bidi:plaintext">${esc(v.ex||v.title||'')}</div><div class="mu" style="margin-top:6px">▶ ${t('play')}</div></div>`).join('')+'</div>'})()}<div class="grid"><div class="tile" onclick="tab('study')"><span class="ic">🎬</span>${t('vid')}</div><div class="tile" onclick="tab('study')"><span class="ic">📄</span>${t('pdf')}</div><div class="tile" onclick="tab('games')"><span class="ic">🎮</span>${t('quiz')}</div><div class="tile" onclick="tab('games')"><span class="ic">🧩</span>${t('mem')}</div></div>
+${(()=>{const vids=STUDYI.filter(x=>x.kind=='learn'&&x.cls==S.cls&&x.med==S.med).sort(byOrd).slice(0,8);if(!vids.length)return'';return rotHeadingHtml('vid','<span class="pill2">'+vids.length+' '+t('vid_count')+'</span>')+'<div class="hrail">'+vids.map(v=>`<div class="card hcard vid_accent" style="cursor:pointer" onclick="playLec(\'${v.id}\')"><span class="mini_badge">${t('cls')} ${v.cls} · ${t('ch')} ${v.ch||'-'}</span>${mqHtml(v.ex||v.title||"","mq_vid")}<div class="mu" style="margin-top:6px">▶ ${t('play')}</div></div>`).join('')+'</div>'})()}<div class="grid"><div class="tile" onclick="tab('study')"><span class="ic">🎬</span>${t('vid')}</div><div class="tile" onclick="tab('study')"><span class="ic">📄</span>${t('pdf')}</div><div class="tile" onclick="tab('games')"><span class="ic">🎮</span>${t('quiz')}</div><div class="tile" onclick="tab('games')"><span class="ic">🧩</span>${t('mem')}</div></div>
 <h2>${t('cls')}</h2>${clsChips('cls','pc')}${frmCardHtml()}<h2>${t('fol')}</h2>${socials()}`}
 if(S.tab=='saved')return savedView();
 if(S.tab=='study')return studyView();

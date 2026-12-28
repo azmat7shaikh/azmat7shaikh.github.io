@@ -284,6 +284,27 @@ body[dir=rtl] .feq{text-align:left}
 .ai_spk_btn{border:0;background:transparent;color:var(--mu);font:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:8px;margin-top:4px;display:inline-flex;align-items:center;gap:4px}
 .ai_spk_btn:hover{background:var(--bg);color:var(--p)}
 .ai_live_st{font-size:12px;font-weight:700;color:var(--p);margin:4px 0}
+
+body[dir=ltr]{font-size:15.5px}
+body[dir=ltr] .card{font-size:15px}
+body[dir=ltr] .mu{font-size:14px}
+body[dir=ltr] .ch .t{font-size:15.5px}
+body[dir=ltr] .part_tile b{font-size:16px}
+body[dir=ltr] .part_tile small{font-size:13px}
+body[dir=ltr] .sec_tile b{font-size:15px}
+body[dir=ltr] .wt_tag{font-size:12px}
+body[dir=ltr] .tile{font-size:15px}
+.part_tile .p_ic{width:64px;height:64px;border-radius:18px;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto;line-height:1}
+.sec_tile .s_ic{width:60px;height:60px;border-radius:16px;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto;line-height:1}
+.tile .ic{font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;line-height:1}
+.num{display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.gic{display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1}
+.sec_tile,.part_tile,.tile{align-items:center;justify-content:center;text-align:center}
+.board_ticker{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#1e4f8f);color:#fff;border-radius:14px;padding:9px 12px;margin-bottom:10px;overflow:hidden;box-shadow:0 3px 10px rgba(11,42,91,.18)}
+.board_ticker_badge{background:#fbbf24;color:#3b2a00;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;flex:none}
+.board_ticker .mq_wrap{color:#fff;font-size:13.5px;font-weight:700;line-height:1.6}
+.board_ticker .mq_ltr .mq_track{animation:mqScrollLTR 18s linear infinite}
+.board_ticker .mq_rtl .mq_track{animation:mqScrollRTL 18s linear infinite}
 </style>
 </head>
 <body>
@@ -1389,8 +1410,7 @@ if(!S.sp){
     const wtTxt=d?(cls==10?`${d.totalBase}/${d.totalOpt} ${t('wt_marks')}`:`${d.totalBase} ${t('wt_marks')}`):'';
     return`<div class="part_tile ${p=='geo'?'geo':''}" onclick="stPart('${p}')"><div class="p_ic">${p=='alg'?'🧮':'📐'}</div><b>${t(p)}</b><small>${chapters(cls,p).length} ${t('chs')}</small>${wtTxt?`<span class="wt_tag">${wtTxt}</span>`:''}</div>`;
   }).join('')+`</div>`;
-  const guideCard=`<div class="bd_box"><div style="font-weight:800;font-size:13px;margin-bottom:4px">ℹ️ ${t('guide_title')}</div><div class="mu" style="font-size:12px;line-height:1.7">• ${t('guide_1')}<br>• ${t('guide_2')}<br>• ${t('guide_3')}</div></div>`;
-  return clsChips('cls','pc')+medChips()+pTiles+guideCard;
+  return clsChips('cls','pc')+medChips()+pTiles;
 }
 const cs=chapters(cls,S.sp);
 if(!S.sc){
@@ -1686,7 +1706,7 @@ function view(){
 if(QZ)return quizView();
 if(S.tab=='home'){const al=chList(S.cls),tot=al.length,dn=al.filter(c=>P[c.key]).length,pc=Math.round(dn*100/tot);
 const homeTests=TESTS.filter(x=>x.cls==S.cls&&x.med==S.med&&testMeta(x).isHome).sort((a,b)=>(a.order||0)-(b.order||0));
-return`${S.ok2?`<div class="okbar">${esc(S.ok2)}</div>`:''}${S.err2?`<div class="card" style="border-color:var(--bad)"><p class="err" style="margin:0">${S.err2}</p></div>`:''}${S.err?`<div class="card" style="border-color:var(--bad)"><p class="err" style="margin:0">${S.err}</p></div>`:''}<div class="card hero"><h3>${t('hi')} ${esc(U?U.n:'')}</h3><p>${t('sub')}</p><button class="btn w" onclick="tab('study')">${t('go')}</button></div>${resumeStudyCardHtml()}${dailyChallengeHtml()}
+return`${S.ok2?`<div class="okbar">${esc(S.ok2)}</div>`:''}${S.err2?`<div class="card" style="border-color:var(--bad)"><p class="err" style="margin:0">${S.err2}</p></div>`:''}${S.err?`<div class="card" style="border-color:var(--bad)"><p class="err" style="margin:0">${S.err}</p></div>`:''}${S.cls==10?`<div class="board_ticker"><span class="board_ticker_badge">📢 SSC 2027</span>${mqHtml(S.lang==='ur'?'مہاراشٹر بورڈ امتحان 15 فروری 2027 سے شروع • الجبرا (Part I): 2 مارچ 2027 (صبح 11 سے 1) • جیومیٹری (Part II): 4 مارچ 2027 (صبح 11 سے 1) • مکمل تیاری شروع کریں!':'Maharashtra SSC Board Exam starts 15 Feb 2027 • Algebra (Part I): 2 March 2027 (11 AM–1 PM) • Geometry (Part II): 4 March 2027 (11 AM–1 PM) • Start revision now!','')}</div>`:''}<div class="card hero"><h3>${t('hi')} ${esc(U?U.n:'')}</h3><p>${t('sub')}</p><button class="btn w" onclick="tab('study')">${t('go')}</button></div>${resumeStudyCardHtml()}${dailyChallengeHtml()}
 <div class="grid"><div class="tile"><span class="ic">🔥</span>${ST.streak} ${t('stk')}</div><div class="tile"><span class="ic">⭐</span>${ST.xp} XP · Lv ${Math.floor(ST.xp/100)+1}</div></div>
 <div class="card" style="margin-top:10px"><b>${t('prog')} · ${t('cls')} ${S.cls}</b><div class="bar" style="margin:8px 0"><i style="width:${pc}%"></i></div><span class="mu">${dn}/${tot} ${t('done')}</span></div>
 <div class="eng_strip"><button type="button" class="eng_pill" onclick="tab('practice')">🎯 <b>${t('eng_goal')}</b></button><button type="button" class="eng_pill" onclick="S.pt='test';tab('practice');startMist()">📓 <b>${t('eng_rev')}</b></button><div class="eng_pill">🔥 <b>${ST.streak}</b> ${t('stk')}</div></div>${homeTests.length?rotHeadingHtml('mock','<span class="pill2">'+homeTests.length+'</span>')+`<div class="hrail">${homeTests.map(x=>`<div class="card hcard mock_accent" style="flex:0 0 88%;max-width:340px">${testCard(x).replace(/^<div class="card tcard_top_accent">/,'').replace(/<\/div>$/,'')}</div>`).join('')}</div>`:''}

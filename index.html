@@ -324,6 +324,19 @@ body[dir=ltr] .tile{font-size:15px}
 body[dir=ltr] .cs_note,body[dir=ltr] .cm_why{font-size:13.5px}
 body[dir=ltr] .cs_title{font-size:15px}
 body[dir=ltr] .cs_eq,body[dir=ltr] .cm_row{font-size:14.5px}
+
+.cs_eq{direction:ltr;text-align:center;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:17px;line-height:2;background:var(--bg);border-radius:12px;padding:12px 10px;margin:6px 0;overflow-x:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.cs_eq_col{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.cs_line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:4px 0}
+.cs_sep{height:1px;background:var(--bd);width:100%}
+.mf{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;line-height:1.15;padding:0 3px;font-weight:700}
+.mf>span:first-child{border-bottom:2px solid currentColor;padding:0 5px 2px;font-size:0.92em}
+.mf>span:last-child{padding:2px 5px 0;font-size:0.92em}
+.cs_lbl_ur{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;font-size:16px;font-weight:700;color:var(--p);direction:rtl;margin-inline-end:4px}
+.cs_note{font-size:13.5px;color:var(--mu);line-height:1.85;margin-top:6px;unicode-bidi:plaintext}
+.cm_row{font-size:14.5px;line-height:1.6}
+.ai_m_ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:Poppins,system-ui,sans-serif;font-weight:700;padding:0 3px}
+body[dir=ltr] .cs_eq{font-size:17.5px}
 </style>
 </head>
 <body>
@@ -1399,52 +1412,81 @@ function stSec(k){S.sk=k;S.sx=0;S.se='';const its=stItems(k,S.sp,S.sc);render();
 function stLab(i){const its=stItems(S.sk,S.sp,S.sc),labs=[...new Set(its.map(x=>x.ex||''))].sort(natural),g=its.filter(x=>(x.ex||'')==labs[i]);S.se=labs[i];
 if(S.sk=='learn'&&g.length==1)return playLec(g[0].id);if(S.sk=='ex'&&g.length==1&&fileType(g[0])!='img')return openFile(g[0].id);S.sx=1;render();scrollTo(0,0)}
 function fileBlock(x){const f=fileType(x);if(f=='img')return`<img class="exi" src="${imgSrc(x.url)}" alt="" onclick="openImg('${x.id}')">`;return`<div class="card ch"><div class="num">${f=='vid'?'🎬':f=='ppt'?'📊':'📄'}</div><div class="t">${esc(x.ex||x.title||'')}</div><button class="btn sm" onclick="openFile('${x.id}')">${f=='vid'?'▶':t('open')}</button></div>`}
+const FR=(n,d)=>`<span class="mf"><span>${n}</span><span>${d}</span></span>`;
+const ML=(x)=>`<span class="ai_m_ltr">${x}</span>`;
 const CH_EXTRA={
  10:{
   alg:{
    1:{
     cs:[
-     {tu:'مربع قالب (Determinant) کا کلیہ',te:'2×2 Determinant Formula',eq:'D = |a  b; c  d| = ad − bc',nu:'پہلے بائیں اوپر سے دائیں نیچے ضرب کریں (ad)، پھر دائیں اوپر سے بائیں نیچے (bc) تفریق کریں۔',ne:'Multiply top-left × bottom-right (ad), then subtract top-right × bottom-left (bc).'},
-     {tu:'کرامر کا اُصول (Cramer’s Rule)',te:'Cramer’s Rule & Condition',eq:'x = Dₓ/D,  y = Dᵧ/D   (D ≠ 0)',nu:'اگر D = 0 ہو تو واحد حل ممکن نہیں ہوتا۔ معیاری صورت ax + by = c رکھیں۔',ne:'Requires standard form ax + by = c and D ≠ 0 for a unique solution.'}
+     {tu:'مربع قالب (Determinant) کا کلیہ',te:'2×2 Determinant Formula',
+      html:`<div class="cs_line">D = |a &nbsp; b; c &nbsp; d| = ad − bc</div>`,
+      nu:`پہلے بائیں اوپر سے دائیں نیچے ضرب کریں (${ML('ad')})، پھر دائیں اوپر سے بائیں نیچے (${ML('bc')}) تفریق کریں۔`,
+      ne:'Multiply top-left × bottom-right (ad), then subtract top-right × bottom-left (bc).'},
+     {tu:'کرامر کا اُصول (Cramer’s Rule)',te:'Cramer’s Rule & Condition',
+      html:`<div class="cs_line">x = ${FR('Dₓ','D')} &nbsp;,&nbsp; y = ${FR('Dᵧ','D')} &nbsp; (D ≠ 0)</div>`,
+      nu:`اگر ${ML('D = 0')} ہو تو واحد حل ممکن نہیں ہوتا۔ معیاری صورت ${ML('ax + by = c')} رکھیں۔`,
+      ne:'Requires standard form ax + by = c and D ≠ 0 for a unique solution.'}
     ],
     cm:[
      {tu:'مربع قالب میں جمع کی غلطی',te:'Adding instead of subtracting',bad:'|a  b; c  d| = ad + bc',ok:'|a  b; c  d| = ad − bc',wu:'دونوں حاصلِ ضرب کے درمیان ہمیشہ منفی (−) آتا ہے، جمع نہیں۔',we:'Always subtract the second diagonal product (ad − bc), never add.'},
-     {tu:'کرامر میں مستقل عدد کی غلط جگہ',te:'Wrong sign of constant c',bad:'ax + by + c = 0 ⇒ c stays on LHS',ok:'ax + by = −c  (keep c on RHS)',wu:'Dₓ اور Dᵧ بنانے سے پہلے مستقل عدد c کو برابر (=) کے دائیں طرف رکھیں۔',we:'Move constant terms to the right-hand side before forming Dₓ and Dᵧ.'}
+     {tu:'کرامر میں مستقل عدد کی غلط جگہ',te:'Wrong sign of constant c',bad:'ax + by + c = 0 ⇒ c stays on LHS',ok:'ax + by = −c  (keep c on RHS)',wu:`${ML('Dₓ')} اور ${ML('Dᵧ')} بنانے سے پہلے مستقل عدد ${ML('c')} کو برابر (=) کے دائیں طرف رکھیں۔`,we:'Move constant terms to the right-hand side before forming Dₓ and Dᵧ.'}
     ]
    },
    2:{
     cs:[
-     {tu:'ممیّز (Discriminant) اور جذروں کی نوعیت',te:'Discriminant & Nature of Roots',eq:'Δ = b² − 4ac',nu:'Δ = 0: حقیقی اور مساوی | Δ > 0: حقیقی اور مختلف | Δ < 0: حقیقی جذر نہیں۔',ne:'Δ = 0: real & equal | Δ > 0: real & distinct | Δ < 0: no real roots.'},
-     {tu:'مربعی کلیہ اور جذروں کا تعلق',te:'Quadratic Formula & Vieta’s Relations',eq:'x = (−b ± √Δ) / 2a  |  α + β = −b/a,  αβ = c/a',nu:'حل کرنے سے پہلے مساوات کو ax² + bx + c = 0 کی معیاری صورت میں لائیں۔',ne:'Always rewrite in standard form ax² + bx + c = 0 first.'}
+     {tu:'ممیّز (Discriminant) اور جذروں کی نوعیت',te:'Discriminant & Nature of Roots',
+      html:`<div class="cs_line">Δ = b² − 4ac</div>`,
+      nu:`${ML('Δ = 0')}: حقیقی اور مساوی | ${ML('Δ > 0')}: حقیقی اور مختلف | ${ML('Δ < 0')}: حقیقی جذر نہیں۔`,
+      ne:'Δ = 0: real & equal | Δ > 0: real & distinct | Δ < 0: no real roots.'},
+     {tu:'مربعی کلیہ اور جذروں کا تعلق',te:'Quadratic Formula & Roots',
+      html:`<div class="cs_eq_col"><div class="cs_line">x = ${FR('−b ± √(b² − 4ac)','2a')}</div><div class="cs_sep"></div><div class="cs_line">α + β = ${FR('−b','a')} &nbsp;,&nbsp; αβ = ${FR('c','a')}</div></div>`,
+      nu:`حل کرنے سے پہلے مساوات کو ${ML('ax² + bx + c = 0')} کی معیاری صورت میں لائیں۔`,
+      ne:'Always rewrite in standard form ax² + bx + c = 0 first.'}
     ],
     cm:[
      {tu:'b منفی ہونے پر −b کا نشان بھولنا',te:'Dropping the minus sign on −b',bad:'b = −5 ⇒ −b = −5',ok:'b = −5 ⇒ −b = −(−5) = +5',wu:'کلیے میں پہلے سے منفی ہے، اس لیے دو منفی مل کر جمع (+) بن جاتے ہیں۔',we:'Two negatives make a positive: −(−5) = +5.'},
-     {tu:'پوری تقسیم کے بجائے صرف جذر تقسیم کرنا',te:'Dividing only the root by 2a',bad:'x = −b ± (√Δ / 2a)',ok:'x = (−b ± √Δ) / 2a',wu:'2a سے پورے شمار کنندہ (−b ± √Δ) کو تقسیم کرنا ضروری ہے۔',we:'Divide the entire numerator (−b ± √Δ) by 2a.'}
+     {tu:'پوری تقسیم کے بجائے صرف جذر تقسیم کرنا',te:'Dividing only the root by 2a',bad:'x = −b ± (√Δ / 2a)',ok:'x = (−b ± √Δ) / 2a',wu:`${ML('2a')} سے پورے شمار کنندہ ${ML('(−b ± √Δ)')} کو تقسیم کرنا ضروری ہے۔`,we:'Divide the entire numerator (−b ± √Δ) by 2a.'}
     ]
    },
    3:{
     cs:[
-     {tu:'حسابی تسلسل کا n واں رکن',te:'nth Term of an A.P.',eq:'tₙ = a + (n − 1)d',nu:'یہاں a پہلا رکن، d مشترک فرق (t₂ − t₁)، اور n ارکان کی تعداد ہے۔',ne:'a = first term, d = t₂ − t₁ (common difference), n = term position.'},
-     {tu:'پہلے n ارکان کا مجموعہ',te:'Sum of First n Terms',eq:'Sₙ = (n/2)[2a + (n − 1)d]  |  Sₙ = (n/2)(t₁ + tₙ)',nu:'جب آخری رکن معلوم ہو تو دوسرا مختصر کلیہ استعمال کریں۔',ne:'Use the shorter formula (n/2)(t₁ + tₙ) when first & last terms are known.'}
+     {tu:'حسابی تسلسل کا n واں رکن',te:'nth Term of an A.P.',
+      html:`<div class="cs_line">tₙ = a + (n − 1)d</div>`,
+      nu:`یہاں ${ML('a')} پہلا رکن، ${ML('d = t₂ − t₁')} مشترک فرق، اور ${ML('n')} ارکان کی تعداد ہے۔`,
+      ne:'a = first term, d = t₂ − t₁ (common difference), n = term position.'},
+     {tu:'پہلے n ارکان کا مجموعہ',te:'Sum of First n Terms',
+      html:`<div class="cs_eq_col"><div class="cs_line">Sₙ = ${FR('n','2')}[2a + (n − 1)d]</div><div class="cs_sep"></div><div class="cs_line">Sₙ = ${FR('n','2')}(t₁ + tₙ)</div></div>`,
+      nu:'جب آخری رکن معلوم ہو تو دوسرا مختصر کلیہ استعمال کریں۔',
+      ne:'Use the shorter formula (n/2)(t₁ + tₙ) when first & last terms are known.'}
     ],
     cm:[
      {tu:'مشترک فرق d کی غلط ترتیب',te:'Reversed common difference',bad:'d = t₁ − t₂',ok:'d = t₂ − t₁',wu:'ہمیشہ اگلے رکن میں سے پچھلا رکن تفریق کریں۔',we:'Always subtract the previous term from the next term.'},
-     {tu:'tₙ اور Sₙ میں الجھن',te:'Confusing tₙ with Sₙ',bad:'Using tₙ formula when asked for “sum”',ok:'“nth term” → tₙ   |   “sum of n terms” → Sₙ',wu:'سوال میں "مجموعہ" لکھا ہو تو Sₙ اور "واں رکن" لکھا ہو تو tₙ لگائیں۔',we:'Read carefully: “term” uses tₙ, “sum” uses Sₙ.'}
+     {tu:'tₙ اور Sₙ میں الجھن',te:'Confusing tₙ with Sₙ',bad:'Using tₙ formula when asked for “sum”',ok:'“nth term” → tₙ   |   “sum of n terms” → Sₙ',wu:`سوال میں "مجموعہ" لکھا ہو تو ${ML('Sₙ')} اور "واں رکن" لکھا ہو تو ${ML('tₙ')} لگائیں۔`,we:'Read carefully: “term” uses tₙ, “sum” uses Sₙ.'}
     ]
    },
    4:{
     cs:[
-     {tu:'قابلِ ادا GST اور CGST / SGST',te:'GST Payable & Split',eq:'GST Payable = Output Tax − ITC  |  CGST = SGST = GST/2',nu:'ریاست کے اندر خرید و فروخت میں CGST اور SGST دونوں برابر نصف نصف ہوتے ہیں۔',ne:'For intra-state supply, GST splits equally into CGST and SGST.'},
-     {tu:'شیئرز اور کل سرمایہ کاری',te:'Shares & Market Value',eq:'Sum Invested = No. of Shares × MV',nu:'منافع (Dividend) ہمیشہ FV (Face Value) پر نکلتا ہے، MV پر نہیں۔',ne:'Dividend is always calculated on Face Value (FV), never on Market Value (MV).'}
+     {tu:'قابلِ ادا GST اور CGST / SGST',te:'GST Payable & Split',
+      html:`<div class="cs_eq_col"><div class="cs_line">GST Payable = Output Tax − ITC</div><div class="cs_sep"></div><div class="cs_line">CGST = SGST = ${FR('GST','2')}</div></div>`,
+      nu:'ریاست کے اندر خرید و فروخت میں CGST اور SGST دونوں برابر نصف نصف ہوتے ہیں۔',
+      ne:'For intra-state supply, GST splits equally into CGST and SGST.'},
+     {tu:'شیئرز اور کل سرمایہ کاری',te:'Shares & Market Value',
+      html:`<div class="cs_line">Sum Invested = No. of Shares × MV</div>`,
+      nu:'منافع (Dividend) ہمیشہ FV (Face Value) پر نکلتا ہے، MV پر نہیں۔',
+      ne:'Dividend is always calculated on Face Value (FV), never on Market Value (MV).'}
     ],
     cm:[
-     {tu:'منافع (Dividend) MV پر نکالنا',te:'Calculating dividend on MV',bad:'Dividend = FV%? × MV',ok:'Dividend = (Rate/100) × FV',wu:'کمپنی منافع ہمیشہ اسمی قیمت (FV) پر دیتی ہے، بازاری قیمت (MV) پر نہیں۔',we:'Always apply the dividend rate to Face Value (FV).'},
+     {tu:'منافع (Dividend) MV پر نکالنا',te:'Calculating dividend on MV',bad:'Dividend = (Rate/100) × MV',ok:'Dividend = (Rate/100) × FV',wu:'کمپنی منافع ہمیشہ اسمی قیمت (FV) پر دیتی ہے، بازاری قیمت (MV) پر نہیں۔',we:'Always apply the dividend rate to Face Value (FV).'},
      {tu:'CGST کو مکمل GST سمجھنا',te:'Forgetting to double CGST',bad:'CGST = 9% ⇒ GST = 9%',ok:'CGST = 9% ⇒ Total GST = 18%',wu:'کل GST معلوم کرنے کے لیے CGST اور SGST دونوں کو جمع کریں۔',we:'Total GST rate is CGST + SGST (2 × CGST).'}
     ]
    },
    5:{
     cs:[
-     {tu:'احتمال اور تکمیلی واقعہ',te:'Probability & Complement',eq:'P(A) = n(A) / n(S)  |  0 ≤ P(A) ≤ 1  |  P(A) + P(A′) = 1',nu:'پہلے نمونہ فضا S لکھ کر n(S) معلوم کریں، پھر واقعہ A اور n(A)۔',ne:'Always write sample space S and n(S) first, then event A and n(A).'}
+     {tu:'احتمال اور تکمیلی واقعہ',te:'Probability & Complement',
+      html:`<div class="cs_eq_col"><div class="cs_line">P(A) = ${FR('n(A)','n(S)')}</div><div class="cs_sep"></div><div class="cs_line">0 ≤ P(A) ≤ 1 &nbsp;,&nbsp; P(A) + P(A′) = 1</div></div>`,
+      nu:`پہلے نمونہ فضا ${ML('S')} لکھ کر ${ML('n(S)')} معلوم کریں، پھر واقعہ ${ML('A')} اور ${ML('n(A)')}۔`,
+      ne:'Always write sample space S and n(S) first, then event A and n(A).'}
     ],
     cm:[
      {tu:'احتمال 1 سے بڑا لکھنا',te:'Probability greater than 1',bad:'P(A) = 6/4 = 1.5',ok:'P(A) = 4/6 = 2/3  (0 ≤ P ≤ 1)',wu:'احتمال کبھی منفی یا 1 سے بڑا نہیں ہو سکتا۔',we:'Probability is always between 0 and 1 inclusive.'},
@@ -1453,20 +1495,36 @@ const CH_EXTRA={
    },
    6:{
     cs:[
-     {tu:'اوسط (Mean) کے تین طریقے',te:'Mean (Direct Method)',eq:'x̄ = Σfᵢxᵢ / Σfᵢ',nu:'جماعتی وسط (xᵢ) = (نچلی حد + بالائی حد) / 2۔',ne:'Class mark xᵢ = (Lower limit + Upper limit) / 2.'},
-     {tu:'وسطانیہ اور کثیرہ (Median & Mode)',te:'Median & Mode Formulas',eq:'Median = L + [(N/2 − cf)/f]×h  |  Mode = L + [(f₁−f₀)/(2f₁−f₀−f₂)]×h',nu:'وسطانیہ کے لیے جماعتیں متصل (continuous) ہونی ضروری ہیں۔',ne:'Ensure classes are continuous before computing Median or Mode.'}
+     {tu:'اوسط (Mean) — براہِ راست طریقہ',te:'Mean (Direct Method)',
+      html:`<div class="cs_eq_col"><div class="cs_line">x̄ = ${FR('Σfᵢxᵢ','Σfᵢ')}</div><div class="cs_sep"></div><div class="cs_line">xᵢ = ${FR('Lower + Upper','2')}</div></div>`,
+      nu:'جماعتی وسط = (نچلی حد + بالائی حد) / 2۔',
+      ne:'Class mark xᵢ = (Lower limit + Upper limit) / 2.'},
+     {tu:'وسطانیہ (Median) کا کلیہ',te:'Median Formula (Grouped)',
+      html:`<div class="cs_line">Median = L + ${FR(FR('N','2')+' − cf','f')} × h</div>`,
+      nu:'وسطانیہ کے لیے جماعتیں متصل (continuous) ہونی ضروری ہیں۔',
+      ne:'Classes must be continuous before finding L, cf, f and h.'},
+     {tu:'کثیرہ (Mode) کا کلیہ',te:'Mode Formula (Grouped)',
+      html:`<div class="cs_line">Mode = L + ${FR('f₁ − f₀','2f₁ − f₀ − f₂')} × h</div>`,
+      nu:`یہاں ${ML('f₁')} کثیرہ جماعت کا تعدد، ${ML('f₀')} پچھلی جماعت کا، اور ${ML('f₂')} اگلی جماعت کا تعدد ہے۔`,
+      ne:'f₁ = modal class freq, f₀ = preceding class freq, f₂ = succeeding class freq.'}
     ],
     cm:[
      {tu:'غیر متصل جماعتوں کو ویسے ہی استعمال کرنا',te:'Using non-continuous classes',bad:'1–10, 11–20 ⇒ h = 9',ok:'0.5–10.5, 10.5–20.5 ⇒ h = 10',wu:'اگر جماعتیں ٹوٹی ہوں تو نچلی حد سے 0.5 گھٹائیں اور بالائی حد میں 0.5 جوڑیں۔',we:'Adjust discontinuous limits by ±0.5 before finding L and h.'},
-     {tu:'وسطانیہ میں cf غلط لینا',te:'Wrong cumulative frequency (cf)',bad:'Taking cf of the median class itself',ok:'Take cf of the class BEFORE median class',wu:'cf ہمیشہ وسطانیہ جماعت سے اوپر والی جماعت کا لیا جاتا ہے۔',we:'Always use cf of the class preceding the median class.'}
+     {tu:'وسطانیہ میں cf غلط لینا',te:'Wrong cumulative frequency (cf)',bad:'Taking cf of the median class itself',ok:'Take cf of the class BEFORE median class',wu:`${ML('cf')} ہمیشہ وسطانیہ جماعت سے اوپر والی جماعت کا لیا جاتا ہے۔`,we:'Always use cf of the class preceding the median class.'}
     ]
    }
   },
   geo:{
    1:{
     cs:[
-     {tu:'متناسب کا بنیادی مسئلہ (BPT)',te:'Basic Proportionality Theorem',eq:'In △ABC, DE ∥ BC ⇒ AD/DB = AE/EC',nu:'اگر ایک خط مثلث کے ایک ضلعے کے متوازی ہو تو باقی دو اضلاع کو ایک ہی نسبت میں تقسیم کرتا ہے۔',ne:'A line parallel to one side divides the other two sides proportionally.'},
-     {tu:'متشابہ مثلثوں کے رقبوں کی نسبت',te:'Areas of Similar Triangles',eq:'A(△ABC) / A(△PQR) = (BC / QR)²',nu:'رقبوں کی نسبت ہمیشہ متناظر اضلاع کے مربعوں کی نسبت کے برابر ہوتی ہے۔',ne:'Ratio of areas equals the square of the ratio of corresponding sides.'}
+     {tu:'متناسب کا بنیادی مسئلہ (BPT)',te:'Basic Proportionality Theorem',
+      html:`<div class="cs_line">DE ∥ BC &nbsp;⇒&nbsp; ${FR('AD','DB')} = ${FR('AE','EC')}</div>`,
+      nu:'اگر ایک خط مثلث کے ایک ضلعے کے متوازی ہو تو باقی دو اضلاع کو ایک ہی نسبت میں تقسیم کرتا ہے۔',
+      ne:'A line parallel to one side divides the other two sides proportionally.'},
+     {tu:'متشابہ مثلثوں کے رقبوں کی نسبت',te:'Areas of Similar Triangles',
+      html:`<div class="cs_line">${FR('A(△ABC)','A(△PQR)')} = (${FR('BC','QR')})²</div>`,
+      nu:'رقبوں کی نسبت ہمیشہ متناظر اضلاع کے مربعوں کی نسبت کے برابر ہوتی ہے۔',
+      ne:'Ratio of areas equals the square of the ratio of corresponding sides.'}
     ],
     cm:[
      {tu:'اضلاع کا مربع لینا بھول جانا',te:'Forgetting to square side ratio',bad:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = 2/3',ok:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = (2/3)² = 4/9',wu:'متشابہ مثلثوں کے رقبوں میں نسبت کا مربع لینا ضروری ہے۔',we:'Always square the ratio of sides when comparing areas.'}
@@ -1474,8 +1532,14 @@ const CH_EXTRA={
    },
    2:{
     cs:[
-     {tu:'مسئلہ فیثاغورث اور ہندسی وسط',te:'Pythagoras & Geometric Mean',eq:'Hyp² = side₁² + side₂²  |  QS² = PS × SR',nu:'قائمۃ الزاویہ مثلث میں 90° کے سامنے والا ضلع وتر (Hypotenuse) ہوتا ہے۔',ne:'The side opposite the 90° angle is always the hypotenuse.'},
-     {tu:'30°-60°-90° اور 45°-45°-90° مثلث',te:'Special Right Triangles',eq:'30° opp = ½ Hyp  |  60° opp = (√3/2) Hyp  |  45° opp = (1/√2) Hyp',nu:'تیز حل کے لیے یہ نسبتیں براہِ راست یاد رکھیں۔',ne:'Memorize these three shortcuts for 2- and 3-mark problems.'}
+     {tu:'مسئلہ فیثاغورث اور ہندسی وسط',te:'Pythagoras & Geometric Mean',
+      html:`<div class="cs_eq_col"><div class="cs_line">Hyp² = side₁² + side₂²</div><div class="cs_sep"></div><div class="cs_line">QS² = PS × SR</div></div>`,
+      nu:'قائمۃ الزاویہ مثلث میں 90° کے سامنے والا ضلع وتر (Hypotenuse) ہوتا ہے۔',
+      ne:'The side opposite the 90° angle is always the hypotenuse.'},
+     {tu:'30°–60°–90° اور 45°–45°–90° مثلث',te:'Special Right Triangles',
+      html:`<div class="cs_eq_col"><div class="cs_line">30° opp = ${FR('1','2')} Hyp &nbsp;,&nbsp; 60° opp = ${FR('√3','2')} Hyp</div><div class="cs_sep"></div><div class="cs_line">45° opp = ${FR('1','√2')} Hyp</div></div>`,
+      nu:'تیز حل کے لیے یہ نسبتیں براہِ راست یاد رکھیں۔',
+      ne:'Memorize these three shortcuts for 2- and 3-mark problems.'}
     ],
     cm:[
      {tu:'وتر کی جگہ کوئی اور ضلع رکھنا',te:'Putting a leg as hypotenuse',bad:'3² + 5² = 4²',ok:'3² + 4² = 5²  (longest side alone)',wu:'سب سے بڑا ضلع (وتر) ہمیشہ برابر کی دوسری طرف اکیلا رہتا ہے۔',we:'The longest side (hypotenuse) always stands alone on one side.'}
@@ -1483,8 +1547,14 @@ const CH_EXTRA={
    },
    3:{
     cs:[
-     {tu:'مماس اور محصور زاویے کا مسئلہ',te:'Tangent & Inscribed Angle Theorems',eq:'Tangent ⊥ Radius (90°)  |  Inscribed ∠ = ½ m(intercepted arc)',nu:'دائری چوکور (Cyclic Quadrilateral) کے مقابل کے زاویوں کا مجموعہ 180° ہوتا ہے۔',ne:'Opposite angles of a cyclic quadrilateral are supplementary (180°).'},
-     {tu:'بیرونی نقطے سے دو مماس',te:'Tangent Segment Theorem',eq:'PA = PB (external point P)',nu:'ایک ہی بیرونی نقطے سے دائرے پر کھینچے گئے دو مماس قطعے برابر ہوتے ہیں۔',ne:'Two tangent segments from the same external point are equal.'}
+     {tu:'مماس اور محصور زاویے کا مسئلہ',te:'Tangent & Inscribed Angle Theorems',
+      html:`<div class="cs_eq_col"><div class="cs_line">Tangent ⊥ Radius (90°)</div><div class="cs_sep"></div><div class="cs_line">m∠ABC = ${FR('1','2')} m(arc AXC)</div></div>`,
+      nu:'دائری چوکور (Cyclic Quadrilateral) کے مقابل کے زاویوں کا مجموعہ 180° ہوتا ہے۔',
+      ne:'Opposite angles of a cyclic quadrilateral are supplementary (180°).'},
+     {tu:'بیرونی نقطے سے دو مماس',te:'Tangent Segment Theorem',
+      html:`<div class="cs_line">PA = PB &nbsp; (external point P)</div>`,
+      nu:'ایک ہی بیرونی نقطے سے دائرے پر کھینچے گئے دو مماس قطعے برابر ہوتے ہیں۔',
+      ne:'Two tangent segments from the same external point are equal.'}
     ],
     cm:[
      {tu:'محصور زاویہ اور قوس میں 2 کا فرق',te:'Mixing up ½ and ×2 with arc',bad:'Inscribed ∠ = 2 × m(arc)',ok:'Inscribed ∠ = ½ × m(arc)',wu:'محصور زاویہ قوس کا آدھا ہوتا ہے، اور قوس زاویے کا دوگنا ہوتا ہے۔',we:'Angle is half the arc; arc is double the angle.'}
@@ -1492,7 +1562,10 @@ const CH_EXTRA={
    },
    4:{
     cs:[
-     {tu:'ہندسی عمل (Constructions) کی تیاری',te:'Construction Checklist',eq:'Tangent at point on circle: join center, draw ⊥',nu:'رف شکل (rough figure) ہمیشہ بنائیں اور پیمائشیں واضح لکھیں۔',ne:'Always draw a labelled rough figure and show clear compass arcs.'}
+     {tu:'ہندسی عمل (Constructions) کی تیاری',te:'Construction Checklist',
+      html:`<div class="cs_line">Rough figure → Center join → Draw ⊥ → Clear arcs</div>`,
+      nu:'رف شکل (rough figure) ہمیشہ بنائیں اور پیمائشیں واضح لکھیں۔',
+      ne:'Always draw a labelled rough figure and show clear compass arcs.'}
     ],
     cm:[
      {tu:'مماس بنانے میں مرکز سے جوڑنا بھولنا',te:'Missing arcs or unlabelled figure',bad:'Drawing tangent freehand without perpendicular',ok:'Show perpendicular arcs & label all points/lengths',wu:'بورڈ میں صاف قوس (arcs) اور نام لکھنے پر ہی پورے 4 مارکس ملتے ہیں۔',we:'Keep construction arcs visible and label every point and radius.'}
@@ -1500,15 +1573,25 @@ const CH_EXTRA={
    },
    5:{
     cs:[
-     {tu:'فاصلہ اور قطع کا ضابطہ',te:'Distance & Section Formula',eq:'d = √[(x₂−x₁)² + (y₂−y₁)²]  |  x = (mx₂+nx₁)/(m+n)',nu:'وسطی نقطہ: ((x₁+x₂)/2, (y₁+y₂)/2)۔ مرکزِ ثقل: ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)۔',ne:'Midpoint averages 2 points; centroid averages 3 points.'}
+     {tu:'فاصلے کا ضابطہ',te:'Distance Formula',
+      html:`<div class="cs_line">d = √[(x₂ − x₁)² + (y₂ − y₁)²]</div>`,
+      nu:'دو نقاط کے درمیان فاصلہ معلوم کرنے کے لیے استعمال کریں۔',
+      ne:'Used to find distance between two points (x₁, y₁) and (x₂, y₂).'},
+     {tu:'قطع کا ضابطہ (Section Formula)',te:'Section Formula',
+      html:`<div class="cs_line">x = ${FR('mx₂ + nx₁','m + n')} &nbsp;,&nbsp; y = ${FR('my₂ + ny₁','m + n')}</div>`,
+      nu:`وسطی نقطہ: ${ML('((x₁+x₂)/2, (y₁+y₂)/2)')}۔ مرکزِ ثقل: ${ML('((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)')}۔`,
+      ne:'Midpoint averages 2 points; centroid averages 3 points.'}
     ],
     cm:[
-     {tu:'قطع کے ضابطے میں m اور n الٹا ضرب کرنا',te:'Crossing m and n wrongly',bad:'x = (mx₁ + nx₂) / (m + n)',ok:'x = (mx₂ + nx₁) / (m + n)',wu:'ہمیشہ m کو x₂ سے اور n کو x₁ سے ضرب دیں (cross multiply)۔',we:'Cross-pair ratios: m multiplies x₂, and n multiplies x₁.'}
+     {tu:'قطع کے ضابطے میں m اور n الٹا ضرب کرنا',te:'Crossing m and n wrongly',bad:'x = (mx₁ + nx₂) / (m + n)',ok:'x = (mx₂ + nx₁) / (m + n)',wu:`ہمیشہ ${ML('m')} کو ${ML('x₂')} سے اور ${ML('n')} کو ${ML('x₁')} سے ضرب دیں۔`,we:'Cross-pair ratios: m multiplies x₂, and n multiplies x₁.'}
     ]
    },
    6:{
     cs:[
-     {tu:'علمِ مثلث کی تین بنیادی مماثلتیں',te:'Three Fundamental Trig Identities',eq:'sin²θ+cos²θ=1  |  1+tan²θ=sec²θ  |  1+cot²θ=cosec²θ',nu:'ثبوت کے سوالات میں عموماً LHS سے شروع کر کے sin/cos میں تبدیل کریں۔',ne:'Start from LHS and convert to sin θ and cos θ when stuck.'}
+     {tu:'علمِ مثلث کی تین بنیادی مماثلتیں',te:'Three Fundamental Trig Identities',
+      html:`<div class="cs_eq_col"><div class="cs_line">sin²θ + cos²θ = 1</div><div class="cs_sep"></div><div class="cs_line">1 + tan²θ = sec²θ &nbsp;,&nbsp; 1 + cot²θ = cosec²θ</div></div>`,
+      nu:'ثبوت کے سوالات میں عموماً LHS سے شروع کر کے sin/cos میں تبدیل کریں۔',
+      ne:'Start from LHS and convert to sin θ and cos θ when stuck.'}
     ],
     cm:[
      {tu:'نشان میں غلطی (1 − sin²θ)',te:'Sign error in trig identity',bad:'1 + cos²θ = sin²θ',ok:'sin²θ = 1 − cos²θ   |   cos²θ = 1 − sin²θ',wu:'مساوات کے دوسری طرف جاتے وقت جمع (+) منفی (−) ہو جاتا ہے۔',we:'Moving cos²θ across the equals sign flips its sign to minus.'}
@@ -1516,8 +1599,14 @@ const CH_EXTRA={
    },
    7:{
     cs:[
-     {tu:'قطاعِ دائرہ اور قوس کی لمبائی',te:'Sector Area & Arc Length',eq:'A = (θ/360)πr²  |  l = (θ/360)2πr',nu:'دائرے کے رقبے اور محیط کے ساتھ (θ/360) ضرب دیں۔',ne:'Multiply circle area/circumference by θ/360.'},
-     {tu:'مخروط اور مقطوعہ مخروط (Frustum)',te:'Cone & Frustum Formulas',eq:'l = √(r²+h²)  |  CSA = πrl  |  V_frustum = ⅓πh(r₁²+r₂²+r₁r₂)',nu:'رقبہ ہمیشہ مربع اکائی (cm²) اور حجم مکعب اکائی (cm³) میں لکھیں۔',ne:'Write area in sq. units (cm²) and volume in cubic units (cm³).'}
+     {tu:'قطاعِ دائرہ اور قوس کی لمبائی',te:'Sector Area & Arc Length',
+      html:`<div class="cs_line">A = ${FR('θ','360')} × πr² &nbsp;,&nbsp; l = ${FR('θ','360')} × 2πr</div>`,
+      nu:`دائرے کے رقبے اور محیط کے ساتھ ${ML('θ/360')} ضرب دیں۔`,
+      ne:'Multiply circle area/circumference by θ/360.'},
+     {tu:'مخروط اور مقطوعہ مخروط (Frustum)',te:'Cone & Frustum Formulas',
+      html:`<div class="cs_eq_col"><div class="cs_line">l = √(r² + h²) &nbsp;,&nbsp; CSA = πrl</div><div class="cs_sep"></div><div class="cs_line">V = ${FR('1','3')}πh(r₁² + r₂² + r₁r₂)</div></div>`,
+      nu:`رقبہ ہمیشہ مربع اکائی (${ML('cm²')}) اور حجم مکعب اکائی (${ML('cm³')}) میں لکھیں۔`,
+      ne:'Write area in sq. units (cm²) and volume in cubic units (cm³).'}
     ],
     cm:[
      {tu:'رقبہ اور حجم کی اکائیوں کی غلطی',te:'Mixing up cm² and cm³',bad:'Volume = 154 cm²',ok:'Area = 154 cm²   |   Volume = 154 cm³',wu:'غلط اکائی لکھنے پر بورڈ میں ½ مارک کٹ سکتا ہے۔',we:'Wrong units can lose half a mark in the board exam.'}
@@ -1539,9 +1628,9 @@ function chExtraHtml(cls,part,n,kind){
   const items=kind==='cheat'?(entry.cs||[]):(entry.cm||[]);
   if(!items.length)return`<div class="card ctr"><p class="mu">${t('soon2')}</p></div>`;
   if(kind==='cheat'){
-    return items.map(it=>`<div class="cs_card"><div class="cs_title">${esc(ur?it.tu:it.te)}</div><div class="cs_eq">${esc(it.eq)}</div><div class="cs_note">${esc(ur?it.nu:it.ne)}</div></div>`).join('');
+    return items.map(it=>`<div class="cs_card"><div class="cs_title">${esc(ur?it.tu:it.te)}</div><div class="cs_eq">${it.html||esc(it.eq||'')}</div><div class="cs_note">${ur?it.nu:it.ne}</div></div>`).join('');
   }
-  return items.map(it=>`<div class="cm_card"><div class="cm_lbl">${esc(ur?it.tu:it.te)}</div><div class="cm_row cm_bad"><span>${t('cm_wrong_lbl')}</span><span>${esc(it.bad)}</span></div><div class="cm_row cm_ok"><span>${t('cm_right_lbl')}</span><span>${esc(it.ok)}</span></div><div class="cm_why">${esc(ur?it.wu:it.we)}</div></div>`).join('');
+  return items.map(it=>`<div class="cm_card"><div class="cm_lbl">${esc(ur?it.tu:it.te)}</div><div class="cm_row cm_bad"><span>${t('cm_wrong_lbl')}</span><span>${esc(it.bad)}</span></div><div class="cm_row cm_ok"><span>${t('cm_right_lbl')}</span><span>${esc(it.ok)}</span></div><div class="cm_why">${ur?it.wu:it.we}</div></div>`).join('');
 }
 const MSB_WEIGHT={
  10:{

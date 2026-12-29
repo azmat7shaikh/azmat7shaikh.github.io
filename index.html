@@ -337,6 +337,10 @@ body[dir=ltr] .cs_eq,body[dir=ltr] .cm_row{font-size:14.5px}
 .cm_row{font-size:14.5px;line-height:1.6}
 .ai_m_ltr{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:Poppins,system-ui,sans-serif;font-weight:700;padding:0 3px}
 body[dir=ltr] .cs_eq{font-size:17.5px}
+
+.part_tile,.sec_tile,.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.part_tile .p_ic,.sec_tile .s_ic,.tile .ic{margin-inline:auto!important;display:flex;align-items:center;justify-content:center}
+body[dir=rtl] .part_tile,body[dir=rtl] .sec_tile,body[dir=rtl] .tile{align-items:center!important;text-align:center!important}
 </style>
 </head>
 <body>
@@ -441,8 +445,8 @@ function showSplash(){
   document.body.appendChild(d);
   document.body.style.overflow='hidden';
   clearTimeout(SPLASH_TM);
-  SPLASH_TM=setTimeout(()=>dismissSplash(),10000);
-  setTimeout(()=>{if(SPLASH_ON)dismissSplash()},14000);
+  SPLASH_TM=setTimeout(()=>dismissSplash(),8000);
+  setTimeout(()=>{if(SPLASH_ON)dismissSplash()},12000);
   thSyncRemote();
 }
 function dismissSplash(){
@@ -616,9 +620,18 @@ function frmTogglePause(){
   if(btn){btn.textContent=FRM_PAUSED?'▶':'⏸';btn.title=FRM_PAUSED?t('frm_play'):t('frm_pause')}
   if(FRM_PAUSED)frmStop();else frmStart();
 }
+function fmtMathExpr(eq){
+  let s=String(eq||'').trim();
+  const frac=(n,d)=>`<span class="mf"><span>${esc(n.trim())}</span><span>${esc(d.trim())}</span></span>`;
+  // Convert parenthesized or simple fractions like (a+b)/(a-b) or 1/2 or n(A)/n(S)
+  s=s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g,(_,a,b)=>frac(a,b));
+  s=s.replace(/([A-Za-z0-9α-ωΑ-Ω₀-₉′()]+)\s*\/\s*([A-Za-z0-9α-ωΑ-Ω₀-₉′()]+)/g,(_,a,b)=>frac(a,b));
+  s=s.replace(/Σ/g,'<span style="font-size:1.25em;font-weight:800">∑</span>');
+  return s;
+}
 function frmItemsHtml(){
   const ur=S.lang==='ur';
-  return frmSlice().map(f=>`<div class="fitem"><span class="ftag">${esc(ur?f.cu:f.ch)}</span><div class="fnm">${esc(ur?f.ur:f.en)}</div><div class="feq">${esc(f.eq)}</div></div>`).join('');
+  return frmSlice().map(f=>`<div class="fitem"><span class="ftag">${esc(ur?f.cu:f.ch)}</span><div class="fnm">${esc(ur?f.ur:f.en)}</div><div class="feq" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;white-space:normal">${fmtMathExpr(f.eq)}</div></div>`).join('');
 }
 function frmCardHtml(){
   frmMix(false);
@@ -960,7 +973,7 @@ function quizView(){const q=QZ;if(q.done)return resultView();const c=q.qs[q.i],n
 const opts=c.opts.map((o,j)=>{let cl='qo';if(q.instant&&a>=0){if(j===c.ans)cl+=' ok';else if(j===a)cl+=' bad'}else if(a===j)cl+=' sel';return`<button class="${cl}" onclick="qpick(${j})"><b>${L[j]}</b><span>${esc(o)}</span></button>`}).join('');
 const ex=q.instant&&a>=0?`<div class="card" style="margin-top:12px"><b>${a===c.ans?t('right'):t('wrong')}</b>${c.exp?`<p style="margin:6px 0 0;unicode-bidi:plaintext;line-height:2;text-align:start">${nl(c.exp)}</p>`:''}</div>`:'';
 const sbar=q.strict?`<div class="livebar">${t('strictbar')}</div>`:'';
-return`${sbar}<div class="row" style="margin-bottom:8px"><button class="btn o sm" onclick="qExitAsk()">✕</button><b class="sp" style="unicode-bidi:plaintext">${esc(q.title)}</b>${q.end?`<b id="qt">…</b>`:''}</div><div class="bar"><i style="width:${q.i*100/n}%"></i></div><p class="mu ctr">${t('q')} ${q.i+1}/${n}${c.src?' · '+esc(c.src):''}</p><div class="card" style="font-size:18px;line-height:2.1;unicode-bidi:plaintext;text-align:start">${nl(c.q)}</div><div class="qos">${opts}</div>${ex}<div class="row" style="margin-top:14px;gap:8px"><button class="btn o" ${q.i?'':'disabled'} onclick="qMove(-1)">${t('prv')}</button><span class="sp"></span>${q.i<n-1?`<button class="btn" onclick="qMove(1)">${t('nxt')}</button>`:`<button class="btn" onclick="qFinish('')">${t('fin')}</button>`}</div>`}
+return`${sbar}<div class="row" style="margin-bottom:8px"><button class="btn o sm" onclick="qExitAsk()">✕</button><b class="sp" style="unicode-bidi:plaintext">${esc(q.title)}</b>${q.end?`<b id="qt">…</b>`:''}</div><div class="bar"><i style="width:${q.i*100/n}%"></i></div><p class="mu ctr">${t('q')} ${q.i+1}/${n}${c.src?' · '+esc(c.src):''}</p><div class="card" style="font-size:18px;line-height:2.1;unicode-bidi:plaintext;text-align:start">${fmtMathExpr(c.q).replace(/\n/g,'<br>')}</div><div class="qos">${opts}</div>${ex}<div class="row" style="margin-top:14px;gap:8px"><button class="btn o" ${q.i?'':'disabled'} onclick="qMove(-1)">${t('prv')}</button><span class="sp"></span>${q.i<n-1?`<button class="btn" onclick="qMove(1)">${t('nxt')}</button>`:`<button class="btn" onclick="qFinish('')">${t('fin')}</button>`}</div>`}
 function resultView(){
   const q=QZ,n=q.total||(q.qs&&q.qs.length)||1,p=Math.round(q.score*100/n),L='ABCD',msg=p>=75?t('m1'):p>=50?t('m2'):t('m3');
   const banner=q.autoReason?`<div class="card" style="border-color:${q.autoReason==='timeout'?'var(--ac)':'var(--bad)'};background:${q.autoReason==='timeout'?'#fffbeb':'#fef2f2'};color:${q.autoReason==='timeout'?'#92400e':'#991b1b'};font-weight:700;font-size:13px">${t('auto_'+q.autoReason)}</div>`:'';
@@ -1731,6 +1744,47 @@ try{const s=JSON.parse(localStorage.getItem('gm')||'{}');Object.assign(S,s)}catc
 const t=k=>T[S.lang][k];
 const save=()=>{try{localStorage.setItem('gm',JSON.stringify({lang:S.lang,cls:S.cls,med:S.med,gcls:S.gcls,th:S.th}))}catch(e){}};
 function setLang(l){if(AUTH&&!isAdmin())return;S.lang=l;S.med=l;S.sm='';save();render()}
+let GM_NAV_HIST=[],GM_NAV_LOCK=false;
+function gmNavSnapshot(){
+  return{
+    tab:S.tab,
+    sp:S.sp||'',
+    sc:S.sc||0,
+    sk:S.sk||'',
+    se:S.se||'',
+    sx:S.sx||0,
+    pt:S.pt||'',
+    g:G?G.g:''
+  };
+}
+function gmPushNavState(){
+  if(GM_NAV_LOCK||!AUTH)return;
+  const snap=gmNavSnapshot();
+  const last=GM_NAV_HIST[GM_NAV_HIST.length-1];
+  if(last&&JSON.stringify(last)===JSON.stringify(snap))return;
+  GM_NAV_HIST.push(snap);
+  try{history.pushState({gmNav:snap},'')}catch(e){}
+}
+window.addEventListener('popstate',ev=>{
+  if(QZ&&!QZ.done&&QZ.mode==='test')return;
+  const ov=document.getElementById('ov');
+  if(ov){closeOv();return}
+  const ch=document.getElementById('chat');
+  if(ch&&ch.style.display==='flex'){closeChat();return}
+  const fd=document.getElementById('feed');
+  if(fd){closeFeed(false);return}
+  if(G){gBack();return}
+  if(S.tab==='study'&&(S.sx||S.sk||S.sc||S.sp)){stBack();return}
+  if(GM_NAV_HIST.length>1){
+    GM_NAV_HIST.pop();
+    const prev=GM_NAV_HIST[GM_NAV_HIST.length-1];
+    GM_NAV_LOCK=true;
+    S.tab=prev.tab;S.sp=prev.sp;S.sc=prev.sc;S.sk=prev.sk;S.se=prev.se;S.sx=prev.sx;
+    if(prev.pt)S.pt=prev.pt;
+    render();
+    GM_NAV_LOCK=false;
+  }
+});
 function tab(x){if(QZ&&!QZ.done&&QZ.mode==='test')return;if(x=='games'){S.pt='game';x='practice'}if(x=='study'&&S.tab=='study'){S.sp=S.sc=S.sk=S.se='';S.sx=0}if(typeof gClear==='function')gClear();if(typeof frmStop==='function')frmStop();closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&(isMedLocked()||smed()=='all'||y.m==smed())&&playable(y)))openFeed()}
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -1965,8 +2019,8 @@ return`${S.ok2?`<div class="okbar">${esc(S.ok2)}</div>`:''}${S.err2?`<div class=
 <div class="grid"><div class="tile"><span class="ic">🔥</span>${ST.streak} ${t('stk')}</div><div class="tile"><span class="ic">⭐</span>${ST.xp} XP · Lv ${Math.floor(ST.xp/100)+1}</div></div>
 <div class="card" style="margin-top:10px"><b>${t('prog')} · ${t('cls')} ${S.cls}</b><div class="bar" style="margin:8px 0"><i style="width:${pc}%"></i></div><span class="mu">${dn}/${tot} ${t('done')}</span></div>
 <div class="eng_strip"><button type="button" class="eng_pill" onclick="tab('practice')">🎯 <b>${t('eng_goal')}</b></button><button type="button" class="eng_pill" onclick="S.pt='test';tab('practice');startMist()">📓 <b>${t('eng_rev')}</b></button><div class="eng_pill">🔥 <b>${ST.streak}</b> ${t('stk')}</div></div>${homeTests.length?rotHeadingHtml('mock','<span class="pill2">'+homeTests.length+'</span>')+`<div class="hrail">${homeTests.map(x=>`<div class="card hcard mock_accent" style="flex:0 0 88%;max-width:340px">${testCard(x).replace(/^<div class="card tcard_top_accent">/,'').replace(/<\/div>$/,'')}</div>`).join('')}</div>`:''}
-<div class="card">📢 ${ANN[S.lang]}</div>${LIVE?`<div class="card" style="border-color:#dc2626"><b>🔴 ${t('livenow')}: ${esc(LIVE.title||'')}</b><div class="mu" style="margin:4px 0 8px">${esc(LIVE.when||'')}</div>${LIVE.url?`<a class="btn sm" href="${safeUrl(LIVE.url)}" target="_blank" rel="noopener">${t('joinlive')}</a>`:''}</div>`:''}
-${(()=>{const vids=STUDYI.filter(x=>x.kind=='learn'&&x.cls==S.cls&&x.med==S.med).sort(byOrd).slice(0,8);if(!vids.length)return'';return rotHeadingHtml('vid','<span class="pill2">'+vids.length+' '+t('vid_count')+'</span>')+'<div class="hrail">'+vids.map(v=>`<div class="card hcard vid_accent" style="cursor:pointer" onclick="playLec(\'${v.id}\')"><span class="mini_badge">${t('cls')} ${v.cls} · ${t('ch')} ${v.ch||'-'}</span>${mqHtml(v.ex||v.title||"","mq_vid")}<div class="mu" style="margin-top:6px">▶ ${t('play')}</div></div>`).join('')+'</div>'})()}<div class="grid"><div class="tile" onclick="tab('study')"><span class="ic">🎬</span>${t('vid')}</div><div class="tile" onclick="tab('study')"><span class="ic">📄</span>${t('pdf')}</div><div class="tile" onclick="tab('games')"><span class="ic">🎮</span>${t('quiz')}</div><div class="tile" onclick="tab('games')"><span class="ic">🧩</span>${t('mem')}</div></div>
+${LIVE?`<div class="card" style="border-color:#dc2626"><b>🔴 ${t('livenow')}: ${esc(LIVE.title||'')}</b><div class="mu" style="margin:4px 0 8px">${esc(LIVE.when||'')}</div>${LIVE.url?`<a class="btn sm" href="${safeUrl(LIVE.url)}" target="_blank" rel="noopener">${t('joinlive')}</a>`:''}</div>`:''}
+${(()=>{const vids=STUDYI.filter(x=>x.kind=='learn'&&x.cls==S.cls&&x.med==S.med).sort(byOrd).slice(0,8);if(!vids.length)return'';return rotHeadingHtml('vid','<span class="pill2">'+vids.length+' '+t('vid_count')+'</span>')+'<div class="hrail">'+vids.map(v=>`<div class="card hcard vid_accent" style="cursor:pointer" onclick="playLec(\'${v.id}\')"><span class="mini_badge">${t('cls')} ${v.cls} · ${t('ch')} ${v.ch||'-'}</span>${mqHtml(v.ex||v.title||"","mq_vid")}<div class="mu" style="margin-top:6px">▶ ${t('play')}</div></div>`).join('')+'</div>'})()}<div class="grid"><div class="tile" onclick="tab('study')"><span class="ic">🎬</span>${t('vid')}</div><div class="tile" onclick="tab('study')"><span class="ic">📄</span>${t('pdf')}</div><div class="tile" onclick="tab('games')"><span class="ic">🎮</span>${t('gms')}</div><div class="tile" onclick="tab('practice')"><span class="ic">📝</span>${t('tests')}</div></div>
 <h2>${t('cls')}</h2>${clsChips('cls','pc')}${frmCardHtml()}<h2>${t('fol')}</h2>${socials()}`}
 if(S.tab=='saved')return savedView();
 if(S.tab=='study')return studyView();
@@ -1980,7 +2034,7 @@ function render(){if(S.cls<9)S.cls=9;if(S.gcls<9)S.gcls=9;cbShow();document.body
 document.getElementById('tag').textContent=t('tag');document.getElementById('lb').textContent=t('lb');
 document.getElementById('hd').innerHTML=(AUTH&&isAdmin())?'<span class="adm">👑 Admin</span>':'';
 document.getElementById('app').innerHTML=(AUTH?view():authView())+`<p class="mu ctr" style="font-size:11px;margin-top:20px">${t('rt')}</p>`;
-const inTest=!!(AUTH&&QZ&&!QZ.done);const hideLb=inTest||(AUTH&&!isAdmin());document.getElementById('lb').style.visibility=hideLb?'hidden':'visible';if(typeof frmStop==='function'&&(!AUTH||S.tab!=='home'||QZ))frmStop();document.getElementById('nav').style.display=inTest?'none':'flex';document.getElementById('nav').innerHTML=!AUTH?'':[['home','🏠'],['study','📚'],['shorts','📱'],['practice','✏️'],['more','⋯']].map(x=>`<button class="${S.tab==x[0]?'on':''}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join('');setTimeout(()=>{if(QZ&&QZ.end&&!QZ.done)qTick();if(AUTH&&S.tab==='home'&&!QZ&&typeof frmStart==='function')frmStart();if(S.tab=='admin'&&S.as=='study'&&isAdmin())admFill();if(S.tab=='admin'&&S.as=='tests'&&isAdmin())admTestFill();},0)}
+const inTest=!!(AUTH&&QZ&&!QZ.done);const hideLb=inTest||(AUTH&&!isAdmin());document.getElementById('lb').style.visibility=hideLb?'hidden':'visible';if(typeof frmStop==='function'&&(!AUTH||S.tab!=='home'||QZ))frmStop();document.getElementById('nav').style.display=inTest?'none':'flex';document.getElementById('nav').innerHTML=!AUTH?'':[['home','🏠'],['study','📚'],['shorts','📱'],['practice','✏️'],['more','⋯']].map(x=>`<button class="${S.tab==x[0]?'on':''}" onclick="tab('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join('');setTimeout(()=>{if(AUTH&&!QZ)gmPushNavState();if(QZ&&QZ.end&&!QZ.done)qTick();if(AUTH&&S.tab==='home'&&!QZ&&typeof frmStart==='function')frmStart();if(S.tab=='admin'&&S.as=='study'&&isAdmin())admFill();if(S.tab=='admin'&&S.as=='tests'&&isAdmin())admTestFill();},0)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(window.speechSynthesis&&window.speechSynthesis.onvoiceschanged!==undefined){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
 if(S.th)document.documentElement.setAttribute('data-theme',S.th);

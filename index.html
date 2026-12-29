@@ -341,6 +341,17 @@ body[dir=ltr] .cs_eq{font-size:17.5px}
 .part_tile,.sec_tile,.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .part_tile .p_ic,.sec_tile .s_ic,.tile .ic{margin-inline:auto!important;display:flex;align-items:center;justify-content:center}
 body[dir=rtl] .part_tile,body[dir=rtl] .sec_tile,body[dir=rtl] .tile{align-items:center!important;text-align:center!important}
+
+.cm_card{padding:15px 15px}
+.cm_lbl{font-size:15px;font-weight:800;margin-bottom:8px;line-height:1.9}
+.cm_why{font-size:15px;color:var(--mu);line-height:2.05;margin-top:8px;unicode-bidi:plaintext}
+.cm_row{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:9px 11px;border-radius:12px;margin:7px 0;font-size:15px;line-height:1.85;overflow-x:auto}
+.cm_row .cm_tag{flex:none;font-weight:800;white-space:nowrap}
+.cm_row .cm_val{flex:1;unicode-bidi:plaintext}
+body[dir=rtl] .cm_lbl,body[dir=rtl] .cm_why{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;font-size:16.5px;line-height:2.25;text-align:right}
+body[dir=rtl] .cm_row{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',Poppins,sans-serif;font-size:15.5px}
+body[dir=rtl] .cm_row .cm_val.is_math{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:Poppins,system-ui,sans-serif;font-weight:700}
+body[dir=ltr] .cm_row{direction:ltr;text-align:left;font-family:Poppins,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -1442,8 +1453,16 @@ const CH_EXTRA={
       ne:'Requires standard form ax + by = c and D ≠ 0 for a unique solution.'}
     ],
     cm:[
-     {tu:'مربع قالب میں جمع کی غلطی',te:'Adding instead of subtracting',bad:'|a  b; c  d| = ad + bc',ok:'|a  b; c  d| = ad − bc',wu:'دونوں حاصلِ ضرب کے درمیان ہمیشہ منفی (−) آتا ہے، جمع نہیں۔',we:'Always subtract the second diagonal product (ad − bc), never add.'},
-     {tu:'کرامر میں مستقل عدد کی غلط جگہ',te:'Wrong sign of constant c',bad:'ax + by + c = 0 ⇒ c stays on LHS',ok:'ax + by = −c  (keep c on RHS)',wu:`${ML('Dₓ')} اور ${ML('Dᵧ')} بنانے سے پہلے مستقل عدد ${ML('c')} کو برابر (=) کے دائیں طرف رکھیں۔`,we:'Move constant terms to the right-hand side before forming Dₓ and Dᵧ.'}
+     {tu:'مربع قالب میں جمع کی غلطی',te:'Adding instead of subtracting',
+      bad:'|a  b; c  d| = ad + bc',ok:'|a  b; c  d| = ad − bc',
+      wu:'دونوں حاصلِ ضرب کے درمیان ہمیشہ منفی (−) آتا ہے، جمع نہیں۔',
+      we:'Always subtract the second diagonal product (ad − bc), never add.'},
+     {tu:'کرامر میں مستقل عدد کی غلط جگہ',te:'Wrong sign of constant c',
+      bad:'ax + by + c = 0 ⇒ c stays on LHS',ok:'ax + by = −c  (keep c on RHS)',
+      bad_u:'مستقل عدد c کو بائیں طرف رکھ کر Dₓ اور Dᵧ بنانا',
+      ok_u:'پہلے ax + by = c لکھیں، پھر Dₓ اور Dᵧ بنائیں',
+      wu:`${ML('Dₓ')} اور ${ML('Dᵧ')} بنانے سے پہلے مستقل عدد ${ML('c')} کو برابر (=) کے دائیں طرف رکھیں۔`,
+      we:'Move constant terms to the right-hand side before forming Dₓ and Dᵧ.'}
     ]
    },
    2:{
@@ -1458,8 +1477,14 @@ const CH_EXTRA={
       ne:'Always rewrite in standard form ax² + bx + c = 0 first.'}
     ],
     cm:[
-     {tu:'b منفی ہونے پر −b کا نشان بھولنا',te:'Dropping the minus sign on −b',bad:'b = −5 ⇒ −b = −5',ok:'b = −5 ⇒ −b = −(−5) = +5',wu:'کلیے میں پہلے سے منفی ہے، اس لیے دو منفی مل کر جمع (+) بن جاتے ہیں۔',we:'Two negatives make a positive: −(−5) = +5.'},
-     {tu:'پوری تقسیم کے بجائے صرف جذر تقسیم کرنا',te:'Dividing only the root by 2a',bad:'x = −b ± (√Δ / 2a)',ok:'x = (−b ± √Δ) / 2a',wu:`${ML('2a')} سے پورے شمار کنندہ ${ML('(−b ± √Δ)')} کو تقسیم کرنا ضروری ہے۔`,we:'Divide the entire numerator (−b ± √Δ) by 2a.'}
+     {tu:'b منفی ہونے پر −b کا نشان بھولنا',te:'Dropping the minus sign on −b',
+      bad:'b = −5 ⇒ −b = −5',ok:'b = −5 ⇒ −b = −(−5) = +5',
+      wu:'کلیے میں پہلے سے منفی ہے، اس لیے دو منفی مل کر جمع (+) بن جاتے ہیں۔',
+      we:'Two negatives make a positive: −(−5) = +5.'},
+     {tu:'پوری تقسیم کے بجائے صرف جذر تقسیم کرنا',te:'Dividing only the root by 2a',
+      bad:'x = −b ± (√Δ / 2a)',ok:'x = (−b ± √Δ) / 2a',
+      wu:`${ML('2a')} سے پورے شمار کنندہ ${ML('(−b ± √Δ)')} کو تقسیم کرنا ضروری ہے۔`,
+      we:'Divide the entire numerator (−b ± √Δ) by 2a.'}
     ]
    },
    3:{
@@ -1474,8 +1499,16 @@ const CH_EXTRA={
       ne:'Use the shorter formula (n/2)(t₁ + tₙ) when first & last terms are known.'}
     ],
     cm:[
-     {tu:'مشترک فرق d کی غلط ترتیب',te:'Reversed common difference',bad:'d = t₁ − t₂',ok:'d = t₂ − t₁',wu:'ہمیشہ اگلے رکن میں سے پچھلا رکن تفریق کریں۔',we:'Always subtract the previous term from the next term.'},
-     {tu:'tₙ اور Sₙ میں الجھن',te:'Confusing tₙ with Sₙ',bad:'Using tₙ formula when asked for “sum”',ok:'“nth term” → tₙ   |   “sum of n terms” → Sₙ',wu:`سوال میں "مجموعہ" لکھا ہو تو ${ML('Sₙ')} اور "واں رکن" لکھا ہو تو ${ML('tₙ')} لگائیں۔`,we:'Read carefully: “term” uses tₙ, “sum” uses Sₙ.'}
+     {tu:'مشترک فرق d کی غلط ترتیب',te:'Reversed common difference',
+      bad:'d = t₁ − t₂',ok:'d = t₂ − t₁',
+      wu:'ہمیشہ اگلے رکن میں سے پچھلا رکن تفریق کریں۔',
+      we:'Always subtract the previous term from the next term.'},
+     {tu:'tₙ اور Sₙ میں الجھن',te:'Confusing tₙ with Sₙ',
+      bad:'Using tₙ formula when asked for “sum”',ok:'“nth term” → tₙ   |   “sum of n terms” → Sₙ',
+      bad_u:'"مجموعہ" پوچھنے پر tₙ کا کلیہ لگانا',
+      ok_u:'"واں رکن" کے لیے tₙ اور "مجموعہ" کے لیے Sₙ لگائیں',
+      wu:`سوال میں "مجموعہ" لکھا ہو تو ${ML('Sₙ')} اور "واں رکن" لکھا ہو تو ${ML('tₙ')} لگائیں۔`,
+      we:'Read carefully: “term” uses tₙ, “sum” uses Sₙ.'}
     ]
    },
    4:{
@@ -1490,8 +1523,16 @@ const CH_EXTRA={
       ne:'Dividend is always calculated on Face Value (FV), never on Market Value (MV).'}
     ],
     cm:[
-     {tu:'منافع (Dividend) MV پر نکالنا',te:'Calculating dividend on MV',bad:'Dividend = (Rate/100) × MV',ok:'Dividend = (Rate/100) × FV',wu:'کمپنی منافع ہمیشہ اسمی قیمت (FV) پر دیتی ہے، بازاری قیمت (MV) پر نہیں۔',we:'Always apply the dividend rate to Face Value (FV).'},
-     {tu:'CGST کو مکمل GST سمجھنا',te:'Forgetting to double CGST',bad:'CGST = 9% ⇒ GST = 9%',ok:'CGST = 9% ⇒ Total GST = 18%',wu:'کل GST معلوم کرنے کے لیے CGST اور SGST دونوں کو جمع کریں۔',we:'Total GST rate is CGST + SGST (2 × CGST).'}
+     {tu:'منافع (Dividend) MV پر نکالنا',te:'Calculating dividend on MV',
+      bad:'Dividend = (Rate/100) × MV',ok:'Dividend = (Rate/100) × FV',
+      bad_u:'بازاری قیمت (MV) پر منافع نکالنا',
+      ok_u:'منافع ہمیشہ اسمی قیمت (FV) پر نکالیں',
+      wu:'کمپنی منافع ہمیشہ اسمی قیمت (FV) پر دیتی ہے، بازاری قیمت (MV) پر نہیں۔',
+      we:'Always apply the dividend rate to Face Value (FV).'},
+     {tu:'CGST کو مکمل GST سمجھنا',te:'Forgetting to double CGST',
+      bad:'CGST = 9% ⇒ GST = 9%',ok:'CGST = 9% ⇒ Total GST = 18%',
+      wu:'کل GST معلوم کرنے کے لیے CGST اور SGST دونوں کو جمع کریں۔',
+      we:'Total GST rate is CGST + SGST (2 × CGST).'}
     ]
    },
    5:{
@@ -1502,8 +1543,16 @@ const CH_EXTRA={
       ne:'Always write sample space S and n(S) first, then event A and n(A).'}
     ],
     cm:[
-     {tu:'احتمال 1 سے بڑا لکھنا',te:'Probability greater than 1',bad:'P(A) = 6/4 = 1.5',ok:'P(A) = 4/6 = 2/3  (0 ≤ P ≤ 1)',wu:'احتمال کبھی منفی یا 1 سے بڑا نہیں ہو سکتا۔',we:'Probability is always between 0 and 1 inclusive.'},
-     {tu:'نمونہ فضا میں n(S) غلط گننا',te:'Wrong sample space count',bad:'2 coins ⇒ n(S) = 3',ok:'2 coins ⇒ S = {HH, HT, TH, TT}, n(S) = 4',wu:'HT اور TH دو الگ الگ نتائج ہیں، دونوں کو الگ گنیں۔',we:'HT and TH are two distinct outcomes.'}
+     {tu:'احتمال 1 سے بڑا لکھنا',te:'Probability greater than 1',
+      bad:'P(A) = 6/4 = 1.5',ok:'P(A) = 4/6 = 2/3  (0 ≤ P ≤ 1)',
+      wu:'احتمال کبھی منفی یا 1 سے بڑا نہیں ہو سکتا۔',
+      we:'Probability is always between 0 and 1 inclusive.'},
+     {tu:'نمونہ فضا میں n(S) غلط گننا',te:'Wrong sample space count',
+      bad:'2 coins ⇒ n(S) = 3',ok:'2 coins ⇒ S = {HH, HT, TH, TT}, n(S) = 4',
+      bad_u:'دو سکے اچھالنے پر n(S) = 3 لینا',
+      ok_u:'S = {HH, HT, TH, TT} یعنی n(S) = 4',
+      wu:'HT اور TH دو الگ الگ نتائج ہیں، دونوں کو الگ گنیں۔',
+      we:'HT and TH are two distinct outcomes.'}
     ]
    },
    6:{
@@ -1522,8 +1571,18 @@ const CH_EXTRA={
       ne:'f₁ = modal class freq, f₀ = preceding class freq, f₂ = succeeding class freq.'}
     ],
     cm:[
-     {tu:'غیر متصل جماعتوں کو ویسے ہی استعمال کرنا',te:'Using non-continuous classes',bad:'1–10, 11–20 ⇒ h = 9',ok:'0.5–10.5, 10.5–20.5 ⇒ h = 10',wu:'اگر جماعتیں ٹوٹی ہوں تو نچلی حد سے 0.5 گھٹائیں اور بالائی حد میں 0.5 جوڑیں۔',we:'Adjust discontinuous limits by ±0.5 before finding L and h.'},
-     {tu:'وسطانیہ میں cf غلط لینا',te:'Wrong cumulative frequency (cf)',bad:'Taking cf of the median class itself',ok:'Take cf of the class BEFORE median class',wu:`${ML('cf')} ہمیشہ وسطانیہ جماعت سے اوپر والی جماعت کا لیا جاتا ہے۔`,we:'Always use cf of the class preceding the median class.'}
+     {tu:'غیر متصل جماعتوں کو ویسے ہی استعمال کرنا',te:'Using non-continuous classes',
+      bad:'1–10, 11–20 ⇒ h = 9',ok:'0.5–10.5, 10.5–20.5 ⇒ h = 10',
+      bad_u:'غیر متصل جماعت (1–10، 11–20) میں سیدھا h = 9 لینا',
+      ok_u:'حدود کو 0.5–10.5 اور 10.5–20.5 کر کے h = 10 لیں',
+      wu:'اگر جماعتیں ٹوٹی ہوں تو نچلی حد سے 0.5 گھٹائیں اور بالائی حد میں 0.5 جوڑیں۔',
+      we:'Adjust discontinuous limits by ±0.5 before finding L and h.'},
+     {tu:'وسطانیہ میں cf غلط لینا',te:'Wrong cumulative frequency (cf)',
+      bad:'Taking cf of the median class itself',ok:'Take cf of the class BEFORE median class',
+      bad_u:'وسطانیہ جماعت کا ہی cf لے لینا',
+      ok_u:'وسطانیہ جماعت سے اوپر (پچھلی) جماعت کا cf لیں',
+      wu:`${ML('cf')} ہمیشہ وسطانیہ جماعت سے اوپر والی جماعت کا لیا جاتا ہے۔`,
+      we:'Always use cf of the class preceding the median class.'}
     ]
    }
   },
@@ -1540,7 +1599,10 @@ const CH_EXTRA={
       ne:'Ratio of areas equals the square of the ratio of corresponding sides.'}
     ],
     cm:[
-     {tu:'اضلاع کا مربع لینا بھول جانا',te:'Forgetting to square side ratio',bad:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = 2/3',ok:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = (2/3)² = 4/9',wu:'متشابہ مثلثوں کے رقبوں میں نسبت کا مربع لینا ضروری ہے۔',we:'Always square the ratio of sides when comparing areas.'}
+     {tu:'اضلاع کا مربع لینا بھول جانا',te:'Forgetting to square side ratio',
+      bad:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = 2/3',ok:'s₁/s₂ = 2/3 ⇒ A₁/A₂ = (2/3)² = 4/9',
+      wu:'متشابہ مثلثوں کے رقبوں میں نسبت کا مربع لینا ضروری ہے۔',
+      we:'Always square the ratio of sides when comparing areas.'}
     ]
    },
    2:{
@@ -1555,7 +1617,12 @@ const CH_EXTRA={
       ne:'Memorize these three shortcuts for 2- and 3-mark problems.'}
     ],
     cm:[
-     {tu:'وتر کی جگہ کوئی اور ضلع رکھنا',te:'Putting a leg as hypotenuse',bad:'3² + 5² = 4²',ok:'3² + 4² = 5²  (longest side alone)',wu:'سب سے بڑا ضلع (وتر) ہمیشہ برابر کی دوسری طرف اکیلا رہتا ہے۔',we:'The longest side (hypotenuse) always stands alone on one side.'}
+     {tu:'وتر کی جگہ کوئی اور ضلع رکھنا',te:'Putting a leg as hypotenuse',
+      bad:'3² + 5² = 4²',ok:'3² + 4² = 5²',
+      bad_u:'چھوٹے ضلعے کو اکیلا وتر مان لینا',
+      ok_u:'سب سے بڑا ضلع (وتر) برابر کے ایک طرف اکیلا رکھیں',
+      wu:'سب سے بڑا ضلع (وتر) ہمیشہ برابر کی دوسری طرف اکیلا رہتا ہے۔',
+      we:'The longest side (hypotenuse) always stands alone on one side.'}
     ]
    },
    3:{
@@ -1565,12 +1632,17 @@ const CH_EXTRA={
       nu:'دائری چوکور (Cyclic Quadrilateral) کے مقابل کے زاویوں کا مجموعہ 180° ہوتا ہے۔',
       ne:'Opposite angles of a cyclic quadrilateral are supplementary (180°).'},
      {tu:'بیرونی نقطے سے دو مماس',te:'Tangent Segment Theorem',
-      html:`<div class="cs_line">PA = PB &nbsp; (external point P)</div>`,
+      html:`<div class="cs_line">PA = PB</div>`,
       nu:'ایک ہی بیرونی نقطے سے دائرے پر کھینچے گئے دو مماس قطعے برابر ہوتے ہیں۔',
       ne:'Two tangent segments from the same external point are equal.'}
     ],
     cm:[
-     {tu:'محصور زاویہ اور قوس میں 2 کا فرق',te:'Mixing up ½ and ×2 with arc',bad:'Inscribed ∠ = 2 × m(arc)',ok:'Inscribed ∠ = ½ × m(arc)',wu:'محصور زاویہ قوس کا آدھا ہوتا ہے، اور قوس زاویے کا دوگنا ہوتا ہے۔',we:'Angle is half the arc; arc is double the angle.'}
+     {tu:'محصور زاویہ اور قوس میں 2 کا فرق',te:'Mixing up ½ and ×2 with arc',
+      bad:'Inscribed ∠ = 2 × m(arc)',ok:'Inscribed ∠ = ½ × m(arc)',
+      bad_u:'محصور زاویے کو قوس کا دوگنا لکھنا',
+      ok_u:'محصور زاویہ ہمیشہ قوس کا نصف (آدھا) ہوتا ہے',
+      wu:'محصور زاویہ قوس کا آدھا ہوتا ہے، اور قوس زاویے کا دوگنا ہوتا ہے۔',
+      we:'Angle is half the arc; arc is double the angle.'}
     ]
    },
    4:{
@@ -1581,7 +1653,12 @@ const CH_EXTRA={
       ne:'Always draw a labelled rough figure and show clear compass arcs.'}
     ],
     cm:[
-     {tu:'مماس بنانے میں مرکز سے جوڑنا بھولنا',te:'Missing arcs or unlabelled figure',bad:'Drawing tangent freehand without perpendicular',ok:'Show perpendicular arcs & label all points/lengths',wu:'بورڈ میں صاف قوس (arcs) اور نام لکھنے پر ہی پورے 4 مارکس ملتے ہیں۔',we:'Keep construction arcs visible and label every point and radius.'}
+     {tu:'مماس بنانے میں قوس اور نام چھوڑنا',te:'Missing arcs or unlabelled figure',
+      bad:'Drawing tangent freehand without perpendicular',ok:'Show perpendicular arcs & label all points/lengths',
+      bad_u:'بغیر عمود اور بغیر قوس کے سیدھا ہاتھ سے مماس کھینچنا',
+      ok_u:'پرکار کے صاف قوس اور تمام نقاط/پیمائشیں ضرور لکھیں',
+      wu:'بورڈ میں صاف قوس (arcs) اور نام لکھنے پر ہی پورے 4 مارکس ملتے ہیں۔',
+      we:'Keep construction arcs visible and label every point and radius.'}
     ]
    },
    5:{
@@ -1596,7 +1673,10 @@ const CH_EXTRA={
       ne:'Midpoint averages 2 points; centroid averages 3 points.'}
     ],
     cm:[
-     {tu:'قطع کے ضابطے میں m اور n الٹا ضرب کرنا',te:'Crossing m and n wrongly',bad:'x = (mx₁ + nx₂) / (m + n)',ok:'x = (mx₂ + nx₁) / (m + n)',wu:`ہمیشہ ${ML('m')} کو ${ML('x₂')} سے اور ${ML('n')} کو ${ML('x₁')} سے ضرب دیں۔`,we:'Cross-pair ratios: m multiplies x₂, and n multiplies x₁.'}
+     {tu:'قطع کے ضابطے میں m اور n الٹا ضرب کرنا',te:'Crossing m and n wrongly',
+      bad:'x = (mx₁ + nx₂) / (m + n)',ok:'x = (mx₂ + nx₁) / (m + n)',
+      wu:`ہمیشہ ${ML('m')} کو ${ML('x₂')} سے اور ${ML('n')} کو ${ML('x₁')} سے ضرب دیں۔`,
+      we:'Cross-pair ratios: m multiplies x₂, and n multiplies x₁.'}
     ]
    },
    6:{
@@ -1607,7 +1687,10 @@ const CH_EXTRA={
       ne:'Start from LHS and convert to sin θ and cos θ when stuck.'}
     ],
     cm:[
-     {tu:'نشان میں غلطی (1 − sin²θ)',te:'Sign error in trig identity',bad:'1 + cos²θ = sin²θ',ok:'sin²θ = 1 − cos²θ   |   cos²θ = 1 − sin²θ',wu:'مساوات کے دوسری طرف جاتے وقت جمع (+) منفی (−) ہو جاتا ہے۔',we:'Moving cos²θ across the equals sign flips its sign to minus.'}
+     {tu:'نشان میں غلطی (1 − sin²θ)',te:'Sign error in trig identity',
+      bad:'1 + cos²θ = sin²θ',ok:'sin²θ = 1 − cos²θ   |   cos²θ = 1 − sin²θ',
+      wu:'مساوات کے دوسری طرف جاتے وقت جمع (+) منفی (−) ہو جاتا ہے۔',
+      we:'Moving cos²θ across the equals sign flips its sign to minus.'}
     ]
    },
    7:{
@@ -1622,14 +1705,263 @@ const CH_EXTRA={
       ne:'Write area in sq. units (cm²) and volume in cubic units (cm³).'}
     ],
     cm:[
-     {tu:'رقبہ اور حجم کی اکائیوں کی غلطی',te:'Mixing up cm² and cm³',bad:'Volume = 154 cm²',ok:'Area = 154 cm²   |   Volume = 154 cm³',wu:'غلط اکائی لکھنے پر بورڈ میں ½ مارک کٹ سکتا ہے۔',we:'Wrong units can lose half a mark in the board exam.'}
+     {tu:'رقبہ اور حجم کی اکائیوں کی غلطی',te:'Mixing up cm² and cm³',
+      bad:'Volume = 154 cm²',ok:'Area = 154 cm²   |   Volume = 154 cm³',
+      bad_u:'حجم کی اکائی cm² لکھ دینا',
+      ok_u:'رقبہ = cm² اور حجم = cm³ لکھیں',
+      wu:'غلط اکائی لکھنے پر بورڈ میں ½ مارک کٹ سکتا ہے۔',
+      we:'Wrong units can lose half a mark in the board exam.'}
     ]
    }
   }
  },
  9:{
-  alg:{},
-  geo:{}
+  alg:{
+   1:{
+    cs:[
+     {tu:'سیٹوں کا اتحاد اور تقاطع',te:'Union & Intersection of Sets',
+      html:`<div class="cs_line">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</div>`,
+      nu:`اگر ${ML('A')} اور ${ML('B')} غیر مشترک ہوں تو ${ML('n(A ∩ B) = 0')}۔`,
+      ne:'For disjoint sets, n(A ∩ B) = 0.'}
+    ],
+    cm:[
+     {tu:'مشترک ارکان دو بار گننا',te:'Double-counting intersection',
+      bad:'n(A ∪ B) = n(A) + n(B)',ok:'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)',
+      bad_u:'دونوں سیٹوں کے مشترک ارکان کو دو بار شمار کرنا',
+      ok_u:'مشترک ارکان یعنی n(A ∩ B) کو ایک بار تفریق کریں',
+      wu:'تقاطع کے ارکان دونوں سیٹوں میں آتے ہیں اس لیے ایک بار گھٹایا جاتا ہے۔',
+      we:'Subtract the intersection once so common elements are not counted twice.'}
+    ]
+   },
+   2:{
+    cs:[
+     {tu:'دو رکنی کے مربع اور فرق کے کلیے',te:'Binomial Identities',
+      html:`<div class="cs_eq_col"><div class="cs_line">(a + b)² = a² + 2ab + b²</div><div class="cs_sep"></div><div class="cs_line">a² − b² = (a + b)(a − b)</div></div>`,
+      nu:'جذر یا قوت کے سوالات میں علامتوں کا خاص خیال رکھیں۔',
+      ne:'Watch signs carefully when expanding binomial squares.'}
+    ],
+    cm:[
+     {tu:'درمیانی رکن 2ab چھوڑ دینا',te:'Missing middle term 2ab',
+      bad:'(a + b)² = a² + b²',ok:'(a + b)² = a² + 2ab + b²',
+      wu:'قوس کے مربع میں درمیانی رکن +2ab یا −2ab لکھنا نہ بھولیں۔',
+      we:'Never drop the middle term 2ab when squaring a binomial.'}
+    ]
+   },
+   3:{
+    cs:[
+     {tu:'کثیر رکنی کا درجہ اور باقی مسئلہ',te:'Degree & Remainder Theorem',
+      html:`<div class="cs_line">p(x) ÷ (x − a) ⇒ Remainder = p(a)</div>`,
+      nu:'کثیر رکنی کا درجہ متغیر کی سب سے بڑی قوت ہوتا ہے۔',
+      ne:'The degree of a polynomial is the highest power of its variable.'}
+    ],
+    cm:[
+     {tu:'باقی مسئلے میں a کا الٹا نشان لینا',te:'Wrong sign when substituting a',
+      bad:'Divisor (x − 2) ⇒ put x = −2',ok:'Divisor (x − 2) ⇒ put x = +2',
+      bad_u:'تقسیم کنندہ (x − 2) میں x = −2 رکھنا',
+      ok_u:'تقسیم کنندہ (x − 2) میں x = +2 رکھیں',
+      wu:'پہلے x − 2 = 0 رکھیں جس سے x = +2 ملتا ہے۔',
+      we:'Set the divisor to zero (x − 2 = 0) to get x = +2.'}
+    ]
+   },
+   4:{
+    cs:[
+     {tu:'ترکیب و تفصیل کا عمل',te:'Componendo–Dividendo',
+      html:`<div class="cs_line">${FR('a','b')} = ${FR('c','d')} &nbsp;⇒&nbsp; ${FR('a + b','a − b')} = ${FR('c + d','c − d')}</div>`,
+      nu:'دونوں نسبتوں کی اکائیاں ایک جیسی ہونا ضروری ہے۔',
+      ne:'Ensure both quantities in a ratio have the same units.'}
+    ],
+    cm:[
+     {tu:'الگ الگ اکائیوں میں نسبت نکالنا',te:'Comparing different units',
+      bad:'50 cm : 2 m = 50 : 2',ok:'50 cm : 200 cm = 1 : 4',
+      bad_u:'سینٹی میٹر اور میٹر کو تبدیل کیے بغیر نسبت لینا',
+      ok_u:'پہلے 2 m = 200 cm کریں، پھر نسبت 1 : 4 نکالیں',
+      wu:'نسبت سے پہلے دونوں مقداریں ایک ہی اکائی میں بدلیں۔',
+      we:'Convert both quantities to the same unit before simplifying.'}
+    ]
+   },
+   5:{
+    cs:[
+     {tu:'دو متغیری خطی مساوات',te:'Linear Equations in 2 Variables',
+      html:`<div class="cs_line">ax + by + c = 0</div>`,
+      nu:'متغیر کے ضریب برابر کر کے جمع یا تفریق سے حل کریں۔',
+      ne:'Equalize coefficients of one variable to eliminate it.'}
+    ],
+    cm:[
+     {tu:'منفی قوس کھولتے وقت نشان نہ بدلنا',te:'Sign error after minus bracket',
+      bad:'−(x − 3) = −x − 3',ok:'−(x − 3) = −x + 3',
+      wu:'قوس کے باہر منفی ہو تو اندر کی تمام علامتیں بدل جاتی ہیں۔',
+      we:'Distributing a minus sign flips every sign inside the brackets.'}
+    ]
+   },
+   6:{
+    cs:[
+     {tu:'مفرد سود اور بچت کا کلیہ',te:'Simple Interest & Savings',
+      html:`<div class="cs_line">I = ${FR('P × R × N','100')}</div>`,
+      nu:'بچت = آمدنی − خرچ۔',
+      ne:'Savings = Income − Expenditure.'}
+    ],
+    cm:[
+     {tu:'وقت مہینوں میں ہونے پر سال میں نہ بدلنا',te:'Not converting months to years',
+      bad:'6 months ⇒ N = 6',ok:'6 months ⇒ N = 6/12 = 0.5 years',
+      bad_u:'6 ماہ کو N = 6 سال مان لینا',
+      ok_u:'6 ماہ کو 12 سے تقسیم کر کے N = 0.5 سال لکھیں',
+      wu:'سود کے کلیے میں وقت N ہمیشہ سالوں میں لیا جاتا ہے۔',
+      we:'Always convert time into years for simple interest.'}
+    ]
+   },
+   7:{
+    cs:[
+     {tu:'اوسط (Mean) کا کلیہ',te:'Mean of Ungrouped Data',
+      html:`<div class="cs_line">x̄ = ${FR('Σxᵢ','N')}</div>`,
+      nu:'تمام مشاہدات کا مجموعہ تقسیم کل تعداد N۔',
+      ne:'Sum of all observations divided by total count N.'}
+    ],
+    cm:[
+     {tu:'وسطانیہ کے لیے اعداد کو ترتیب نہ دینا',te:'Forgetting to sort for Median',
+      bad:'Finding middle term in unsorted data',ok:'First arrange in ascending order, then pick middle',
+      bad_u:'بغیر ترتیب دیے بیچ کا عدد وسطانیہ مان لینا',
+      ok_u:'پہلے اعداد کو صعودی ترتیب میں لکھیں، پھر بیچ کا عدد لیں',
+      wu:'وسطانیہ ہمیشہ ترتیب شدہ (ascending) مواد میں ہی صحیح ملتا ہے۔',
+      we:'Always sort data in ascending order before finding the median.'}
+    ]
+   }
+  },
+  geo:{
+   1:{
+    cs:[
+     {tu:'دو نقاط کا فاصلہ',te:'Distance Between Two Points',
+      html:`<div class="cs_line">d(A, B) = |x₂ − x₁|</div>`,
+      nu:'عدد خط پر فاصلہ ہمیشہ مثبت (non-negative) ہوتا ہے۔',
+      ne:'Distance on a number line is always positive or zero.'}
+    ],
+    cm:[
+     {tu:'فاصلہ منفی لکھ دینا',te:'Writing negative distance',
+      bad:'d(A, B) = −5',ok:'d(A, B) = 5',
+      bad_u:'دو نقاط کا فاصلہ منفی (−5) لکھنا',
+      ok_u:'فاصلہ ہمیشہ مثبت (+5) لکھیں',
+      wu:'فاصلہ کبھی منفی نہیں ہوتا۔',
+      we:'Distance is always non-negative.'}
+    ]
+   },
+   2:{
+    cs:[
+     {tu:'متوازی خطوط کے زاویے',te:'Angles by Transversal',
+      html:`<div class="cs_line">Corresponding ∠ = equal &nbsp;|&nbsp; Interior ∠ sum = 180°</div>`,
+      nu:'داخلی زاویے تکمیلی (مجموعہ 180°) ہوتے ہیں۔',
+      ne:'Interior angles on the same side add up to 180°.'}
+    ],
+    cm:[
+     {tu:'داخلی زاویوں کو برابر مان لینا',te:'Setting interior angles equal',
+      bad:'Interior ∠₁ = Interior ∠₂',ok:'Interior ∠₁ + Interior ∠₂ = 180°',
+      bad_u:'داخلی زاویوں کو متماثل (برابر) لکھ دینا',
+      ok_u:'داخلی زاویوں کا مجموعہ 180° ہوتا ہے',
+      wu:'نظیری اور متبادل زاویے برابر ہوتے ہیں، داخلی زاویوں کا مجموعہ 180° ہوتا ہے۔',
+      we:'Corresponding/alternate angles are equal; interior angles sum to 180°.'}
+    ]
+   },
+   3:{
+    cs:[
+     {tu:'مثلث کے زاویوں کا مجموعہ',te:'Angle Sum of a Triangle',
+      html:`<div class="cs_line">m∠A + m∠B + m∠C = 180°</div>`,
+      nu:'بیرونی زاویہ دونوں بعید اندرونی زاویوں کے مجموعے کے برابر ہوتا ہے۔',
+      ne:'Exterior angle equals the sum of two remote interior angles.'}
+    ],
+    cm:[
+     {tu:'مثلث کے زاویوں کا مجموعہ 360° لکھنا',te:'Using 360° instead of 180°',
+      bad:'∠A + ∠B + ∠C = 360°',ok:'∠A + ∠B + ∠C = 180°',
+      wu:'180° مثلث کے لیے ہے اور 360° ذواربعۃ الاضلاع (چوکور) کے لیے۔',
+      we:'Triangle interior angles sum to 180°, quadrilaterals to 360°.'}
+    ]
+   },
+   4:{
+    cs:[
+     {tu:'مثلث بنانا (Constructions)',te:'Triangle Construction Tip',
+      html:`<div class="cs_line">Rough figure → Base → Compass arcs</div>`,
+      nu:'پہلے قاعدہ کھینچیں اور رف شکل پر تمام پیمائشیں لکھیں۔',
+      ne:'Always draw a rough sketch first with given measurements.'}
+    ],
+    cm:[
+     {tu:'رف شکل بنائے بغیر عمل شروع کرنا',te:'Skipping rough figure',
+      bad:'Constructing without labelled rough diagram',ok:'Always draw & label rough figure first',
+      bad_u:'رف شکل اور ناموں کے بغیر مثلث بنانا',
+      ok_u:'پہلے رف شکل بنائیں اور قوس صاف دکھائیں',
+      wu:'رف شکل اور صاف پیمائش سے غلطی کا امکان کم ہوتا ہے۔',
+      we:'A rough diagram helps avoid swapping sides or angles.'}
+    ]
+   },
+   5:{
+    cs:[
+     {tu:'ذواربعۃ الاضلاع کے زاویے',te:'Quadrilateral Angles',
+      html:`<div class="cs_line">m∠A + m∠B + m∠C + m∠D = 360°</div>`,
+      nu:'متوازی الاضلاع کے مقابل کے زاویے برابر اور متصلہ زاویوں کا مجموعہ 180° ہوتا ہے۔',
+      ne:'Opposite angles are equal; adjacent angles add to 180°.'}
+    ],
+    cm:[
+     {tu:'متصلہ زاویوں کو برابر ماننا',te:'Setting adjacent angles equal',
+      bad:'∠A = ∠B (in parallelogram)',ok:'∠A + ∠B = 180°  (adjacent angles)',
+      wu:'متوازی الاضلاع میں صرف مقابل کے زاویے برابر ہوتے ہیں۔',
+      we:'In a parallelogram, opposite angles are equal, adjacent are supplementary.'}
+    ]
+   },
+   6:{
+    cs:[
+     {tu:'دائرے کا رقبہ اور محیط',te:'Circle Area & Circumference',
+      html:`<div class="cs_line">A = πr² &nbsp;,&nbsp; C = 2πr</div>`,
+      nu:'نصف قطر r = قطر / 2 ہوتا ہے۔',
+      ne:'Radius r = Diameter / 2.'}
+    ],
+    cm:[
+     {tu:'قطر کو ہی نصف قطر مان لینا',te:'Using diameter as radius',
+      bad:'d = 14 ⇒ A = π × 14²',ok:'d = 14 ⇒ r = 7 ⇒ A = π × 7²',
+      bad_u:'قطر (d = 14) کو سیدھا r کی جگہ رکھ دینا',
+      ok_u:'پہلے r = d/2 = 7 نکالیں پھر کلیہ لگائیں',
+      wu:'دائرے کے کلیے میں ہمیشہ نصف قطر (r) استعمال ہوتا ہے، قطر نہیں۔',
+      we:'Always halve the diameter to get radius r first.'}
+    ]
+   },
+   7:{
+    cs:[
+     {tu:'محددی علمِ ہندسہ (Quadrants)',te:'Signs in 4 Quadrants',
+      html:`<div class="cs_line">Q1 (+,+) · Q2 (−,+) · Q3 (−,−) · Q4 (+,−)</div>`,
+      nu:'مبدا (Origin) کے محدّد (0, 0) ہوتے ہیں۔',
+      ne:'Coordinates of the origin are (0, 0).'}
+    ],
+    cm:[
+     {tu:'x اور y کی ترتیب الٹ دینا',te:'Swapping x and y coordinates',
+      bad:'Point (3, 5) ⇒ y = 3, x = 5',ok:'Point (3, 5) ⇒ x = 3, y = 5',
+      wu:'پہلا عدد ہمیشہ x-محدّد اور دوسرا عدد y-محدّد ہوتا ہے۔',
+      we:'Always read ordered pairs as (x, y).'}
+    ]
+   },
+   8:{
+    cs:[
+     {tu:'بنیادی مثلثیاتی نسبتیں',te:'Basic Trig Ratios',
+      html:`<div class="cs_line">sin²θ + cos²θ = 1 &nbsp;,&nbsp; tan θ = ${FR('sin θ','cos θ')}</div>`,
+      nu:'sin 30° = 1/2 اور cos 60° = 1/2 یاد رکھیں۔',
+      ne:'Remember sin 30° = cos 60° = 1/2 and tan 45° = 1.'}
+    ],
+    cm:[
+     {tu:'tan θ کا الٹا کلیہ لکھنا',te:'Flipping sin and cos in tan θ',
+      bad:'tan θ = cos θ / sin θ',ok:'tan θ = sin θ / cos θ',
+      wu:'sin θ / cos θ برابر tan θ ہوتا ہے، الٹا نہیں۔',
+      we:'tan θ is sin θ over cos θ (cos/sin is cot θ).'}
+    ]
+   },
+   9:{
+    cs:[
+     {tu:'اسطوانہ اور مخروط کا حجم',te:'Cylinder & Cone Volume',
+      html:`<div class="cs_line">V_cyl = πr²h &nbsp;,&nbsp; V_cone = ${FR('1','3')}πr²h</div>`,
+      nu:'مخروط کا حجم اسی رداس اور اونچائی کے اسطوانے کا ایک تہائی ہوتا ہے۔',
+      ne:'Cone volume is one-third the volume of a cylinder with same r and h.'}
+    ],
+    cm:[
+     {tu:'مخروط کے حجم میں ⅓ بھول جانا',te:'Forgetting 1/3 in cone volume',
+      bad:'V_cone = πr²h',ok:'V_cone = ⅓πr²h',
+      wu:'πr²h اسطوانے کا حجم ہے؛ مخروط کے لیے 1/3 سے ضرب دیں۔',
+      we:'Multiply πr²h by 1/3 for a cone.'}
+    ]
+   }
+  }
  }
 };
 function chExtraHtml(cls,part,n,kind){
@@ -1643,7 +1975,13 @@ function chExtraHtml(cls,part,n,kind){
   if(kind==='cheat'){
     return items.map(it=>`<div class="cs_card"><div class="cs_title">${esc(ur?it.tu:it.te)}</div><div class="cs_eq">${it.html||esc(it.eq||'')}</div><div class="cs_note">${ur?it.nu:it.ne}</div></div>`).join('');
   }
-  return items.map(it=>`<div class="cm_card"><div class="cm_lbl">${esc(ur?it.tu:it.te)}</div><div class="cm_row cm_bad"><span>${t('cm_wrong_lbl')}</span><span>${esc(it.bad)}</span></div><div class="cm_row cm_ok"><span>${t('cm_right_lbl')}</span><span>${esc(it.ok)}</span></div><div class="cm_why">${ur?it.wu:it.we}</div></div>`).join('');
+  return items.map(it=>{
+    const badTxt=ur&&it.bad_u?it.bad_u:it.bad;
+    const okTxt=ur&&it.ok_u?it.ok_u:it.ok;
+    const badMath=!(ur&&it.bad_u);
+    const okMath=!(ur&&it.ok_u);
+    return`<div class="cm_card"><div class="cm_lbl">${esc(ur?it.tu:it.te)}</div><div class="cm_row cm_bad"><span class="cm_tag">${t('cm_wrong_lbl')}</span><span class="cm_val ${badMath?'is_math':''}">${esc(badTxt)}</span></div><div class="cm_row cm_ok"><span class="cm_tag">${t('cm_right_lbl')}</span><span class="cm_val ${okMath?'is_math':''}">${esc(okTxt)}</span></div><div class="cm_why">${ur?it.wu:it.we}</div></div>`;
+  }).join('');
 }
 const MSB_WEIGHT={
  10:{

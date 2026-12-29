@@ -1037,6 +1037,27 @@ function admTestKind(){
   else if(k==='chapter'){if(pe&&pe.value==='full')pe.value='alg';if(st)st.value='0'}
   admTestFill();
 }
+let EDIT_TID='';
+function testStartEdit(id){
+  const x=TESTS.find(r=>r.id==id);if(!x)return;
+  EDIT_TID=id;S.err='';S.ok='';render();
+  setTimeout(()=>{
+    const setV=(k,v)=>{const e=document.getElementById(k);if(e)e.value=v};
+    setV('t_t',x.title||'');
+    setV('t_s',x.set||'');
+    setV('t_c',String(x.cls||10));
+    setV('t_m',x.med||'ur');
+    setV('t_k',x.kind||'mock');
+    const m=testMeta(x);
+    setV('t_p',m.part||'full');
+    setV('t_st',m.strict?'1':'0');
+    setV('t_n',String(x.mins||0));
+    setV('t_o',String(x.order||0));
+    admTestFill();
+    if(m.ch)setV('t_ch',String(m.ch));
+  },0);
+}
+function testCancelEdit(){EDIT_TID='';S.err='';S.ok='';render()}
 async function testAdd(){
   S.err='';S.ok='';
   const ti=val('t_t').trim(),set=val('t_s').trim();
@@ -1044,9 +1065,18 @@ async function testAdd(){
   const k=val('t_k'),p=val('t_p')||'full',ch=p==='full'?0:(parseInt(val('t_ch'))||0);
   const strict=val('t_st')==='1';
   const showHome=(p==='full'||k==='mock');
+  const payload={title:ti,cls:+val('t_c'),med:val('t_m'),kind:k,part:p,ch,strict,showHome,set,mins:parseInt(val('t_n'))||0,order:parseInt(val('t_o'))||0};
   try{
-    await fsAdd('tests',{title:ti,cls:+val('t_c'),med:val('t_m'),kind:k,part:p,ch,strict,showHome,set,mins:parseInt(val('t_n'))||0,order:parseInt(val('t_o'))||0,at:TSK});
-    TESTS=await fsGet('tests',[]);S.ok=t('ok2');
+    if(EDIT_TID){
+      await fsUpdate('tests',EDIT_TID,payload);
+      TESTS=await fsGet('tests',[]);
+      EDIT_TID='';
+      S.ok='✓ Test updated';
+    }else{
+      await fsAdd('tests',{...payload,at:TSK});
+      TESTS=await fsGet('tests',[]);
+      S.ok=t('ok2');
+    }
   }catch(e){S.err=t('er_l')+' ['+(e.code||'')+']'}
   render();
 }
@@ -1075,8 +1105,10 @@ if(s=='study'){const all=STUDYI.slice().sort((a,b)=>a.cls-b.cls||String(a.part).
 const list=all.map(x=>`<div class="card ch"><div class="num">${ik[x.kind]||'▶'}</div><div class="t">${esc(x.ex||x.title||'')}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'} · ${x.part=='alg'?'Algebra':'Geometry'}${x.kind=='book'?'':' · Ch '+x.ch}</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="S.dc='';fbDelContent('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`).join('');
 return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Class → Part → Chapter chunein, phir kya daalna hai. Ek ke baad ek daalte jayein, chunav yaad rehta hai.</p>${sel('s_c',cl,'admFill()')}${sel('s_m',md)}${sel('s_p',[['alg','Part I – Algebra'],['geo','Part II – Geometry']],'admFill()')}<select id="s_ch" class="inp"></select>${sel('s_k',[['ex','Exercise answers (PDF / image)'],['learn','Learning video'],['note','Chapter notes (PDF / PPT)'],['book','Textbook link (whole part)']])}<input id="s_e" class="inp" placeholder="Exercise name (Practice Set 1.1)  /  Topic name (for videos)"><textarea id="s_d" class="inp" rows="3" placeholder="Description (videos): is video mein kya sikhaya gaya hai"></textarea><input id="s_o" class="inp" inputmode="numeric" placeholder="Order number (video sequence: 10, 20, 30…)"><select id="s_f" class="inp"><option value="">File type: Auto</option><option value="pdf">PDF</option><option value="ppt">PPT / Slides</option><option value="img">Image</option><option value="vid">Video</option></select><input id="s_u" class="inp" placeholder="Link: YouTube / Drive / PDF / image" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="studyAdd()">+ Add</button></div><h2>Study items (${all.length})</h2>${list||'<p class="mu">—</p>'}`}
 if(s=='questions')return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Template: GrowMaths-MCQ-Template.xlsx → fill rows → Download as CSV → upload or paste below. Chapter col: Class 9 Alg=1–7, Geo=8–16; Class 10 Alg=1–6, Geo=7–13.</p><input type="file" id="q_f" accept=".csv,text/csv,text/plain" class="inp" onchange="qFile(this)"><textarea id="q_t" class="inp" rows="6" placeholder="Paste rows here…" style="direction:ltr"></textarea>${er}${ok}<button class="btn" style="width:100%" onclick="qImport()">Import questions</button></div>`;
-if(s=='tests'){const list=TESTS.map(x=>{const m=testMeta(x),loc=m.isHome?'🏠 Home':(m.part?`📍 ${m.part==='alg'?'Alg':'Geo'}${m.ch?' Ch '+m.ch:' Full'}`:'Practice');return`<div class="card ch"><div class="num">${m.strict?'🔒':'⏱'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'} · ${x.kind} · ${loc} · ${m.strict?'1-try':'Retake'} · set: ${esc(x.set)} · ${x.mins} min</div></div>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="testDel('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div>`}).join('');
-return h+`<div class="card"><p class="mu" style="font-size:12px;margin-top:0">Pehle Questions tab mein CSV upload karein. Mock / Full Syllabus test Home par dikhega; Chapter test Study → Chapter ke andar dikhega.</p><input id="t_t" class="inp" placeholder="Test title (e.g. Ch 1: Linear Eq – Test 1)"><input id="t_s" class="inp" placeholder="Set name (e.g. 10ur-alg-ch1-t1)" style="direction:ltr">${sel('t_c',cl,'admTestFill()')}${sel('t_m',md)}${sel('t_k',[['chapter','Chapter test (inside Study)'],['unit','Unit test (combined chapters)'],['mock','Mock / Full test (on Home)']],'admTestKind()')}${sel('t_p',[['alg','Part I – Algebra (Study)'],['geo','Part II – Geometry (Study)'],['full','Full Syllabus / Mastery (Home)']],'admTestFill()')}<select id="t_ch" class="inp"></select>${sel('t_st',[['0','Retake allowed (Practice)'],['1','1 attempt only · Exit = Auto-submit (Exam)']])}<input id="t_n" class="inp" inputmode="numeric" placeholder="Minutes (e.g. 20; 0 = no timer)"><input id="t_o" class="inp" inputmode="numeric" placeholder="Order number (10, 20, 30…)">${er}${ok}<button class="btn" style="width:100%" onclick="testAdd()">+ Add test</button></div><h2>Tests (${TESTS.length})</h2>${list||'<p class="mu">—</p>'}`}
+if(s=='tests'){const list=TESTS.map(x=>{const m=testMeta(x),loc=m.isHome?'🏠 Home':(m.part?`📍 ${m.part==='alg'?'Alg':'Geo'}${m.ch?' Ch '+m.ch:' Full'}`:'Practice');return`<div class="card ch"><div class="num">${m.strict?'🔒':'⏱'}</div><div class="t">${esc(x.title)}<div class="mu">${t('cls')} ${x.cls} · ${x.med=='ur'?'اردو':'EN'} · ${x.kind} · ${loc} · ${m.strict?'1-try':'Retake'} · set: ${esc(x.set)} · ${x.mins} min</div></div><div class="b"><button class="btn o sm" onclick="testStartEdit('${x.id}')">✏️ Edit</button>${S.dc==x.id?`<button class="btn sm" style="background:var(--bad)" onclick="testDel('${x.id}')">${t('yes')}</button>`:`<button class="btn o sm" onclick="S.dc='${x.id}';render()">🗑</button>`}</div></div>`}).join('');
+const formHdr=EDIT_TID?`<div class="row" style="margin-bottom:8px"><b class="sp" style="color:var(--p)">✏️ Editing Test (1-attempt / existing)</b><button type="button" class="btn o sm" onclick="testCancelEdit()">Cancel</button></div>`:'';
+const saveBtn=EDIT_TID?`<button class="btn" style="width:100%" onclick="testAdd()">💾 Save Changes (Same Test)</button>`:`<button class="btn" style="width:100%" onclick="testAdd()">+ Add test</button>`;
+return h+`<div class="card">${formHdr}<p class="mu" style="font-size:12px;margin-top:0">Pehle Questions tab mein CSV upload karein. Mock / Full Syllabus test Home par dikhega; Chapter test Study → Chapter ke andar dikhega.</p><input id="t_t" class="inp" placeholder="Test title (e.g. Ch 1: Linear Eq – Test 1)"><input id="t_s" class="inp" placeholder="Set name (e.g. 10ur-alg-ch1-t1)" style="direction:ltr">${sel('t_c',cl,'admTestFill()')}${sel('t_m',md)}${sel('t_k',[['chapter','Chapter test (inside Study)'],['unit','Unit test (combined chapters)'],['mock','Mock / Full test (on Home)']],'admTestKind()')}${sel('t_p',[['alg','Part I – Algebra (Study)'],['geo','Part II – Geometry (Study)'],['full','Full Syllabus / Mastery (Home)']],'admTestFill()')}<select id="t_ch" class="inp"></select>${sel('t_st',[['0','Retake allowed (Practice)'],['1','1 attempt only · Exit = Auto-submit (Exam)']])}<input id="t_n" class="inp" inputmode="numeric" placeholder="Minutes (e.g. 20; 0 = no timer)"><input id="t_o" class="inp" inputmode="numeric" placeholder="Order number (10, 20, 30…)">${er}${ok}${saveBtn}</div><h2>Tests (${TESTS.length})</h2>${list||'<p class="mu">—</p>'}`}
 if(s=='live')return h+`<div class="card">${LIVE?`<p><b>🔴 ${esc(LIVE.title)}</b><br><span class="mu">${esc(LIVE.when||'')}</span></p><button class="btn o sm" onclick="liveDel()">Remove</button><hr style="border:0;border-top:1px solid var(--bd)">`:''}<input id="l_t" class="inp" placeholder="Live class title"><input id="l_w" class="inp" placeholder="When (e.g. Today 7 PM)"><input id="l_u" class="inp" placeholder="YouTube live link" style="direction:ltr">${er}${ok}<button class="btn" style="width:100%" onclick="liveSave()">Show on Home</button></div>`;
 const dl=DOUBTS.map(x=>`<div class="card"><div class="mu" style="font-size:12px">${esc(x.name||'')} · ${t('cls')} ${x.cls}${x.ch?' · Ch '+x.ch:''}</div><p style="unicode-bidi:plaintext;text-align:start;line-height:2">${nl(x.text)}</p><textarea id="d_${x.id}" class="inp" rows="3" placeholder="Answer…"></textarea><button class="btn sm" onclick="doubtAns('${x.id}')">Send answer</button></div>`).join('');
 return h+er+(dl||`<div class="card ctr"><p class="mu">No open doubts 🎉</p></div>`)}

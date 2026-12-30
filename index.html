@@ -1160,11 +1160,12 @@ function gmPickVoice(lang){
   const vs=(window.speechSynthesis&&window.speechSynthesis.getVoices)?window.speechSynthesis.getVoices():[];
   if(!vs||!vs.length)return null;
   if(lang==='en'){
-    return vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/en-/i.test(v.lang))||vs[0];
+    return vs.find(v=>/^en-IN/i.test(v.lang))||vs.find(v=>/^en-(GB|US)/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
   }
-  const prefs=[/ur-PK/i,/ur-IN/i,/ur/i,/hi-IN/i,/hi/i,/ar-SA/i,/ar/i];
+  // Strictly prefer Urdu or Hindi for Urdu script so English TTS doesn't make garbled sounds
+  const prefs=[/^ur-PK/i,/^ur-IN/i,/^ur/i,/urdu/i,/^hi-IN/i,/^hi/i,/hindi/i];
   for(const rx of prefs){
-    const hit=vs.find(v=>rx.test(v.lang)||rx.test(v.name));
+    const hit=vs.find(v=>rx.test(v.lang||'')||rx.test(v.name||''));
     if(hit)return hit;
   }
   return null;
@@ -1187,22 +1188,29 @@ function gmSpeakTextFor(text,lang){
   return s.replace(/\s+/g,' ').trim().slice(0,520);
 }
 function stopAiSpeech(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}GM_SPEAKING_IDX=-1}
-function speakAiText(text,lang,idx){
-  if(!window.speechSynthesis)return;
+function speakAiText(text,lang,idx,onDoneCb){
+  if(!window.speechSynthesis){if(onDoneCb)onDoneCb();return}
   const clean=gmSpeakTextFor(text,lang);
-  if(!clean)return;
-  if(GM_SPEAKING_IDX===idx){stopAiSpeech();chatRender();return}
+  if(!clean){if(onDoneCb)onDoneCb();return}
+  if(!onDoneCb&&GM_SPEAKING_IDX===idx){stopAiSpeech();chatRender();return}
   stopAiSpeech();
   const voice=gmPickVoice(lang);
+  if(lang==='ur'&&!voice){
+    // No Urdu/Hindi TTS voice on this phone — avoid garbled "a aa ee" sound, show text reply clearly
+    S.err='Is phone mein Urdu voice pack install nahi hai — jawab text mein padhein.';
+    GM_SPEAKING_IDX=-1;chatRender();
+    if(onDoneCb)setTimeout(onDoneCb,1200);
+    return;
+  }
   const u=new SpeechSynthesisUtterance(clean);
   if(voice){u.voice=voice;u.lang=voice.lang}
-  else{u.lang=(lang==='en')?'en-IN':'ur-PK'}
-  u.rate=(lang==='en')?0.97:0.9;
+  else{u.lang='en-IN'}
+  u.rate=(lang==='en')?0.96:0.9;
   u.pitch=1.0;
   GM_SPEAKING_IDX=idx;
-  u.onend=()=>{GM_SPEAKING_IDX=-1;chatRender()};
-  u.onerror=()=>{GM_SPEAKING_IDX=-1;chatRender()};
-  try{window.speechSynthesis.speak(u)}catch(e){GM_SPEAKING_IDX=-1}
+  u.onend=()=>{GM_SPEAKING_IDX=-1;chatRender();if(onDoneCb)onDoneCb()};
+  u.onerror=()=>{GM_SPEAKING_IDX=-1;chatRender();if(onDoneCb)onDoneCb()};
+  try{window.speechSynthesis.speak(u)}catch(e){GM_SPEAKING_IDX=-1;if(onDoneCb)onDoneCb()}
   chatRender();
 }
 function stopAiMic(){if(GM_REC){try{GM_REC.stop()}catch(e){}}GM_REC=null;GM_REC_ON=false}
@@ -1286,7 +1294,7 @@ const chosenLang=aiLang();
 const hist=CHAT.msgs.slice(-50).map(m=>(m.r==='u'?'Student: ':'Tutor: ')+String(m.t||'').replace(/\n+/g,' ')).join('\n');
 const payload=hist?('Previous conversation (use this for follow-up corrections or changes):\n'+hist+'\n\nNew student message:\n'+tx):tx;
 CHAT.msgs.push({r:'u',t:tx});CHAT.busy=true;chatRender();
-try{const r=await window.aiAsk(payload,aiSys());bumpAiUsage();CHAT.msgs.push({r:'a',t:r,lang:chosenLang});if(i)i.value='';if(typeof aiGrow==='function'&&i)aiGrow(i);if(GM_LIVE_VOICE&&window.speechSynthesis){stopAiSpeech();const spoken=gmSpeakTextFor(r,chosenLang);const lv=gmPickVoice(chosenLang);const u=new SpeechSynthesisUtterance(spoken);if(lv){u.voice=lv;u.lang=lv.lang}else{u.lang=(chosenLang==='en')?'en-IN':'ur-PK'}u.rate=(chosenLang==='en')?0.97:0.9;const idx=CHAT.msgs.length-1;GM_SPEAKING_IDX=idx;u.onend=()=>{GM_SPEAKING_IDX=-1;chatRender();if(GM_LIVE_VOICE&&CHAT&&CHAT.tab==='ai')startVoiceTurn(true)};u.onerror=()=>{GM_SPEAKING_IDX=-1;chatRender()};window.speechSynthesis.speak(u)}}catch(e){console.warn(e);CHAT.msgs.push({r:'a',t:t('aifail')+' ['+String(e&&e.message||'').slice(0,500)+']',lang:chosenLang})}CHAT.busy=false;chatRender()}
+try{const r=await window.aiAsk(payload,aiSys());bumpAiUsage();CHAT.msgs.push({r:'a',t:r,lang:chosenLang});if(i)i.value='';if(typeof aiGrow==='function'&&i)aiGrow(i);if(GM_LIVE_VOICE){const idx=CHAT.msgs.length-1;speakAiText(r,chosenLang,idx,()=>{if(GM_LIVE_VOICE&&CHAT&&CHAT.tab==='ai')startVoiceTurn(true)})}}catch(e){console.warn(e);CHAT.msgs.push({r:'a',t:t('aifail')+' ['+String(e&&e.message||'').slice(0,500)+']',lang:chosenLang})}CHAT.busy=false;chatRender()}
 const PARTS={9:{alg:[0,7],geo:[7,16]},10:{alg:[0,6],geo:[6,13]}};
 function chapters(cls,part){const r=(PARTS[cls]||PARTS[9])[part],a=(C[cls]||C[9]).slice(r[0],r[1]);return a.map((c,i)=>({n:i+1,g:r[0]+i+1,ur:c[0],en:c[1],key:cls+'-'+part+'-'+(i+1)}))}
 const chList=cls=>[...chapters(cls,'alg'),...chapters(cls,'geo')];

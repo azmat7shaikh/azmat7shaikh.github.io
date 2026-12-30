@@ -352,6 +352,10 @@ body[dir=rtl] .cm_lbl,body[dir=rtl] .cm_why{font-family:'Noto Nastaliq Urdu','No
 body[dir=rtl] .cm_row{direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',Poppins,sans-serif;font-size:15.5px}
 body[dir=rtl] .cm_row .cm_val.is_math{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:Poppins,system-ui,sans-serif;font-weight:700}
 body[dir=ltr] .cm_row{direction:ltr;text-align:left;font-family:Poppins,system-ui,sans-serif}
+
+body[dir=rtl] .fnm,body[dir=rtl] .ftag,body[dir=rtl] .cs_title,body[dir=rtl] .cm_lbl,body[dir=rtl] .cs_note{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;line-height:2.2}
+body[dir=rtl] .fnm{font-size:15.5px}
+body[dir=rtl] .ftag{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -534,52 +538,58 @@ const TEXTBOOKS={};
 const ANN={ur:'GrowMaths میں خوش آمدید! نئے شارٹس اور ویڈیوز جلد آ رہے ہیں۔',en:'Welcome to GrowMaths! New shorts and videos are coming soon.'};
 const FORM_BANK={
 9:[
- {ch:'الجبرا 1',cu:'الجبرا 1',ur:'سیٹوں کے اتحاد کا کلیہ',en:'Union of two sets',eq:'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'دو رکنی کے مربع کا کلیہ',en:'Square of binomial sum',eq:'(a + b)² = a² + 2ab + b²'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'فرق کے مربع کا کلیہ',en:'Square of difference',eq:'(a − b)² = a² − 2ab + b²'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'مربعات کے فرق کا کلیہ',en:'Difference of squares',eq:'a² − b² = (a + b)(a − b)'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'قوت نما کا ضربی قانون',en:'Product law of indices',eq:'aᵐ × aⁿ = aᵐ⁺ⁿ'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'مجموعے کے مکعب کا کلیہ',en:'Cube of sum',eq:'(a + b)³ = a³ + 3a²b + 3ab² + b³'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'فرق کے مکعب کا کلیہ',en:'Cube of difference',eq:'(a − b)³ = a³ − 3a²b + 3ab² − b³'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'مکعبوں کے مجموعے کا کلیہ',en:'Sum of cubes',eq:'a³ + b³ = (a + b)(a² − ab + b²)'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'مکعبوں کے فرق کا کلیہ',en:'Difference of cubes',eq:'a³ − b³ = (a − b)(a² + ab + b²)'},
- {ch:'الجبرا 4',cu:'الجبرا 4',ur:'متناسب کی خاصیت',en:'Cross product property',eq:'a/b = c/d  ⇒  ad = bc'},
- {ch:'الجبرا 4',cu:'الجبرا 4',ur:'ترکیب و تفصیل کا عمل',en:'Componendo–Dividendo',eq:'(a + b)/(a − b) = (c + d)/(c − d)'},
- {ch:'الجبرا 4',cu:'الجبرا 4',ur:'مساوی نسبتوں کا مسئلہ',en:'Equal ratios theorem',eq:'a/b = c/d = (a + c)/(b + d)'},
- {ch:'الجبرا 6',cu:'الجبرا 6',ur:'مفرد سود کا کلیہ',en:'Simple interest',eq:'I = (P × R × N)/100'},
- {ch:'الجبرا 7',cu:'الجبرا 7',ur:'میانیہ (اوسط — غیر گروہی مواد)',en:'Mean (ungrouped)',eq:'x̄ = (Σxᵢ)/N'},
- {ch:'ہندسہ 3',cu:'ہندسہ 3',ur:'مثلث کے زاویوں کا مجموعہ',en:'Angle sum of triangle',eq:'m∠A + m∠B + m∠C = 180°'},
- {ch:'ہندسہ 6',cu:'ہندسہ 6',ur:'دائرے کا رقبہ اور محیط',en:'Circle area & circumference',eq:'A = πr²,   C = 2πr'},
- {ch:'ہندسہ 7',cu:'ہندسہ 7',ur:'فاصلے کا ضابطہ',en:'Distance formula',eq:'d(A,B) = √[(x₂ − x₁)² + (y₂ − y₁)²]'},
- {ch:'ہندسہ 8',cu:'ہندسہ 8',ur:'علمِ مثلث کی بنیادی مماثلت',en:'Pythagorean trig identity',eq:'sin²θ + cos²θ = 1'},
- {ch:'ہندسہ 9',cu:'ہندسہ 9',ur:'اسطوانہ کا حجم اور خمیدہ سطحی رقبہ',en:'Cylinder CSA & volume',eq:'CSA = 2πrh,   V = πr²h'},
- {ch:'ہندسہ 9',cu:'ہندسہ 9',ur:'مخروط اور کرہ کا حجم',en:'Cone & sphere volume',eq:'V_cone = (πr²h)/3,   V_sphere = (4πr³)/3'}
+ {ch:'الجبرا 1',cu:'سیٹ 1',ur:'سیٹوں کے اجتماع میں ارکان کی تعداد',en:'Union of sets',eq:'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'},
+ {ch:'الجبرا 1',cu:'سیٹ 1',ur:'غیر مشترک سیٹوں کا اجتماع',en:'Disjoint union',eq:'n(A ∪ B) = n(A) + n(B)'},
+ {ch:'الجبرا 2',cu:'حقیقی اعداد 2',ur:'مقادیرِ اصم کا حاصلِ ضرب',en:'Product of surds',eq:'ⁿ√a × ⁿ√b = ⁿ√(ab)'},
+ {ch:'الجبرا 2',cu:'حقیقی اعداد 2',ur:'مقادیرِ اصم کی تقسیم',en:'Quotient of surds',eq:'(ⁿ√a)/(ⁿ√b) = ⁿ√(a/b)'},
+ {ch:'الجبرا 2',cu:'حقیقی اعداد 2',ur:'مزدوج اصم جوڑی کا حاصلِ ضرب',en:'Conjugate surds product',eq:'(√a + √b)(√a − √b) = a − b'},
+ {ch:'الجبرا 3',cu:'کثیر رکنیاں 3',ur:'کثیر رکن کی تقسیم کا تعلق',en:'Division algorithm',eq:'p(x) = d(x) × q(x) + r(x)'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'عکسی نسبت',en:'Invertendo',eq:'a/b = c/d  ⇒  b/a = d/c'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'ابدال نسبت',en:'Alternendo',eq:'a/b = c/d  ⇒  a/c = b/d'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'ترکیب نسبت',en:'Componendo',eq:'(a + b)/b = (c + d)/d'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'تفصیل نسبت',en:'Dividendo',eq:'(a − b)/b = (c − d)/d'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'ترکیب و تفصیل نسبت',en:'Componendo–Dividendo',eq:'(a + b)/(a − b) = (c + d)/(c − d)'},
+ {ch:'الجبرا 4',cu:'نسبت و تناسب 4',ur:'مساوی نسبتوں کا مسئلہ',en:'Theorem on equal ratios',eq:'a/b = c/d = (a + c)/(b + d)'},
+ {ch:'الجبرا 5',cu:'خطی مساواتیں 5',ur:'دو متغیری خطی مساوات کی عام صورت',en:'Standard linear eq',eq:'ax + by + c = 0'},
+ {ch:'الجبرا 7',cu:'شماریات 7',ur:'اوسط (غیر جماعت بند معطیات)',en:'Mean (ungrouped)',eq:'x̄ = (Σxᵢ)/N'},
+ {ch:'الجبرا 7',cu:'شماریات 7',ur:'اوسط (تعددی جدول)',en:'Mean (frequency table)',eq:'x̄ = (Σfᵢxᵢ)/N'},
+ {ch:'ہندسہ 1',cu:'بنیادی تصورات 1',ur:'عددی خط پر دو نقاط کا فاصلہ',en:'Distance on number line',eq:'d(A, B) = |x₁ − x₂|'},
+ {ch:'ہندسہ 3',cu:'مثلث 3',ur:'مثلث کے تینوں زاویوں کا مجموعہ',en:'Angle sum of triangle',eq:'∠A + ∠B + ∠C = 180°'},
+ {ch:'ہندسہ 5',cu:'ذواربعۃ الاضلاع 5',ur:'ذواربعۃ الاضلاع کے زاویوں کا مجموعہ',en:'Quad angle sum',eq:'∠A + ∠B + ∠C + ∠D = 360°'},
+ {ch:'ہندسہ 6',cu:'دائرہ 6',ur:'قطر اور نصف قطر کا تعلق',en:'Diameter & radius',eq:'d = 2r'},
+ {ch:'ہندسہ 7',cu:'محددی ہندسہ 7',ur:'x-محور کے متوازی خط کی مساوات',en:'Line parallel to x-axis',eq:'y = b'},
+ {ch:'ہندسہ 8',cu:'علمِ مثلث 8',ur:'بنیادی متماثلہ مساوات',en:'Trig identity',eq:'sin²θ + cos²θ = 1'},
+ {ch:'ہندسہ 9',cu:'سطح کا رقبہ و حجم 9',ur:'مکعب کا حجم اور کل سطح',en:'Cube volume & TSA',eq:'V = l³ ,  TSA = 6l²'}
 ],
 10:[
- {ch:'الجبرا 1',cu:'الجبرا 1',ur:'مربع قالب (محدّد)',en:'2×2 determinant',eq:'D = |a  b; c  d| = ad − bc'},
- {ch:'الجبرا 1',cu:'الجبرا 1',ur:'کرامر کا اُصول',en:'Cramer’s Rule',eq:'x = Dₓ/D,   y = Dᵧ/D   (D ≠ 0)'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'ممیّز',en:'Discriminant',eq:'Δ = b² − 4ac'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'مربعی کلیہ',en:'Quadratic formula',eq:'x = (−b ± √(b² − 4ac))/(2a)'},
- {ch:'الجبرا 2',cu:'الجبرا 2',ur:'جذروں کا مجموعہ اور حاصل ضرب',en:'Sum & product of roots',eq:'α + β = (−b)/a,   αβ = c/a'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'حسابی تسلسل کا n واں رکن',en:'nth term of A.P.',eq:'tₙ = a + (n − 1)d'},
- {ch:'الجبرا 3',cu:'الجبرا 3',ur:'پہلے n ارکان کا مجموعہ',en:'Sum of first n terms',eq:'Sₙ = (n/2)[2a + (n − 1)d]'},
- {ch:'الجبرا 4',cu:'الجبرا 4',ur:'قابلِ ادا GST',en:'GST payable',eq:'GST Payable = Output Tax − ITC'},
- {ch:'الجبرا 4',cu:'الجبرا 4',ur:'کل سرمایہ کاری (شیئرز)',en:'Total investment',eq:'Sum Invested = No. of Shares × MV'},
- {ch:'الجبرا 5',cu:'الجبرا 5',ur:'احتمال کا کلیہ',en:'Probability',eq:'P(A) = n(A)/n(S)'},
- {ch:'الجبرا 5',cu:'الجبرا 5',ur:'تکمیلی واقعے کا احتمال',en:'Complementary event',eq:'P(A) + P(A′) = 1'},
- {ch:'الجبرا 6',cu:'الجبرا 6',ur:'میانیہ / اوسط (براہِ راست طریقہ)',en:'Mean (direct)',eq:'x̄ = (Σfᵢxᵢ)/(Σfᵢ)'},
- {ch:'الجبرا 6',cu:'الجبرا 6',ur:'وسطانیہ (گروہی مواد)',en:'Median (grouped)',eq:'Median = L + [((N/2) − cf)/f] × h'},
- {ch:'الجبرا 6',cu:'الجبرا 6',ur:'کثیرہ (گروہی مواد)',en:'Mode (grouped)',eq:'Mode = L + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h'},
- {ch:'ہندسہ 1',cu:'ہندسہ 1',ur:'متشابہ مثلثوں کے رقبوں کی نسبت',en:'Areas of similar triangles',eq:'A(△ABC)/A(△PQR) = (BC/QR)²'},
- {ch:'ہندسہ 2',cu:'ہندسہ 2',ur:'مسئلہ فیثاغورث',en:'Pythagoras theorem',eq:'Hypotenuse² = side₁² + side₂²'},
- {ch:'ہندسہ 2',cu:'ہندسہ 2',ur:'ہندسی وسط کا مسئلہ',en:'Geometric mean',eq:'QS² = PS × SR'},
- {ch:'ہندسہ 3',cu:'ہندسہ 3',ur:'محصور زاویے کا مسئلہ',en:'Inscribed angle',eq:'m∠ABC = (1/2) m(arc AXC)'},
- {ch:'ہندسہ 5',cu:'ہندسہ 5',ur:'فاصلے کا ضابطہ',en:'Distance formula',eq:'d = √[(x₂ − x₁)² + (y₂ − y₁)²]'},
- {ch:'ہندسہ 5',cu:'ہندسہ 5',ur:'قطع کا ضابطہ',en:'Section formula',eq:'x = (mx₂ + nx₁)/(m + n),  y = (my₂ + ny₁)/(m + n)'},
- {ch:'ہندسہ 6',cu:'ہندسہ 6',ur:'مثلثیاتی مماثلتیں',en:'Trig identities',eq:'sin²θ+cos²θ=1 · 1+tan²θ=sec²θ · 1+cot²θ=cosec²θ'},
- {ch:'ہندسہ 7',cu:'ہندسہ 7',ur:'قطاعِ دائرہ کا رقبہ اور قوس کی لمبائی',en:'Sector area & arc length',eq:'A = (θ/360)πr²,   l = (θ/360)2πr'},
- {ch:'ہندسہ 7',cu:'ہندسہ 7',ur:'مخروط کا ترچھا ارتفاع اور CSA',en:'Cone slant height & CSA',eq:'l = √(r² + h²),   CSA = πrl'},
- {ch:'ہندسہ 7',cu:'ہندسہ 7',ur:'مقطوعہ مخروط کا حجم',en:'Frustum volume',eq:'V = (1/3)πh(r₁² + r₂² + r₁r₂)'}
+ {ch:'الجبرا 1',cu:'خطی مساواتیں 1',ur:'دو درجے کا مربع قالب (محدّد)',en:'2×2 determinant',eq:'D = ad − bc'},
+ {ch:'الجبرا 1',cu:'خطی مساواتیں 1',ur:'کرامر کا طریقہ',en:'Cramer’s Rule',eq:'x = Dₓ/D ,  y = Dᵧ/D  (D ≠ 0)'},
+ {ch:'الجبرا 2',cu:'مربعی مساواتیں 2',ur:'معیاری صورت',en:'Standard quadratic eq',eq:'ax² + bx + c = 0  (a ≠ 0)'},
+ {ch:'الجبرا 2',cu:'مربعی مساواتیں 2',ur:'مربعی مساوات حل کرنے کا ضابطہ',en:'Quadratic formula',eq:'x = (−b ± √(b² − 4ac))/(2a)'},
+ {ch:'الجبرا 2',cu:'مربعی مساواتیں 2',ur:'ممیّز (Δ)',en:'Discriminant',eq:'Δ = b² − 4ac'},
+ {ch:'الجبرا 2',cu:'مربعی مساواتیں 2',ur:'جذروں اور ضریبوں کا تعلق',en:'Roots & coefficients',eq:'α + β = (−b)/a ,  αβ = c/a'},
+ {ch:'الجبرا 3',cu:'حسابی تصاعد 3',ur:'مشترک فرق (d)',en:'Common difference',eq:'d = tₙ₊₁ − tₙ'},
+ {ch:'الجبرا 3',cu:'حسابی تصاعد 3',ur:'حسابی تصاعد کا n واں رکن',en:'nth term of A.P.',eq:'tₙ = a + (n − 1)d'},
+ {ch:'الجبرا 3',cu:'حسابی تصاعد 3',ur:'پہلے n ارکان کی جمع',en:'Sum of first n terms',eq:'Sₙ = (n/2)[2a + (n − 1)d]'},
+ {ch:'الجبرا 3',cu:'حسابی تصاعد 3',ur:'پہلے n طبعی اعداد کی جمع',en:'Sum of first n naturals',eq:'Sₙ = n(n + 1)/2'},
+ {ch:'الجبرا 4',cu:'معاشی منصوبہ بندی 4',ur:'جی ایس ٹی کے اجزاء',en:'GST split',eq:'CGST = SGST = GST/2'},
+ {ch:'الجبرا 5',cu:'احتمال 5',ur:'وقوعہ A کا احتمال',en:'Probability of A',eq:'P(A) = n(A)/n(S)'},
+ {ch:'الجبرا 6',cu:'شماریات 6',ur:'اوسط — براہِ راست طریقہ',en:'Direct mean',eq:'x̄ = (Σfᵢxᵢ)/(Σfᵢ)'},
+ {ch:'الجبرا 6',cu:'شماریات 6',ur:'وسطانیہ (جماعت بند معطیات)',en:'Grouped median',eq:'Median = L + [((N/2) − cf)/f] × h'},
+ {ch:'الجبرا 6',cu:'شماریات 6',ur:'کثیرہ (جماعت بند معطیات)',en:'Grouped mode',eq:'Mode = L + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h'},
+ {ch:'ہندسہ 1',cu:'متشابہت 1',ur:'دو مثلثوں کے رقبوں کی نسبت',en:'Ratio of triangle areas',eq:'A(△ABC)/A(△PQR) = (b₁×h₁)/(b₂×h₂)'},
+ {ch:'ہندسہ 1',cu:'متشابہت 1',ur:'متشابہ مثلثوں کے رقبوں کا مسئلہ',en:'Similar triangles area',eq:'A(△ABC)/A(△PQR) = (BC/QR)²'},
+ {ch:'ہندسہ 2',cu:'فیثاغورث کا مسئلہ 2',ur:'فیثاغورث کا مسئلہ',en:'Pythagoras theorem',eq:'AC² = AB² + BC²'},
+ {ch:'ہندسہ 2',cu:'فیثاغورث کا مسئلہ 2',ur:'ہندسی وسط کا مسئلہ',en:'Geometric mean',eq:'QS² = PS × SR'},
+ {ch:'ہندسہ 2',cu:'فیثاغورث کا مسئلہ 2',ur:'اپولونیٹس کا مسئلہ',en:'Apollonius theorem',eq:'AB² + AC² = 2AM² + 2BM²'},
+ {ch:'ہندسہ 5',cu:'محددی ہندسہ 5',ur:'فاصلے کا ضابطہ',en:'Distance formula',eq:'d(A,B) = √[(x₂ − x₁)² + (y₂ − y₁)²]'},
+ {ch:'ہندسہ 5',cu:'محددی ہندسہ 5',ur:'نقطہ آغاز سے فاصلہ',en:'Distance from origin',eq:'d(O,P) = √(x² + y²)'},
+ {ch:'ہندسہ 5',cu:'محددی ہندسہ 5',ur:'حصے کا ضابطہ',en:'Section formula',eq:'x = (mx₂ + nx₁)/(m + n)'},
+ {ch:'ہندسہ 5',cu:'محددی ہندسہ 5',ur:'وسطی نقطے کا ضابطہ',en:'Midpoint formula',eq:'x = (x₁ + x₂)/2 ,  y = (y₁ + y₂)/2'},
+ {ch:'ہندسہ 6',cu:'علمِ مثلث 6',ur:'تین بنیادی متماثلہ مساواتیں',en:'Trig identities',eq:'sin²θ + cos²θ = 1'},
+ {ch:'ہندسہ 7',cu:'مساحت 7',ur:'دائرے کا رقبہ',en:'Circle area',eq:'A = πr²'},
+ {ch:'ہندسہ 7',cu:'مساحت 7',ur:'قوس کی لمبائی',en:'Arc length',eq:'l = (θ/360) × 2πr'},
+ {ch:'ہندسہ 7',cu:'مساحت 7',ur:'ناقص مخروط کا حجم',en:'Frustum volume',eq:'V = (1/3)πh(r₁² + r₂² + r₁r₂)'}
 ]};
 const FORM={};for(const k in FORM_BANK)FORM[k]=FORM_BANK[k];
 const FRM_DUR=6000;

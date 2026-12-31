@@ -376,6 +376,17 @@ body[dir=rtl] .prof_ed{right:auto;left:4px}
 .prof_bottom{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
 .prof_acts{display:flex;flex-direction:column;gap:10px;width:100%}
 .prof_acts .btn{width:100%;padding:14px 16px;font-size:15px;border-radius:14px;text-align:center}
+
+:root[data-theme="dark"] .pill2,:root[data-theme="dark"] .ftag,:root[data-theme="dark"] .mtag,:root[data-theme="dark"] .mini_badge,:root[data-theme="dark"] .wt_tag{background:#1b3b28;color:#dcfce7;border:1px solid #2f6f44}
+:root[data-theme="dark"] .btn.o{color:#dcfce7;border-color:#4ade80}
+:root[data-theme="dark"] .ficon,:root[data-theme="dark"] .nav button.on,:root[data-theme="dark"] .alink,:root[data-theme="dark"] .gmeta,:root[data-theme="dark"] .eng_pill b{color:#86efac}
+:root[data-theme="dark"] .cs_lbl_ur{color:#86efac}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pill2,:root:not([data-theme="light"]) .ftag,:root:not([data-theme="light"]) .mtag,:root:not([data-theme="light"]) .mini_badge,:root:not([data-theme="light"]) .wt_tag{background:#1b3b28;color:#dcfce7;border:1px solid #2f6f44}
+  :root:not([data-theme="light"]) .btn.o{color:#dcfce7;border-color:#4ade80}
+  :root:not([data-theme="light"]) .ficon,:root:not([data-theme="light"]) .nav button.on,:root:not([data-theme="light"]) .alink,:root:not([data-theme="light"]) .gmeta,:root:not([data-theme="light"]) .eng_pill b{color:#86efac}
+  :root:not([data-theme="light"]) .cs_lbl_ur{color:#86efac}
+}
 </style>
 </head>
 <body>

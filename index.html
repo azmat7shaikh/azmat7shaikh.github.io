@@ -359,19 +359,23 @@ body[dir=rtl] .ftag{font-size:12.5px}
 
 .prof_btn{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;flex:none;padding:0;font-size:18px;font-weight:800}
 .prof_btn img{width:100%;height:100%;object-fit:cover;display:block}
-.prof_bg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:18px}
-.prof_mod{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:22px;padding:20px 18px;max-width:380px;width:100%;box-shadow:0 14px 36px rgba(0,0,0,.35);text-align:center;position:relative}
-.prof_av_wrap{position:relative;width:96px;height:96px;margin:0 auto 12px}
-.prof_av{width:96px;height:96px;border-radius:50%;border:3px solid var(--p);background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:var(--p)}
+.prof_bg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.58);display:flex;align-items:stretch;justify-content:flex-start}
+.prof_mod{background:var(--card);color:var(--tx);width:100vw;max-width:100vw;height:100dvh;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;overflow-y:auto;transform:translateX(-100%);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+body[dir=rtl] .prof_mod{transform:translateX(100%)}
+.prof_bg.open .prof_mod{transform:translateX(0)}
+.prof_top_bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prof_hdr_lbl{font-size:18px;font-weight:800;unicode-bidi:plaintext}
+.prof_center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;padding:20px 0}
+.prof_av_wrap{position:relative;width:136px;height:136px;margin:0 auto 16px}
+.prof_av{width:136px;height:136px;border-radius:50%;border:3px solid var(--p);background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:var(--p)}
 .prof_av img{width:100%;height:100%;object-fit:cover;display:block}
-.prof_ed{position:absolute;right:0;bottom:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--card);background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
-.prof_name{font-size:19px;font-weight:800;margin:4px 0 2px;unicode-bidi:plaintext}
-.prof_mail{font-size:13px;color:var(--mu);direction:ltr;word-break:break-all;margin-bottom:14px}
-.prof_acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.soc_icons{display:flex;align-items:center;justify-content:center;gap:22px;padding:10px 4px}
-.soc_icons a{width:54px;height:54px;border-radius:16px;background:var(--bg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s ease}
-.soc_icons a:active{transform:scale(.94)}
-.soc_icons svg{width:30px;height:30px}
+.prof_ed{position:absolute;right:4px;bottom:4px;width:40px;height:40px;border-radius:50%;border:3px solid var(--card);background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+body[dir=rtl] .prof_ed{right:auto;left:4px}
+.prof_name{font-size:22px;font-weight:800;margin:6px 0 4px;unicode-bidi:plaintext}
+.prof_mail{font-size:14px;color:var(--mu);direction:ltr;word-break:break-all;margin-bottom:8px}
+.prof_bottom{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.prof_acts{display:flex;flex-direction:column;gap:10px;width:100%}
+.prof_acts .btn{width:100%;padding:14px 16px;font-size:15px;border-radius:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -657,6 +661,13 @@ function frmTogglePause(){
   if(btn){btn.textContent=FRM_PAUSED?'▶':'⏸';btn.title=FRM_PAUSED?t('frm_play'):t('frm_pause')}
   if(FRM_PAUSED)frmStop();else frmStart();
 }
+
+function fmtQuizMath(txt){
+  let s=fmtMathExpr(txt||'');
+  s=s.replace(/\(\s*[−\-–]?\s*\d+(?:\.\d+)?\s*,\s*[−\-–]?\s*\d+(?:\.\d+)?\s*\)/g,m=>'<span class="ai_math" dir="ltr">'+m.replace(/-/g,'−')+'</span>');
+  return s.replace(/\n/g,'<br>');
+}
+
 function fmtMathExpr(eq){
   let s=String(eq||'').trim();
   const frac=(n,d)=>`<span class="mf"><span>${esc(n.trim())}</span><span>${esc(d.trim())}</span></span>`;
@@ -1010,7 +1021,7 @@ function quizView(){const q=QZ;if(q.done)return resultView();const c=q.qs[q.i],n
 const opts=c.opts.map((o,j)=>{let cl='qo';if(q.instant&&a>=0){if(j===c.ans)cl+=' ok';else if(j===a)cl+=' bad'}else if(a===j)cl+=' sel';return`<button class="${cl}" onclick="qpick(${j})"><b>${L[j]}</b><span>${esc(o)}</span></button>`}).join('');
 const ex=q.instant&&a>=0?`<div class="card" style="margin-top:12px"><b>${a===c.ans?t('right'):t('wrong')}</b>${c.exp?`<p style="margin:6px 0 0;unicode-bidi:plaintext;line-height:2;text-align:start">${nl(c.exp)}</p>`:''}</div>`:'';
 const sbar=q.strict?`<div class="livebar">${t('strictbar')}</div>`:'';
-return`${sbar}<div class="row" style="margin-bottom:8px"><button class="btn o sm" onclick="qExitAsk()">✕</button><b class="sp" style="unicode-bidi:plaintext">${esc(q.title)}</b>${q.end?`<b id="qt">…</b>`:''}</div><div class="bar"><i style="width:${q.i*100/n}%"></i></div><p class="mu ctr">${t('q')} ${q.i+1}/${n}${c.src?' · '+esc(c.src):''}</p><div class="card" style="font-size:18px;line-height:2.1;unicode-bidi:plaintext;text-align:start">${fmtMathExpr(c.q).replace(/\n/g,'<br>')}</div><div class="qos">${opts}</div>${ex}<div class="row" style="margin-top:14px;gap:8px"><button class="btn o" ${q.i?'':'disabled'} onclick="qMove(-1)">${t('prv')}</button><span class="sp"></span>${q.i<n-1?`<button class="btn" onclick="qMove(1)">${t('nxt')}</button>`:`<button class="btn" onclick="qFinish('')">${t('fin')}</button>`}</div>`}
+const qOpts=c.opts.map((o,j)=>{let cl='qo';if(q.instant&&a>=0){if(j===c.ans)cl+=' ok';else if(j===a)cl+=' bad'}else if(a===j)cl+=' sel';return`<button class="${cl}" onclick="qpick(${j})"><b>${L[j]}</b><span dir="ltr" style="unicode-bidi:isolate;text-align:start">${fmtQuizMath(o)}</span></button>`}).join('');return`${sbar}<div class="row" style="margin-bottom:8px"><button class="btn o sm" onclick="qExitAsk()">✕</button><b class="sp" style="unicode-bidi:plaintext">${esc(q.title)}</b>${q.end?`<b id="qt">…</b>`:''}</div><div class="bar"><i style="width:${q.i*100/n}%"></i></div><p class="mu ctr">${t('q')} ${q.i+1}/${n}${c.src?' · '+esc(c.src):''}</p><div class="card" style="font-size:18px;line-height:2.1;unicode-bidi:plaintext;text-align:start">${fmtQuizMath(c.q)}</div><div class="qos">${qOpts}</div>${ex}<div class="row" style="margin-top:14px;gap:8px"><button class="btn o" ${q.i?'':'disabled'} onclick="qMove(-1)">${t('prv')}</button><span class="sp"></span>${q.i<n-1?`<button class="btn" onclick="qMove(1)">${t('nxt')}</button>`:`<button class="btn" onclick="qFinish('')">${t('fin')}</button>`}</div>`}
 function resultView(){
   const q=QZ,n=q.total||(q.qs&&q.qs.length)||1,p=Math.round(q.score*100/n),L='ABCD',msg=p>=75?t('m1'):p>=50?t('m2'):t('m3');
   const banner=q.autoReason?`<div class="card" style="border-color:${q.autoReason==='timeout'?'var(--ac)':'var(--bad)'};background:${q.autoReason==='timeout'?'#fffbeb':'#fef2f2'};color:${q.autoReason==='timeout'?'#92400e':'#991b1b'};font-weight:700;font-size:13px">${t('auto_'+q.autoReason)}</div>`:'';
@@ -1271,6 +1282,16 @@ function toggleAiMic(){
   startVoiceTurn(false);
 }
 function aiGrow(el){if(!el)return;el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
+
+function aiCoordSvg(raw){
+  const m=String(raw||'').match(/\(\s*([−\-]?\d+)\s*,\s*([−\-]?\d+)\s*\)/);
+  if(!m)return'';
+  const px=parseInt(m[1].replace('−','-'),10),py=parseInt(m[2].replace('−','-'),10);
+  const sc=18,cx=110,cy=95;
+  const sx=Math.max(16,Math.min(204,cx+px*sc)),sy=Math.max(16,Math.min(174,cy-py*sc));
+  return`<div style="margin-top:8px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center"><svg viewBox="0 0 220 190" width="220" height="190" style="max-width:100%;height:auto"><line x1="12" y1="${cy}" x2="208" y2="${cy}" stroke="#64748b" stroke-width="1.5"/><line x1="${cx}" y1="12" x2="${cx}" y2="178" stroke="#64748b" stroke-width="1.5"/><text x="200" y="${cy-6}" font-size="11" fill="#64748b">X</text><text x="${cx+6}" y="20" font-size="11" fill="#64748b">Y</text><line x1="${sx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#94a3b8" stroke-dasharray="3 3"/><line x1="${cx}" y1="${sy}" x2="${sx}" y2="${sy}" stroke="#94a3b8" stroke-dasharray="3 3"/><circle cx="${sx}" cy="${sy}" r="5" fill="#2a7d1c"/><text x="${Math.min(155,sx+7)}" y="${Math.max(24,sy-6)}" font-size="12" font-weight="700" fill="#2a7d1c">(${px}, ${py})</text></svg></div>`;
+}
+
 function chatRender(){const d=document.getElementById('chat');if(!d||d.style.display=='none'||!CHAT)return;const c=CHAT;if(!c.lang)c.lang=(S.med==='en'?'en':'ur');let body='',foot='';
 if(c.tab=='ai'){
   const langBar=`<div class="ai_live_bar"><span class="mu" style="font-size:12px">${t('ai_lang_lbl')}</span><button type="button" class="ai_lang_btn ${c.lang==='ur'?'on':''}" onclick="setAiLang('ur')">${t('ai_ur')}</button><button type="button" class="ai_lang_btn ${c.lang==='en'?'on':''}" onclick="setAiLang('en')">${t('ai_en')}</button><span class="sp"></span><button type="button" class="ai_live_btn ${GM_LIVE_VOICE?'on':''}" onclick="toggleLiveVoice()">🎧 ${GM_LIVE_VOICE?t('ai_live_on'):t('ai_live')}</button></div>`;
@@ -1279,15 +1300,15 @@ if(c.tab=='ai'){
     if(m.r!=='a')return`<div class="bub u">${nl(m.t)}</div>`;
     const cls=(m.lang==='en')?'en_clean':'ur_nast';
     const spkLbl=(GM_SPEAKING_IDX===idx)?('⏹ '+t('ai_stop_spk')):('🔊 '+t('ai_speak'));
-    return`<div class="bub a ${cls}">${fmtAi(m.t)}<div><button type="button" class="ai_spk_btn" onclick="speakAiText(${JSON.stringify(String(m.t||''))},'${m.lang||'ur'}',${idx})">${spkLbl}</button></div></div>`;
+    return`<div class="bub a ${cls}">${fmtAi(m.t)}${aiCoordSvg(m.t)}<div><button type="button" class="ai_spk_btn" onclick="speakAiText(${JSON.stringify(String(m.t||''))},'${m.lang||'ur'}',${idx})">${spkLbl}</button></div></div>`;
   }).join('')+(c.busy?`<div class="bub a ${c.lang==='en'?'en_clean':'ur_nast'}">${t('typing')}</div>`:'');
   foot=`<div class="chi"><button type="button" class="mic_btn ${GM_REC_ON?'on':''}" onclick="toggleAiMic()" aria-label="Mic" title="Mic">🎙</button><textarea id="ai_i" class="inp" rows="1" placeholder="${t('aiph')}" oninput="aiGrow(this)" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();aiSend()}"></textarea><button class="btn" onclick="aiSend()">➤</button></div>`;
 }
 else{body=`<textarea id="db_t" class="inp" rows="4" placeholder="${t('doubtph')}"></textarea><select id="db_c" class="inp"><option value="0">${t('ch')} — </option>${(C[S.cls]||[]).map((x,i)=>`<option value="${i+1}">${i+1}. ${x[S.med=='ur'?0:1]}</option>`).join('')}</select>${S.err?`<p class="err">${S.err}</p>`:''}${S.ok?`<p style="color:var(--ok);font-weight:700">${S.ok}</p>`:''}<button class="btn" style="width:100%" onclick="doubtSend()">${t('dsend')}</button>`+MYD.map(x=>`<div class="card" style="margin-top:12px"><p style="margin:0 0 8px;unicode-bidi:plaintext;text-align:start;line-height:2">${nl(x.text)}</p>${x.answer?`<div style="border-top:1px solid var(--bd);padding-top:8px"><b style="color:var(--ok)">${t('dans')}:</b><p style="margin:4px 0 0;unicode-bidi:plaintext;text-align:start;line-height:2">${nl(x.answer)}</p></div>`:`<span class="pill2">${t('dpend')}</span>`}</div>`).join('')}
 d.innerHTML=`<div class="chd"><button class="fx" onclick="stopAiMic();closeChat()">✕</button><div class="fchips"><button class="fc ${c.tab=='ai'?'on':''}" onclick="chatTab('ai')">🤖 ${t('aitab')}</button><button class="fc ${c.tab=='sir'?'on':''}" onclick="chatTab('sir')">👨‍🏫 ${t('sirtab')}</button></div></div><div class="chb" id="chb">${body}</div>${foot}`;const b=document.getElementById('chb');if(b&&c.tab=='ai')b.scrollTop=b.scrollHeight}
 async function doubtSend(){const tx=val('db_t').trim();if(!tx)return;S.err='';S.ok='';try{await fsAdd('doubts',{uid:U.uid,name:U.n,cls:S.cls,med:S.med,text:tx.slice(0,900),ch:parseInt(val('db_c'))||0,status:'open',createdAt:TSK});S.ok=t('dsent');await loadMyDoubts()}catch(e){S.err=t('er_l')+' ['+(e.code||'')+']';chatRender()}}
-function fmtAi(raw){let s=String(raw||'').replace(/\r\n/g,'\n');s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,m)=>m.trim()).replace(/\$([^\n$]+?)\$/g,(_,m)=>m.trim());s=s.replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/\\mathbf\{([^}]*)\}/g,'$1').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,(_,a,b)=>/^[a-zA-Z0-9]+$/.test(a)&&/^[a-zA-Z0-9]+$/.test(b)?a+'/'+b:'('+a+')/('+b+')').replace(/\\sqrt\{([^}]*)\}/g,'√($1)').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\div/g,'÷').replace(/\\pm/g,'±').replace(/\\neq|\\ne/g,'≠').replace(/\\leq|\\le/g,'≤').replace(/\\geq|\\ge/g,'≥').replace(/\\approx/g,'≈').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\angle/g,'∠').replace(/\\triangle/g,'△').replace(/\\degree|\\circ/g,'°').replace(/\\left|\\right/g,'').replace(/\\quad|\\qquad|\\,|\\;/g,' ');s=s.replace(/\$/g,'');s=s.replace(/\bا\s*ے\b/g,'a').replace(/\bایکس\b/g,'x').replace(/\bوائے\b/g,'y').replace(/\bزیڈ\b/g,'z').replace(/\bبی\b/g,'b').replace(/\bسی\b/g,'c').replace(/\bڈی\b/g,'d').replace(/\bایم\b/g,'m').replace(/\bاین\b/g,'n').replace(/\bپی\b/g,'p').replace(/\bکیو\b/g,'q').replace(/\bآر\b/g,'r').replace(/\bایس\b/g,'s').replace(/\bٹی\b/g,'t');s=s.replace(/([A-Za-z])\s+کا\s+مربع/g,'$1²').replace(/([A-Za-z])\s+کا\s+مکعب/g,'$1³');s=esc(s).replace(/\*\*([^\n*]+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s+/gm,'');s=s.replace(/([A-Za-z0-9²³√πθ∠°±×÷=<>+\-−()/*^]{1,}(?:\s*[=<>+\-−×÷*/^]\s*[A-Za-z0-9²³√πθ∠°±×÷()]+)+)/g,m=>'<span class="ai_math">'+m+'</span>');return s.replace(/\n/g,'<br>')}
-function aiSys(){const lang=aiLang();const langRule=lang==='en'?'Reply strictly in clear, simple English.':(lang==='ur'?'Reply strictly in clean, natural Urdu script (اردو رسم الخط) suitable for Nastaleeq display. Do not reply in Roman Urdu or Hindi.':'Match the student language.');return 'You are GrowMaths Tutor, a friendly maths teacher for Maharashtra State Board class '+S.cls+' students in India. Use strictly Balbharati Class 9 and 10 Urdu-medium (ریاضی / الجبرا / ہندسہ) textbook terminology, formulas, and phrasing (e.g., حسابی تسلسل، مربعی مساوات، ممیّز، مربع قالب، فیثاغورث کا مسئلہ، متشابہ مثلث). '+langRule+' Do NOT use Markdown (no **, *, #) or LaTeX (no $$, $, \\text, \\times, \\frac, \\sqrt). ALWAYS write variables, numbers, powers, expressions, and equations in standard Latin/maths notation (a, b, c, x, y, z, a², b³, x² + 2xy + y², 2x + 3y = 7), NEVER spell variables in Urdu words like ا ے, ایکس, وائے, or کا مربع. Write plain text with Unicode maths symbols like ×, ÷, −, ², ³, √, π, ∠, °, ≤, ≥, = and fractions as a/b. Explain step by step for weak students, show every step, then give the final answer. Only answer maths and school-study questions and politely refuse anything else. Keep answers under 200 words. Never ask for personal details. If unsure, say so and suggest asking the teacher.'}
+function fmtAi(raw){let s=String(raw||'').replace(/\r\n/g,'\n');s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,m)=>m.trim()).replace(/\$([^\n$]+?)\$/g,(_,m)=>m.trim());s=s.replace(/\\text\{([^}]*)\}/g,'$1').replace(/\\mathrm\{([^}]*)\}/g,'$1').replace(/\\mathbf\{([^}]*)\}/g,'$1').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,(_,a,b)=>/^[a-zA-Z0-9]+$/.test(a)&&/^[a-zA-Z0-9]+$/.test(b)?a+'/'+b:'('+a+')/('+b+')').replace(/\\sqrt\{([^}]*)\}/g,'√($1)').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\div/g,'÷').replace(/\\pm/g,'±').replace(/\\neq|\\ne/g,'≠').replace(/\\leq|\\le/g,'≤').replace(/\\geq|\\ge/g,'≥').replace(/\\approx/g,'≈').replace(/\\pi/g,'π').replace(/\\theta/g,'θ').replace(/\\angle/g,'∠').replace(/\\triangle/g,'△').replace(/\\degree|\\circ/g,'°').replace(/\\left|\\right/g,'').replace(/\\quad|\\qquad|\\,|\\;/g,' ');s=s.replace(/\$/g,'');s=s.replace(/\bایکس\b/g,'x').replace(/\bوائے\b/g,'y').replace(/\bزیڈ\b/g,'z').replace(/\bایم\b/g,'m').replace(/\bاین\b/g,'n').replace(/\bپی\b/g,'p').replace(/\bکیو\b/g,'q').replace(/\bآر\b/g,'r').replace(/\bایس\b/g,'s').replace(/\bٹی\b/g,'t');s=s.replace(/([A-Za-z])\s+کا\s+مربع/g,'$1²').replace(/([A-Za-z])\s+کا\s+مکعب/g,'$1³');s=esc(s).replace(/\*\*([^\n*]+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s+/gm,'');s=s.replace(/([A-Za-z0-9²³√πθ∠°±×÷=<>+\-−()/*^]{1,}(?:\s*[=<>+\-−×÷*/^]\s*[A-Za-z0-9²³√πθ∠°±×÷()]+)+)/g,m=>'<span class="ai_math">'+m+'</span>');return s.replace(/\n/g,'<br>')}
+function aiSys(){const lang=aiLang();const langRule=lang==='en'?'Reply strictly in clear, simple English.':(lang==='ur'?'Reply strictly in clean, natural Balbharati Urdu script (اردو رسم الخط) without awkward transliterated English filler words. Do not reply in Roman Urdu or Hindi.':'Match the student language.');return 'You are GrowMaths Tutor, a friendly maths teacher for Maharashtra State Board class '+S.cls+' students in India. '+langRule+' Do NOT use Markdown (no **, *, #) or LaTeX (no $$, $, \\text, \\times, \\frac, \\sqrt). ALWAYS keep point labels and variables in standard Latin letters (A, B, C, D, x, y, z) — NEVER write اے، بی، سی for points or variables. Keep negative coordinates isolated like (3, -2). Explain step by step in short clear lines, then state the final answer. Only answer maths and school-study questions. Keep answers under 200 words.'}
 async function aiSend(){const i=document.getElementById('ai_i'),tx=(i&&i.value||'').trim();if(!tx||CHAT.busy)return;
 const st=getAiUsage();if(st.n>=AI_DAILY_LIMIT){CHAT.msgs.push({r:'a',t:t('ailim'),lang:aiLang()});return chatRender()}
 const chosenLang=aiLang();
@@ -2448,7 +2469,13 @@ let PROF_OPEN=false,PROF_DL=false;
 function profPhotoKey(){return U?'gm_av_'+U.uid:'gm_av_guest'}
 function getProfPhoto(){try{return localStorage.getItem(profPhotoKey())||''}catch(e){return''}}
 function openProfModal(){if(!AUTH||!U)return;PROF_OPEN=true;PROF_DL=false;renderProfModal()}
-function closeProfModal(){PROF_OPEN=false;PROF_DL=false;const d=document.getElementById('prof_mod_bg');if(d)d.remove()}
+function closeProfModal(){
+  PROF_OPEN=false;PROF_DL=false;
+  const d=document.getElementById('prof_mod_bg');
+  if(!d)return;
+  d.classList.remove('open');
+  setTimeout(()=>{if(!PROF_OPEN&&d.parentNode)d.remove()},240);
+}
 function onProfPhotoPick(inp){
   const f=inp&&inp.files&&inp.files[0];if(!f)return;
   const r=new FileReader();
@@ -2479,7 +2506,11 @@ function updHdrProfBtn(){
 function renderProfModal(){
   if(!PROF_OPEN||!U)return;
   let bg=document.getElementById('prof_mod_bg');
-  if(!bg){bg=document.createElement('div');bg.id='prof_mod_bg';bg.className='prof_bg';bg.onclick=e=>{if(e.target===bg)closeProfModal()};document.body.appendChild(bg)}
+  if(!bg){
+    bg=document.createElement('div');bg.id='prof_mod_bg';bg.className='prof_bg';
+    bg.onclick=e=>{if(e.target===bg)closeProfModal()};
+    document.body.appendChild(bg);
+  }
   const ph=getProfPhoto();
   const initial=(U.n&&U.n.trim()[0])?esc(U.n.trim()[0].toUpperCase()):'👤';
   const isUr=S.lang==='ur';
@@ -2487,21 +2518,28 @@ function renderProfModal(){
   const lblOut=isUr?'سائن آؤٹ':'Sign out';
   const lblDel=isUr?'اکاؤنٹ ڈیلیٹ کریں':'Delete account';
   bg.innerHTML=`<div class="prof_mod">
-    <button type="button" class="fx" style="position:absolute;top:12px;right:12px;color:var(--tx);background:var(--bg)" onclick="closeProfModal()">✕</button>
-    <div class="mu" style="font-size:12px;font-weight:700;margin-bottom:8px">${lblAcct}</div>
-    <div class="prof_av_wrap">
-      <div class="prof_av">${ph?`<img src="${ph}" alt="">`:initial}</div>
-      <label class="prof_ed" for="prof_file_inp" title="Edit photo">✎</label>
-      <input type="file" id="prof_file_inp" accept="image/*" style="display:none" onchange="onProfPhotoPick(this)">
+    <div class="prof_top_bar">
+      <div class="prof_hdr_lbl">${lblAcct}</div>
+      <button type="button" class="fx" style="color:var(--tx);background:var(--bg)" onclick="closeProfModal()">✕</button>
     </div>
-    <div class="prof_name">${esc(U.n||'')}</div>
-    <div class="prof_mail">${esc(U.id||'')}</div>
-    <div class="prof_acts">
-      <button type="button" class="btn o sm" onclick="closeProfModal();logout()">⎋ ${lblOut}</button>
-      <button type="button" class="btn sm" style="background:var(--bad)" onclick="PROF_DL=true;renderProfModal()">🗑 ${lblDel}</button>
+    <div class="prof_center">
+      <div class="prof_av_wrap">
+        <div class="prof_av">${ph?`<img src="${ph}" alt="">`:initial}</div>
+        <label class="prof_ed" for="prof_file_inp" title="Edit photo">✎</label>
+        <input type="file" id="prof_file_inp" accept="image/*" style="display:none" onchange="onProfPhotoPick(this)">
+      </div>
+      <div class="prof_name">${esc(U.n||'')}</div>
+      <div class="prof_mail">${esc(U.id||'')}</div>
     </div>
-    ${PROF_DL?`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)"><p class="mu" style="margin:0 0 8px">${t('dq')}</p><button type="button" class="btn sm" style="background:var(--bad)" onclick="closeProfModal();fbDelete()">${t('yes')}</button> <button type="button" class="btn o sm" onclick="PROF_DL=false;renderProfModal()">${t('no')}</button></div>`:''}
+    <div class="prof_bottom">
+      <div class="prof_acts">
+        <button type="button" class="btn o" onclick="closeProfModal();logout()">⎋ ${lblOut}</button>
+        <button type="button" class="btn" style="background:var(--bad)" onclick="PROF_DL=true;renderProfModal()">🗑 ${lblDel}</button>
+      </div>
+      ${PROF_DL?`<div class="card" style="margin:4px 0 0;text-align:center"><p class="mu" style="margin:0 0 10px">${t('dq')}</p><div class="row" style="justify-content:center;gap:10px"><button type="button" class="btn sm" style="background:var(--bad)" onclick="closeProfModal();fbDelete()">${t('yes')}</button><button type="button" class="btn o sm" onclick="PROF_DL=false;renderProfModal()">${t('no')}</button></div></div>`:''}
+    </div>
   </div>`;
+  requestAnimationFrame(()=>bg.classList.add('open'));
 }
 function render(){if(S.cls<9)S.cls=9;if(S.gcls<9)S.gcls=9;cbShow();document.body.dir=S.lang=='ur'?'rtl':'ltr';document.documentElement.lang=S.lang;
 document.getElementById('tag').textContent=t('tag');document.getElementById('lb').textContent=t('lb');

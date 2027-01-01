@@ -920,7 +920,7 @@ function detachExamGuards(){
   if(window.__gmHide){window.removeEventListener('pagehide',window.__gmHide);window.__gmHide=null}
   if(window.__gmPop){window.removeEventListener('popstate',window.__gmPop);window.__gmPop=null}
 }
-async function loadExtras(){if(!U||EXLOAD===U.uid)return;EXLOAD=U.uid;try{LIVE=await fsDoc('config','live')}catch(e){}try{TESTS=await fsGet('tests',[]);ATT=await fsGet('users/'+U.uid+'/attempts',[]);MIST=await fsGet('users/'+U.uid+'/mistakes',[]);mergeLocks()}catch(e){console.warn(e)}try{SAVED=await fsGet('users/'+U.uid+'/saved',[])}catch(e){}render()}
+async function loadExtras(){if(!U||EXLOAD===U.uid)return;EXLOAD=U.uid;try{LIVE=await fsDoc('config','live')}catch(e){}try{TESTS=await fsGet('tests',[]);ATT=await fsGet('users/'+U.uid+'/attempts',[]);MIST=await fsGet('users/'+U.uid+'/mistakes',[]);mergeLocks()}catch(e){console.warn(e)}try{SAVED=await fsGet('users/'+U.uid+'/saved',[])}catch(e){}loadDailyPool(true);render()}
 function weak(){const a={};ATT.forEach(x=>{if(x.cls&&x.cls!=S.cls)return;for(const k in (x.chap||{})){if(k=='0')continue;a[k]=a[k]||[0,0];a[k][0]+=x.chap[k][0];a[k][1]+=x.chap[k][1]}});return Object.keys(a).map(k=>({ch:+k,p:Math.round(a[k][0]*100/a[k][1]),n:a[k][1]})).filter(o=>o.n>=3&&o.p<60).sort((x,y)=>x.p-y.p).slice(0,3)}
 const chName=n=>((C[S.cls]||[])[n-1]||[])[S.med=='ur'?0:1]||'';
 let __qSyncTm=null;
@@ -1173,7 +1173,7 @@ const dl=DOUBTS.map(x=>`<div class="card"><div class="mu" style="font-size:12px"
 return h+er+(dl||`<div class="card ctr"><p class="mu">No open doubts 🎉</p></div>`)}
 // ---- chat / doubts ----
 const cbShow=()=>{const b=document.getElementById('cb');if(b)b.style.display=(AUTH&&!QZ)?'':'none'};
-function openChat(){CHAT=CHAT||{tab:'ai',msgs:[]};let d=document.getElementById('chat');if(!d){d=document.createElement('div');d.id='chat';document.body.appendChild(d)}d.style.display='flex';if(CHAT.tab=='sir')loadMyDoubts();else chatRender()}
+function openChat(){CHAT=CHAT||{tab:'ai',msgs:[]};gmPushOverlayState();let d=document.getElementById('chat');if(!d){d=document.createElement('div');d.id='chat';document.body.appendChild(d)}d.style.display='flex';if(CHAT.tab=='sir')loadMyDoubts();else chatRender()}
 function closeChat(){GM_LIVE_VOICE=false;stopAiMic();stopAiSpeech();const d=document.getElementById('chat');if(d)d.style.display='none'}
 function chatTab(x){CHAT.tab=x;S.err='';S.ok='';if(x=='sir')loadMyDoubts();else chatRender()}
 async function loadMyDoubts(){try{MYD=(await fsGet('doubts',[['uid','==',U.uid]])).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt))}catch(e){console.warn(e)}chatRender()}
@@ -1339,7 +1339,7 @@ const driveId=u=>{const m=String(u||'').match(/(?:\/file\/d\/|[?&]id=|\/d\/)([\w
 const slidesId=u=>{const m=String(u||'').match(/docs\.google\.com\/presentation\/d\/([\w-]{15,})/);return m?m[1]:''};
 const fileType=x=>x.ft||(/\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(x.url||'')?'img':(ytid(x.url)||/\.(mp4|webm|m4v)(\?|#|$)/i.test(x.url||''))?'vid':(slidesId(x.url)||/\.pptx?(\?|#|$)/i.test(x.url||''))?'ppt':'pdf');
 const imgSrc=u=>{const d=driveId(u);return d?'https://drive.google.com/thumbnail?id='+d+'&sz=w1600':absU(u)};
-function ovOpen(title,inner,ext,cl){closeOv();const d=document.createElement('div');d.id='ov';d.innerHTML=`<div class="ovh"><button class="fx" onclick="closeOv()">✕</button><b>${esc(title||'')}</b>${ext?`<a class="btn sm" href="${safeUrl(ext)}" target="_blank" rel="noopener">${t('open')} ↗</a>`:''}</div><div class="ovb ${cl||''}">${inner}</div>`;document.body.appendChild(d)}
+function ovOpen(title,inner,ext,cl){closeOv();gmPushOverlayState();const d=document.createElement('div');d.id='ov';d.innerHTML=`<div class="ovh"><button class="fx" onclick="closeOv()">✕</button><b>${esc(title||'')}</b>${ext?`<a class="btn sm" href="${safeUrl(ext)}" target="_blank" rel="noopener">${t('open')} ↗</a>`:''}</div><div class="ovb ${cl||''}">${inner}</div>`;document.body.appendChild(d)}
 function closeOv(){const d=document.getElementById('ov');if(d)d.remove()}
 function openPdf(u,title){const sl=slidesId(u),d=driveId(u);const src=sl?'https://docs.google.com/presentation/d/'+sl+'/preview':d?'https://drive.google.com/file/d/'+d+'/preview':(/\.(pdf|pptx?)(\?|#|$)/i.test(u)?'https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(absU(u)):absU(u));ovOpen(title,`<iframe src="${src}" allow="autoplay; fullscreen"></iframe>`,u)}
 function openImg(id){const x=STUDYI.find(r=>r.id==id);if(!x)return;ovOpen(x.ex||x.title,`<img src="${imgSrc(x.url)}" alt="">`,x.url)}
@@ -1389,10 +1389,47 @@ function dcGetBank(){
     {q:ur?'(a + b)(a − b) کس کے برابر ہے؟':'(a + b)(a − b) equals:',o:['a² + b²','a² − b²','2ab','a² + 2ab'],a:1}
   ];
 }
+let DC_POOL=[];
+let DC_POOL_KEY='';
+function dcHash(s){
+  let h=0;
+  const str=String(s||'');
+  for(let i=0;i<str.length;i++)h=((h<<5)-h+str.charCodeAt(i))|0;
+  return Math.abs(h);
+}
+async function loadDailyPool(force){
+  if(!U||typeof window.fsGet!=='function')return;
+  const key=S.cls+'_'+S.med;
+  if(!force&&DC_POOL_KEY===key&&DC_POOL.length)return;
+  try{
+    const rows=await window.fsGet('questions',[['cls','==',S.cls],['med','==',S.med]],300);
+    DC_POOL=(rows||[]).filter(q=>qok(q)&&q.med==S.med&&q.cls==S.cls);
+    DC_POOL_KEY=key;
+    render();
+  }catch(e){console.warn(e)}
+}
 function dcTodayItem(){
-  const bank=dcGetBank();
   const dayNum=Math.floor(Date.now()/864e5);
-  return bank[dayNum%bank.length];
+  const totalCh=(C[S.cls]||[]).length||1;
+  const targetCh=(dayNum%totalCh)+1;
+  if(DC_POOL.length){
+    const chRows=DC_POOL.filter(q=>Number(q.ch)===targetCh);
+    const pool=chRows.length?chRows:DC_POOL;
+    const pick=pool[dayNum%pool.length];
+    if(pick&&Array.isArray(pick.opts)&&pick.opts.length>=2){
+      const chLbl=(chRows.length?targetCh:(pick.ch||0));
+      return{
+        q:pick.q,
+        o:pick.opts.slice(0,4),
+        a:Math.max(0,Math.min(pick.opts.length-1,Number(pick.ans)||0)),
+        ch:chLbl,
+        src:'fs'
+      };
+    }
+  }
+  const bank=dcGetBank();
+  const fb=bank[dayNum%bank.length];
+  return{...fb,ch:targetCh,src:'fb'};
 }
 function dcRead(){try{return JSON.parse(localStorage.getItem(dcKey())||'null')}catch(e){return null}}
 function dcPick(idx){
@@ -1404,6 +1441,7 @@ function dcPick(idx){
   render();
 }
 function dailyChallengeHtml(){
+  if(U&&DC_POOL_KEY!==(S.cls+'_'+S.med)&&typeof loadDailyPool==='function')loadDailyPool(false);
   const it=dcTodayItem(),st=dcRead();
   const opts=it.o.map((o,i)=>{
     let cl='eng_opt';
@@ -1411,7 +1449,7 @@ function dailyChallengeHtml(){
     return`<button type="button" class="${cl}" ${st?'disabled':''} onclick="dcPick(${i})">${esc(o)}</button>`;
   }).join('');
   const fb=st?(st.ok?`<div class="mu" style="color:var(--ok);font-weight:700;margin-top:8px">${t('dc_ok')}</div>`:`<div class="mu" style="color:var(--bad);font-weight:700;margin-top:8px">${t('dc_no')} <b>${esc(it.o[it.a])}</b></div>`):'';
-  return`<div class="eng_box"><div class="eng_head"><b>⚡ ${t('dc_title')}</b><span class="pill2">${st?t('dc_done'):'+15 XP'}</span></div><div style="font-size:14px;line-height:1.8;unicode-bidi:plaintext">${esc(it.q)}</div><div class="eng_opts">${opts}</div>${fb}</div>`;
+  return`<div class="eng_box"><div class="eng_head"><b>⚡ ${t('dc_title')}${it.ch?' · '+t('ch')+' '+it.ch:''}</b><span class="pill2">${st?t('dc_done'):'+15 XP'}</span></div><div style="font-size:14px;line-height:1.8;unicode-bidi:plaintext">${esc(it.q)}</div><div class="eng_opts">${opts}</div>${fb}</div>`;
 }
 function setLastStudy(part,ch,title){
   try{localStorage.setItem('gm_last_st',JSON.stringify({cls:S.cls,med:S.med,part,ch,title:title||''}))}catch(e){}
@@ -2191,7 +2229,7 @@ try{const s=JSON.parse(localStorage.getItem('gm')||'{}');Object.assign(S,s)}catc
 const t=k=>T[S.lang][k];
 const save=()=>{try{localStorage.setItem('gm',JSON.stringify({lang:S.lang,cls:S.cls,med:S.med,gcls:S.gcls,th:S.th}))}catch(e){}};
 function setLang(l){if(AUTH&&!isAdmin())return;S.lang=l;S.med=l;S.sm='';save();render()}
-let GM_NAV_HIST=[],GM_NAV_LOCK=false;
+let GM_NAV_HIST=[],GM_NAV_LOCK=false,GM_MODAL_PUSHED=false;
 function gmNavSnapshot(){
   return{
     tab:S.tab,
@@ -2201,8 +2239,14 @@ function gmNavSnapshot(){
     se:S.se||'',
     sx:S.sx||0,
     pt:S.pt||'',
+    bs:S.bs||'',
+    as:S.as||'',
     g:G?G.g:''
   };
+}
+function gmPushOverlayState(){
+  if(GM_NAV_LOCK||!AUTH)return;
+  try{history.pushState({gmOverlay:1,t:Date.now()},'');GM_MODAL_PUSHED=true}catch(e){}
 }
 function gmPushNavState(){
   if(GM_NAV_LOCK||!AUTH)return;
@@ -2212,24 +2256,57 @@ function gmPushNavState(){
   GM_NAV_HIST.push(snap);
   try{history.pushState({gmNav:snap},'')}catch(e){}
 }
-window.addEventListener('popstate',ev=>{
-  if(QZ&&!QZ.done&&QZ.mode==='test')return;
-  const ov=document.getElementById('ov');
-  if(ov){closeOv();return}
+function gmHasOpenOverlay(){
+  if(document.getElementById('gm_mod'))return true;
+  if(typeof PROF_OPEN!=='undefined'&&PROF_OPEN&&document.getElementById('prof_mod_bg'))return true;
+  if(document.getElementById('ov'))return true;
   const ch=document.getElementById('chat');
-  if(ch&&ch.style.display==='flex'){closeChat();return}
-  const fd=document.getElementById('feed');
-  if(fd){closeFeed(false);return}
-  if(G){gBack();return}
-  if(S.tab==='study'&&(S.sx||S.sk||S.sc||S.sp)){stBack();return}
-  if(GM_NAV_HIST.length>1){
-    GM_NAV_HIST.pop();
-    const prev=GM_NAV_HIST[GM_NAV_HIST.length-1];
-    GM_NAV_LOCK=true;
-    S.tab=prev.tab;S.sp=prev.sp;S.sc=prev.sc;S.sk=prev.sk;S.se=prev.se;S.sx=prev.sx;
-    if(prev.pt)S.pt=prev.pt;
-    render();
-    GM_NAV_LOCK=false;
+  if(ch&&ch.style.display==='flex')return true;
+  if(document.getElementById('feed'))return true;
+  return false;
+}
+function gmCloseTopOverlay(){
+  if(document.getElementById('gm_mod')){closeMod();return true}
+  if(typeof PROF_OPEN!=='undefined'&&PROF_OPEN&&document.getElementById('prof_mod_bg')){closeProfModal();return true}
+  if(document.getElementById('ov')){closeOv();return true}
+  const ch=document.getElementById('chat');
+  if(ch&&ch.style.display==='flex'){closeChat();return true}
+  if(document.getElementById('feed')){closeFeed(false);return true}
+  return false;
+}
+window.addEventListener('popstate',()=>{
+  if(QZ&&!QZ.done&&QZ.mode==='test')return;
+  GM_NAV_LOCK=true;
+  try{
+    if(gmCloseTopOverlay())return;
+    if(G){gBack();return}
+    if(S.tab==='study'&&(S.sx||S.sk||S.sc||S.sp)){stBack();return}
+    if(S.tab==='practice'&&S.pt==='board'&&S.bs&&S.bs!=='pyq'){S.bs='';render();return}
+    if(S.tab==='practice'&&S.pt&&S.pt!=='test'){S.pt='test';render();return}
+    if(S.tab==='admin'&&isAdmin()&&S.as&&S.as!=='study'){S.as='study';render();return}
+    if(S.tab==='saved'){tab('more');return}
+    if(S.tab==='admin'){tab('more');return}
+    if(GM_NAV_HIST.length>1){
+      GM_NAV_HIST.pop();
+      const prev=GM_NAV_HIST[GM_NAV_HIST.length-1];
+      S.tab=prev.tab||'home';
+      S.sp=prev.sp||'';
+      S.sc=prev.sc||0;
+      S.sk=prev.sk||'';
+      S.se=prev.se||'';
+      S.sx=prev.sx||0;
+      S.pt=prev.pt||'';
+      S.bs=prev.bs||'';
+      S.as=prev.as||'';
+      render();
+      return;
+    }
+    if(S.tab!=='home'){
+      S.tab='home';
+      render();
+    }
+  }finally{
+    setTimeout(()=>{GM_NAV_LOCK=false},60);
   }
 });
 function tab(x){if(QZ&&!QZ.done&&QZ.mode==='test')return;if(x=='games'){S.pt='game';x='practice'}if(x=='study'&&S.tab=='study'){S.sp=S.sc=S.sk=S.se='';S.sx=0}if(typeof gClear==='function')gClear();if(typeof frmStop==='function')frmStop();closeFeed(true);S.tab=x;G=null;render();scrollTo(0,0);if(x=='shorts'&&SHORTS.some(y=>y.k=='short'&&(isMedLocked()||smed()=='all'||y.m==smed())&&playable(y)))openFeed()}
@@ -2481,7 +2558,7 @@ function pc(c){S.cls=c;S.gcls=c;S.sp=S.sc=S.sk=S.se='';S.sx=0;FRM_CLS=0;save();r
 let PROF_OPEN=false,PROF_DL=false;
 function profPhotoKey(){return U?'gm_av_'+U.uid:'gm_av_guest'}
 function getProfPhoto(){try{return localStorage.getItem(profPhotoKey())||''}catch(e){return''}}
-function openProfModal(){if(!AUTH||!U)return;PROF_OPEN=true;PROF_DL=false;renderProfModal()}
+function openProfModal(){if(!AUTH||!U)return;PROF_OPEN=true;PROF_DL=false;gmPushOverlayState();renderProfModal()}
 function closeProfModal(){
   PROF_OPEN=false;PROF_DL=false;
   const d=document.getElementById('prof_mod_bg');

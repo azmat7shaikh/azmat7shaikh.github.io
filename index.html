@@ -2266,32 +2266,9 @@ try{const s=JSON.parse(localStorage.getItem('gm')||'{}');Object.assign(S,s)}catc
 const t=k=>T[S.lang][k];
 const save=()=>{try{localStorage.setItem('gm',JSON.stringify({lang:S.lang,cls:S.cls,med:S.med,gcls:S.gcls,th:S.th}))}catch(e){}};
 function setLang(l){if(AUTH&&!isAdmin())return;S.lang=l;S.med=l;S.sm='';save();render()}
-let GM_NAV_HIST=[],GM_NAV_LOCK=false,GM_MODAL_PUSHED=false;
-function gmNavSnapshot(){
-  return{
-    tab:S.tab,
-    sp:S.sp||'',
-    sc:S.sc||0,
-    sk:S.sk||'',
-    se:S.se||'',
-    sx:S.sx||0,
-    pt:S.pt||'',
-    bs:S.bs||'',
-    as:S.as||'',
-    g:G?G.g:''
-  };
-}
-function gmPushOverlayState(){
-  if(GM_NAV_LOCK||!AUTH)return;
-  try{history.pushState({gmOverlay:1,t:Date.now()},'');GM_MODAL_PUSHED=true}catch(e){}
-}
-function gmPushNavState(){
-  if(GM_NAV_LOCK||!AUTH)return;
-  const snap=gmNavSnapshot();
-  const last=GM_NAV_HIST[GM_NAV_HIST.length-1];
-  if(last&&JSON.stringify(last)===JSON.stringify(snap))return;
-  GM_NAV_HIST.push(snap);
-  try{history.pushState({gmNav:snap},'')}catch(e){}
+let GM_NAV_LOCK=false,GM_SENTINEL=false;
+function gmIsHomeRoot(){
+  return AUTH&&!QZ&&S.tab==='home'&&!G&&!gmHasOpenOverlay();
 }
 function gmHasOpenOverlay(){
   if(document.getElementById('gm_mod'))return true;
@@ -2311,37 +2288,53 @@ function gmCloseTopOverlay(){
   if(document.getElementById('feed')){closeFeed(false);return true}
   return false;
 }
+function gmPushOverlayState(){
+  if(GM_NAV_LOCK||!AUTH)return;
+  try{history.pushState({gm:1,t:'ov'},'')}catch(e){}
+}
+function gmPushNavState(){
+  if(GM_NAV_LOCK||!AUTH||QZ)return;
+  if(gmIsHomeRoot()){
+    // Reset cleanly at Home so back never bounces to old screens!
+    if(!GM_SENTINEL){
+      try{history.replaceState({gm:1,t:'home'},'');GM_SENTINEL=true}catch(e){}
+    }
+    return;
+  }
+  try{
+    const cur=history.state;
+    const key=S.tab+'|'+(S.sp||'')+'|'+(S.sc||0)+'|'+(S.sk||'')+'|'+(S.sx||0)+'|'+(S.pt||'')+'|'+(S.bs||'')+'|'+(S.as||'')+'|'+(G?G.g:'');
+    if(!cur||cur.k!==key){
+      history.pushState({gm:1,t:'sub',k:key},'');
+    }
+  }catch(e){}
+}
 window.addEventListener('popstate',()=>{
   if(QZ&&!QZ.done&&QZ.mode==='test')return;
   GM_NAV_LOCK=true;
   try{
+    // 1. Close any open modal, profile drawer, PDF/video overlay, AI chat, or shorts feed
     if(gmCloseTopOverlay())return;
+    // 2. Exit active game back to Games list
     if(G){gBack();return}
+    // 3. Step back inside Study (File -> Section -> Chapter -> Part -> Study root)
     if(S.tab==='study'&&(S.sx||S.sk||S.sc||S.sp)){stBack();return}
-    if(S.tab==='practice'&&S.pt==='board'&&S.bs&&S.bs!=='pyq'){S.bs='';render();return}
+    // 4. Step back inside Practice sub-tabs
+    if(S.tab==='practice'&&S.pt==='board'&&S.bs&&S.bs!=='pyq'){S.bs='pyq';render();return}
     if(S.tab==='practice'&&S.pt&&S.pt!=='test'){S.pt='test';render();return}
+    // 5. Step back inside Admin sub-tabs
     if(S.tab==='admin'&&isAdmin()&&S.as&&S.as!=='study'){S.as='study';render();return}
-    if(S.tab==='saved'){tab('more');return}
-    if(S.tab==='admin'){tab('more');return}
-    if(GM_NAV_HIST.length>1){
-      GM_NAV_HIST.pop();
-      const prev=GM_NAV_HIST[GM_NAV_HIST.length-1];
-      S.tab=prev.tab||'home';
-      S.sp=prev.sp||'';
-      S.sc=prev.sc||0;
-      S.sk=prev.sk||'';
-      S.se=prev.se||'';
-      S.sx=prev.sx||0;
-      S.pt=prev.pt||'';
-      S.bs=prev.bs||'';
-      S.as=prev.as||'';
-      render();
-      return;
-    }
+    // 6. From Saved or Admin root -> Settings (more)
+    if(S.tab==='saved'||S.tab==='admin'){S.tab='more';render();return}
+    // 7. Official Android/iOS bottom-tab rule: any other tab goes straight to Home
     if(S.tab!=='home'){
       S.tab='home';
+      S.sp=S.sc=S.sk=S.se='';S.sx=0;G=null;
       render();
+      try{history.replaceState({gm:1,t:'home'},'')}catch(e){}
+      return;
     }
+    // Already at Home root: stay cleanly at Home
   }finally{
     setTimeout(()=>{GM_NAV_LOCK=false},60);
   }
